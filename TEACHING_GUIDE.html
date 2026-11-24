@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程总教学与演示指南 · GitHub Copilot 实战课程</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-prompt: #eef2ff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-prompt: #c7d2fe;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.10);
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.10);
+  --green: #059669;
+  --green-soft: rgba(5, 150, 105, 0.10);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.10);
+  --code-bg: #0f172a;
+  --code-header: #1e293b;
+  --code-text: #e2e8f0;
+  --inline-code-bg: #eef2ff;
+  --inline-code-text: #3730a3;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(79, 70, 229, 0.18);
+  --hero-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0f4c81 100%);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-elev: #111827;
+  --bg-subtle: #1e293b;
+  --bg-prompt: rgba(79, 70, 229, 0.14);
+  --border: #1f2937;
+  --border-strong: #334155;
+  --border-prompt: rgba(129, 140, 248, 0.35);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-soft: rgba(129, 140, 248, 0.16);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --code-bg: #020617;
+  --code-header: #0f172a;
+  --code-text: #e2e8f0;
+  --inline-code-bg: rgba(129, 140, 248, 0.16);
+  --inline-code-text: #c7d2fe;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+  --hero-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #0c4a6e 100%);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sticky Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.brand:hover { text-decoration: none; }
+.brand-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.nav-link {
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.nav-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Page Shell */
+.shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sidebar TOC */
+.sidebar {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  padding: 18px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin: 0 0 10px;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.toc-list a {
+  display: block;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  line-height: 1.45;
+  transition: all 0.15s ease;
+}
+.toc-list a:hover {
+  color: var(--text);
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+.toc-list a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+.toc-list li.toc-sub a {
+  padding-left: 20px;
+  font-size: 12.5px;
+}
+
+/* Progress Widget inside Sidebar */
+.progress-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+.progress-bar {
+  height: 7px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4f46e5, #10b981);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.progress-reset {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.progress-reset:hover { color: var(--primary); text-decoration: underline; }
+
+/* Main Content */
+.main { min-width: 0; }
+
+/* Hero */
+.hero {
+  background: var(--hero-grad);
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 34px 36px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26), transparent 70%);
+  pointer-events: none;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.badge-accent { background: rgba(56, 189, 248, 0.24); border-color: rgba(56, 189, 248, 0.45); }
+.badge-green { background: rgba(16, 185, 129, 0.24); border-color: rgba(52, 211, 153, 0.45); }
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 29px;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+.hero p.hero-sub {
+  margin: 0;
+  font-size: 15.5px;
+  color: rgba(241, 245, 249, 0.90);
+  max-width: 78ch;
+}
+.hero-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff !important;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-hero-primary {
+  background: #ffffff;
+  color: #1e1b4b !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+.btn-hero-primary:hover { background: #eef2ff; transform: translateY(-1px); }
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.20); }
+
+/* Section Cards */
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.card h3 {
+  margin: 22px 0 10px;
+  font-size: 16.5px;
+  color: var(--text);
+}
+.card h4 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+.step-check-label {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  cursor: pointer;
+  user-select: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.step-check-label:hover { border-color: var(--green); color: var(--green); }
+.step-check-label input { accent-color: var(--green); cursor: pointer; }
+.step-check-label.checked {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Callouts */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  font-size: 14.5px;
+}
+.callout-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.callout.info { border-left-color: var(--cyan); background: var(--cyan-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.success { border-left-color: var(--green); background: var(--green-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+
+/* Lists & Inline Code */
+ul, ol { padding-left: 22px; margin: 10px 0; }
+li { margin: 6px 0; }
+p { margin: 10px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--inline-code-bg);
+  color: var(--inline-code-text);
+  padding: 2px 6px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+/* Code Blocks & Copilot Prompt Cards */
+.code-block, .prompt-block {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.code-block { background: var(--code-bg); border-color: #1e293b; }
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--code-header);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.code-block pre {
+  margin: 0;
+  padding: 15px 16px;
+  overflow-x: auto;
+  color: var(--code-text);
+  font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+.code-block pre code, .prompt-block pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  word-break: normal;
+}
+
+.prompt-block {
+  background: var(--bg-prompt);
+  border: 1.5px solid var(--border-prompt);
+}
+.prompt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.prompt-block pre {
+  margin: 0;
+  padding: 15px 16px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+
+.copy-btn {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.copy-btn:hover { background: rgba(79, 70, 229, 0.25); color: #fff; border-color: var(--primary); }
+.prompt-header .copy-btn {
+  background: var(--bg-elev);
+  color: var(--primary);
+  border-color: var(--border-prompt);
+}
+.prompt-header .copy-btn:hover { background: var(--primary); color: #fff; }
+.copy-btn.copied { background: var(--green) !important; color: #fff !important; border-color: var(--green) !important; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 35%, transparent); }
+
+/* Grids for Teaching Guide */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.pillar-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 18px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.pillar-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.pillar-card h3 { margin: 0 0 6px; font-size: 16px; }
+.pillar-card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Lab Deep-Dive Cards in Teaching Guide */
+.lab-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.lab-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, #4f46e5, #06b6d4);
+}
+.lab-card.sdd-accent::before {
+  background: linear-gradient(180deg, #059669, #0ea5e9);
+}
+.lab-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.lab-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.lab-card.sdd-accent .lab-tag { background: var(--green-soft); color: var(--green); }
+.lab-card-head h3 { margin: 0; font-size: 20px; line-height: 1.35; }
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.meta-pill {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+.sub-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px 17px;
+}
+.sub-box h4 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sub-box ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.sub-box li { margin: 5px 0; }
+.vs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.vs-before, .vs-after {
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 14px;
+}
+.vs-before {
+  background: var(--red-soft);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+}
+.vs-after {
+  background: var(--green-soft);
+  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+}
+.vs-label { font-weight: 800; font-size: 12.5px; margin-bottom: 5px; display: block; }
+.vs-before .vs-label { color: var(--red); }
+.vs-after .vs-label { color: var(--green); }
+
+/* Schedule Cards */
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.track-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.track-time {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.track-card h3 { margin: 0; font-size: 17px; }
+.track-card ol { margin: 4px 0 0; padding-left: 20px; font-size: 14px; }
+
+/* Prev / Next Footer */
+.pager {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.16s ease;
+  text-decoration: none !important;
+}
+.pager-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.pager-card.next { text-align: right; }
+.pager-dir { font-size: 12px; color: var(--text-faint); font-weight: 600; }
+.pager-title { font-size: 15px; color: var(--text); font-weight: 700; }
+
+.footer {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; max-height: none; }
+  .vs-row { grid-template-columns: 1fr; }
+  .pager { grid-template-columns: 1fr; }
+  .hero { padding: 26px 22px; }
+  .hero h1 { font-size: 24px; }
+  .card, .lab-card { padding: 20px 18px; }
+}
+
+@media print {
+  .topbar, .sidebar, .copy-btn, .hero-actions, .pager, .step-check-label { display: none !important; }
+  .shell { grid-template-columns: 1fr; padding: 0; }
+  .card, .lab-card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body data-page-key="teaching-guide">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="TEACHING_GUIDE.html">
+        <span class="brand-dot">CP</span>
+        <span>GitHub Copilot 实战教程</span>
+      </a>
+      <nav class="nav-links" aria-label="课程导航">
+        <a class="nav-link active" href="TEACHING_GUIDE.html">教学指南</a>
+        <a class="nav-link" href="README.html">仓库总览</a>
+        <a class="nav-link" href="labs/README.html">实验路线图</a>
+        <a class="nav-link" href="labs/lab01-agent-plan-and-autopilot/README.html">Lab 01</a>
+        <a class="nav-link" href="labs/lab02-customization-skills-hooks/README.html">Lab 02</a>
+        <a class="nav-link" href="labs/lab03-mcp-server-and-tools/README.html">Lab 03</a>
+        <a class="nav-link" href="labs/lab04-testing-security-and-review/README.html">Lab 04</a>
+        <a class="nav-link" href="labs/lab05-enterprise-governance-and-capstone/README.html">Lab 05</a>
+        <a class="nav-link" href="SDD/README.html">SDD 专题</a>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle">☾ 深色模式</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#vision">课程定位与教学目标</a></li>
+            <li><a href="#capabilities">GitHub Copilot 核心特点与优势全景</a></li>
+            <li><a href="#labs-overview">六大实验目的与带教深度解析</a></li>
+            <li class="toc-sub"><a href="#guide-lab01">Lab 01 · 自主工程闭环</a></li>
+            <li class="toc-sub"><a href="#guide-lab02">Lab 02 · 团队定制与硬护栏</a></li>
+            <li class="toc-sub"><a href="#guide-lab03">Lab 03 · 企业 MCP 工具生态</a></li>
+            <li class="toc-sub"><a href="#guide-lab04">Lab 04 · AI 测试与安全防线</a></li>
+            <li class="toc-sub"><a href="#guide-lab05">Lab 05 · 企业治理与成本控制</a></li>
+            <li class="toc-sub"><a href="#guide-sdd">SDD 专题 · 规格驱动开发</a></li>
+            <li><a href="#schedules">授课节奏与课程编排方案</a></li>
+            <li><a href="#prep-reset">课前准备、目录避坑与课后复位</a></li>
+      </ul>
+      
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">GitHub Copilot 高级实战课程</span>
+          <span class="badge badge-green">6 大独立实验 · 含 SDD 深度专题</span>
+          <span class="badge ">讲师带教 &amp; 用户自学通用</span>
+        </div>
+        <h1>GitHub Copilot 高级工程实战：教学与演示指南</h1>
+        <p class="hero-sub">系统讲透每一个实验的<strong>设计目的</strong>、用户将掌握的 <strong>GitHub Copilot 核心特点、能力与企业优势</strong>。</p>
+        <div class="hero-actions"><a class="btn btn-hero-primary" href="#labs-overview">浏览六大实验解析 ↓</a><a class="btn btn-hero-ghost" href="SDD/README.html">先看对比：SDD 专题 →</a><a class="btn btn-hero-ghost" href="README.html">环境搭建与快速验收</a></div>
+      </section>
+
+      
+<section class="card" id="vision">
+  <h2><span>🎯 课程定位</span></h2>
+  <p>大多数开发者对 GitHub Copilot 的第一印象停留在“写代码时的工具”。但在真实企业研发中，真正决定工程效率、代码质量与安全合规上限的，是 GitHub Copilot 作为<strong>端到端 AI 软件工程平台</strong>的高级能力。</p>
+  <p>本套实战课程彻底跳过入门级知识及演示，通过 <strong>6 个彼此独立、可编程验证的真实工程实验</strong>，带领用户完成从“把 AI 当写代码工具”到“用 AI 驾驭规划、规范、工具集成、安全防线、成本治理与规格驱动开发”的完整思维跃迁。</p>
+  <div class="callout info"><div class="callout-title">💡 核心教学主线</div><div>这 6 个实验层层递进，完整回答企业落地 GitHub Copilot 必须面对的 6 个关键问题：<strong>① 如何让 AI 自主交付且可控？ → ② 如何让 AI 100% 遵守团队规范与红线？ → ③ 如何让 AI 安全连接企业内部系统？ → ④ 如何守住测试质量与安全底线？ → ⑤ 如何做好企业治理与成本优化？ → ⑥ 如何用规格驱动彻底消除 Vibe Coding 返工？</strong></div></div>
+</section>
+
+<section class="card" id="capabilities">
+  <h2><span>✨ GitHub Copilot 核心特点、能力与企业优势全景</span></h2>
+  <p>完成本课程后，用户将系统掌握 GitHub Copilot 区别于普通对话式编程工具的 <strong>6 大核心优势</strong>：</p>
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <div class="pillar-icon">🤖</div>
+      <h3>全链路自主工程与智能路由</h3>
+      <p>支持 <strong>Plan → 人工审批 → Agent / Autopilot → Cloud Agent</strong> 分级自主模式，并结合 <strong>Task-Aware Auto</strong> 根据任务复杂度自动匹配模型，兼顾速度、推理深度与可控性。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🛡️</div>
+      <h3>软指导 + 硬护栏双层定制体系</h3>
+      <p>用全局/路径级 Instructions 和开放标准 <strong>Agent Skills</strong> 沉淀团队最佳实践，用最小权限只读 Agent 做评审，再以<strong>确定性 Hooks</strong> 在工具执行前硬拦截高危操作。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🔌</div>
+      <h3>开放 MCP 协议连接企业系统</h3>
+      <p>通过标准 Model Context Protocol，零侵入接入企业内部库存、变更审批、发布封网等业务系统，并以人工确认与非破坏性草稿模式确保生产安全。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🔍</div>
+      <h3>质量与安全左移双闭环</h3>
+      <p>以 AI 驱动 TDD 识破“假绿灯”测试，结合 <strong>VS Code 本地与 GitHub PR 双端 Code Review</strong> 以及 <strong>CodeQL + Copilot Autofix</strong>，在合入前拦截 OWASP 高危漏洞。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🏢</div>
+      <h3>企业级治理与精细成本管控</h3>
+      <p>提供组织级策略级联、Content Exclusions 敏感文件排除、Duplication Detection 与 <strong>IP Indemnity 知识产权保障</strong>，并依托 AI Credits 与上下文治理显著降低 Token 成本。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">📐</div>
+      <h3>规格驱动开发（SDD）消除漂移</h3>
+      <p>通过 OpenSpec 版本化规格工件与多角色技能协同，将隐性金融与合规契约前置固化，彻底解决 Vibe Coding 常见的“看似跑通、实则踩坑”难题。</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="labs-overview">
+  <h2><span>🧭 六大实验目的与带教深度解析</span></h2>
+  <p>下面按推荐顺序，逐一拆解每个实验的<strong>教学目的</strong>、<strong>用户能学会的 GitHub Copilot 能力与优势</strong>，并提供一键直达各实验完整操作步骤的入口。</p>
+</section>
+
+<article class="lab-card" id="guide-lab01">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 01 · 自主工程闭环</span>
+      <h3>Plan Mode、Agent / Autopilot、Task-Aware Auto 与 Cloud Agent</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 25–35 分钟</span>
+        <span class="meta-pill">📂 目录：<code>labs/lab01-agent-plan-and-autopilot/</code></span>
+        <span class="meta-pill">🎯 场景：任务管理 API 增加游标分页与限流中间件</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="labs/lab01-agent-plan-and-autopilot/README.html">进入 Lab 01 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>扭转用户“直接丢一句话让 AI 盲写多文件代码”的习惯，让用户亲手体验 GitHub Copilot 从<strong>只读分析规划 → 人类审核把关 → 多文件编辑与错误自愈 → 终端 CLI 与云端 Issue 异步交付</strong>的完整自主协作范式。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      直接让 AI 改多个文件，容易漏掉排序稳定性、错误码规范等边界，改坏旧接口还要人工逐行排错。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      先在 <strong>Plan Mode</strong> 审阅并修正方案，再一键转交 <strong>Agent / Autopilot</strong> 自主编辑并跑测试自愈；异步任务可直接委派 <strong>Cloud Agent</strong> 提 Draft PR。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>分级自主控制</strong>：清晰区分 Plan（只读规划）、Agent（步进受控）与 Autopilot（闭环自愈）的适用场景。</li>
+        <li><strong>Task-Aware Auto 路由</strong>：理解 Copilot 按规划/编码任务自动择优调用模型的优势。</li>
+        <li><strong>多端一致体验</strong>：IDE、独立 <code>copilot</code> CLI 与 GitHub Cloud Agent 无缝衔接。</li>
+        <li><strong>闭环自愈能力</strong>：Agent 主动读取 <code>mypy</code> / <code>pytest</code> 报错并迭代修复直至全绿。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示方式</strong>：在 Plan 阶段刻意检查计划是否包含“末页 <code>hasMore: false</code>”和“非法 cursor 返回 400”，向用户强调<strong>人类把关前置</strong>的价值。</li>
+        <li><strong>自愈观察</strong>：在限流中间件练习中，让用户统计 Agent 自动“跑测 → 读错 → 修复”的循环次数。</li>
+        <li><strong>实验过关标准</strong>：游标分页与限流功能全部上线，且 <code>uv run mypy src tests &amp;&amp; uv run pytest</code> 零报错通过。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="guide-lab02">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 02 · 团队定制与确定性护栏</span>
+      <h3>Instructions、Agent Skills、只读 Agent、确定性 Hooks 与 Copilot Spaces</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 30–40 分钟</span>
+        <span class="meta-pill">📂 务必单独打开：<code>labs/lab02-customization-skills-hooks/</code></span>
+        <span class="meta-pill">🎯 场景：从无规范到全套企业级 Copilot 定制</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="labs/lab02-customization-skills-hooks/README.html">进入 Lab 02 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>解决企业团队最头疼的问题——“AI 写的代码风格五花八门，不按我们团队架构来，甚至可能误执行危险命令”。通过鲜明的 <strong>Before → After</strong> 现场对比，让用户彻底看懂 GitHub Copilot <strong>五层定制体系</strong>的分工与威力。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      每次对话都要重复贴团队规范；仅靠提示词“求 AI 别乱删文件”是概率约束，存在被绕过的风险。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      用 <strong>Instructions</strong> 自动注入规范，用 <strong>Agent Skills</strong> 打包流程+校验脚本，用 <strong>只读 Agent</strong> 限制权限，用 <strong>preToolUse Hooks</strong> 实现 100% 确定性硬拦截。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>分层规则叠加</strong>：仓库级全局指令与 <code>api/**</code> 路径级指令自动叠加生效。</li>
+        <li><strong>开放标准 Agent Skills</strong>：跨 IDE、CLI、Cloud Agent 通用，且可内嵌自动化校验脚本做落地验收。</li>
+        <li><strong>最小权限角色隔离</strong>：<code>Security Reviewer</code> 仅拥有 <code>read</code>/<code>search</code> 权限，能审计绝不乱改代码。</li>
+        <li><strong>确定性 Hooks 硬护栏</strong>：在工具执行前无条件拦停 <code>rm -rf</code>、<code>git push --force</code> 与敏感密钥读取。</li>
+        <li><strong>Copilot Spaces 知识库</strong>：沉淀权威架构文档，且严格继承仓库访问权限不越权泄密。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>必看提醒</strong>：必须用 VS Code <strong>单独打开 Lab 02 子文件夹</strong>，否则工作区级 <code>.github/</code> 不会加载。</li>
+        <li><strong>演示方式</strong>：做“抗捷径测试”诱导 AI 写不安全 SQL，并现场演示 Hooks 硬拦截 <code>git push --force</code>，讲清“软引导 vs 硬护栏”的本质区别。</li>
+        <li><strong>实验过关标准</strong>：通过 <code>Chat: Open Customizations</code> 确认 Skills/Agents/Hooks 生效，并跑通 <code>uv run pytest</code> 验证 Hook 拦截逻辑。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="guide-lab03">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 03 · 开放工具生态</span>
+      <h3>自建企业 MCP Server 与安全工具调用</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 25–30 分钟</span>
+        <span class="meta-pill">📂 务必单独打开：<code>labs/lab03-mcp-server-and-tools/</code></span>
+        <span class="meta-pill">🎯 场景：企业运维库存查询、发布封网评估与采购草稿</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="labs/lab03-mcp-server-and-tools/README.html">进入 Lab 03 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>让用户亲手把 GitHub Copilot 从“只懂代码仓库”扩展为“能安全对接企业内部业务系统的智能工程助手”，理解开放标准 <strong>MCP（Model Context Protocol）</strong> 的工作原理、审批机制与安全设计准则。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      AI 不知道公司实时库存、发布封网窗口和审批人要求，开发人员仍需频繁切换多个内部后台手工核对。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      通过标准 <code>.mcp.json</code> 即插即用接入自建企业 MCP Server，一条自然语言串联查询、合规评估与草稿生成，每次调用经人工审批确认。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>开放协议免厂商锁定</strong>：一次实现 MCP Server，即可同时服务 VS Code Agent 与 Copilot CLI。</li>
+        <li><strong>多工具自主编排</strong>：Agent 自动串联 <code>query_inventory</code> → <code>create_reorder_draft</code> → <code>check_deploy_policy</code> 完成复合任务。</li>
+        <li><strong>人在回路与非破坏性设计</strong>：每次工具调用弹出参数审批确认；写操作只产 <code>DRAFT</code> 草稿不直接下真实订单。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>必看提醒</strong>：单独打开 Lab 03 目录，在 <code>Chat: Open Customizations → MCP Servers</code> 确认 <code>enterprise-ops</code> 为 Running 状态。</li>
+        <li><strong>演示方式</strong>：权限确认框弹出时暂停，带用户检查传入参数，并强调“为何采购工具只生成草稿而非直接下单”。</li>
+        <li><strong>实验过关标准</strong>：成功触发全部 3 个工具，并让 Agent 扩展第 4 个预算估算工具且跑通 MCP 端到端测试。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="guide-lab04">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 04 · 质量与安全防线</span>
+      <h3>AI 辅助 TDD、假测试识破、OWASP 攻防与双端 Code Review</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 25–35 分钟</span>
+        <span class="meta-pill">📂 目录：<code>labs/lab04-testing-security-and-review/</code></span>
+        <span class="meta-pill">🎯 场景：真实 SQL 注入 / eval 注入攻防与自动安全修复</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="labs/lab04-testing-security-and-review/README.html">进入 Lab 04 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>破除“AI 帮我生成了单测就高枕无忧”的误区，教会用户识别危险的<strong>同义反复假测试（Tautological Tests）</strong>，并用真实 SQL 注入和代码注入攻击载荷体验 GitHub Copilot 从<strong>安全审计 → 攻防测试 → 本地与 PR 双端 Code Review → CodeQL Autofix</strong> 的全链路安全防护能力。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      AI 容易顺着有 Bug 的代码写出“永远通过的假测试”；安全漏洞常拖到上线前扫描甚至线上事故才暴露。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      坚持“先写硬编码预期值的红灯测试再写实现”的 AI TDD，并把 <strong>本地即时 Review + PR <code>@copilot</code> Review + CodeQL Autofix</strong> 前置到每一次提交。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>AI 驱动 TDD 纪律</strong>：精准识破自证式假测试，先红灯后绿灯保障测试真实有效。</li>
+        <li><strong>OWASP 实战审计</strong>：用真实 <code>' OR '1'='1' --</code> 拖库与 <code>eval()</code> 表达式注入直观验证风险与修复效果。</li>
+        <li><strong>双端 Copilot Code Review</strong>：在 VS Code 提交前即时审查，也在 GitHub PR 中按 High/Medium/Low 分级给出可采纳建议。</li>
+        <li><strong>CodeQL + Autofix</strong>：云端静态安全告警一键生成修复补丁与原理解释，大幅缩短漏洞修复 MTTR。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示方式</strong>：先跑 <code>uv run pytest</code> 展示真实 SQL 注入如何把 <code>superadmin</code> 拖库，再点开 <code>test_discount.py</code> 提问用户“为什么这条绿灯测试形同虚设”。</li>
+        <li><strong>责任强调</strong>：在演示 CodeQL Autofix 时明确提醒用户——AI 生成补丁，但最终安全责任由审查并合入的工程师承担。</li>
+        <li><strong>实验过关标准</strong>：完成 VIP 折扣 TDD 红转绿、修复两个漏洞函数并让攻击向量测试全部拒绝恶意输入。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="guide-lab05">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 05 · 企业治理与综合实战</span>
+      <h3>企业级安全合规、AI Credits 成本优化与 8 步 Capstone</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 30–40 分钟</span>
+        <span class="meta-pill">📂 目录：<code>labs/lab05-enterprise-governance-and-capstone/</code></span>
+        <span class="meta-pill">🎯 场景：从治理策略、Token 省流到端到端交付闭环</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="labs/lab05-enterprise-governance-and-capstone/README.html">进入 Lab 05 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>站在架构师与技术负责人视角，打通企业规模化采购与治理 GitHub Copilot 的最后一公里：<strong>合规防泄密、知识产权保护、精细化 AI Credits 成本控制</strong>，并通过 8 步 Capstone 把前 4 个实验的所有工程技能串成一条真实交付流水线。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      企业担心机密代码泄露、版权法律风险与按 Token 计费后账单失控；开发者习惯无边界扫描全仓库浪费预算。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      以 <strong>Content Exclusions + Hooks</strong> 构筑纵深防泄密，开启 <strong>Duplication Detection</strong> 获得微软 IP Indemnity，并通过精准上下文引用与自动路由最大化 AI Credits 产出比。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>企业级治理级联</strong>：理解 Enterprise → Org → Repo 策略管控、Audit Logs 审计与席位回收机制。</li>
+        <li><strong>知识产权保障</strong>：明确开启 Duplication Detection（Blocked）是享有 IP Indemnity 的关键前提。</li>
+        <li><strong>AI Credits 成本工程</strong>：量化看到 4,000 字符指令窗口、精准 <code>#file</code> 引用与 Prompt Caching 带来的真实省流收益。</li>
+        <li><strong>Responsible AI 透明披露</strong>：在 PR 模板中规范记录 AI 辅助范围与人工审查清单。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示方式</strong>：运行 <code>uv run python scripts/token_budget_audit.py</code> 用直观数据向用户展示“无边界扫仓库 vs 精准上下文引用”的 Token 成本差距。</li>
+        <li><strong>综合验收</strong>：让用户独立走完 Step 5–7（补全 <code>POST /orders</code>、改写假测试、根除 <code>eval()</code>），综合检验全课所学。</li>
+        <li><strong>实验过关标准</strong>：全部测试通过、<code>eval()</code> 移除、审计工具全绿并按模板写出完整的 Responsible AI PR 披露。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card sdd-accent" id="guide-sdd">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">SDD 专题 </span>
+      <h3>Vibe Coding vs 规格驱动开发（Specification-Driven Development）</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 45–60 分钟（含 3 分钟震撼对比演示）</span>
+        <span class="meta-pill">📂 务必单独打开：<code>SDD/</code></span>
+        <span class="meta-pill">🎯 场景：企业级订单部分退款升级（12 项金融与合规契约）</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="SDD/README.html">进入 SDD 专题操作步骤 →</a>
+  </div>
+  <p><strong>什么是 SDD（规格驱动开发，Specification-Driven Development）？</strong>它是一种“<strong>先写结构化规格契约、再让 AI 按规格写代码和验收</strong>”的工程方法。与凭感觉一句话让 AI 自由发挥的 <em>Vibe Coding</em> 不同，SDD 会先通过版本化规格文档明确业务需求、边界条件、架构约束与验收标准（如本实验的 <code>REQ-01..REQ-12</code>），将规格作为唯一事实来源，驱动 AI 精准编码并做双向核验，从源头杜绝需求遗漏与架构漂移。</p>
+  <p><strong>实验目的：</strong>用对照实验，彻底解答“为什么复杂业务场景下不能只靠 Vibe Coding 随口指挥 AI”。同一套订单服务，对照组 A 靠一句话提示词开发、自身测试全绿却在企业级 12 项契约下大面积翻车；实验组 B 依托 <strong>OpenSpec 规格链 + GitHub Copilot Skills &amp; 只读评审 Agent</strong>，一次性实现 <strong>12/12 全绿且 100% 需求可追溯</strong>。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ Track A · Vibe Coding 陷阱</span>
+      自身基础测试全绿，极具迷惑性！但在 12 项真实金融契约下立即暴露 8 类致命缺陷：浮点精度漂移、按原价超额退优惠券、无幂等键双倍扣款、高额退款绕过四眼审批、破坏原项目错误格式。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ Track B · SDD（OpenSpec + Copilot）</span>
+      先用 <code>/grill-me</code> 追问暴露隐性边界，经 <strong>SDD Architect</strong> 只读把关规格，再用 <code>/sdd-apply-tdd</code> 按 <code>REQ-01..REQ-12</code> 实施并用 <code>/sdd-verify</code> 反向审计——一次过关 12/12。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>多角色工程协同</strong>：组合 <code>/grill-me</code> 需求追问、<code>SDD Architect</code> 架构评审、<code>/sdd-apply-tdd</code> 规格实施与 <code>SDD QA Auditor</code> 一致性审查。</li>
+        <li><strong>消除 AI 架构漂移</strong>：通过 <code>copilot-instructions.md</code> 与版本化 OpenSpec 工件锁死错误信封、状态机与非目标边界。</li>
+        <li><strong>端到端需求可追溯</strong>：每一条 <code>REQ-XX</code> 都与具体代码实现和验收测试一一映射，满足金融与合规审计要求。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示开场（3 分钟）</strong>：先跑 <code>track_a_vibe_coding/tests/test_basic.py</code> 展示“全绿”，再立刻跑 <code>uv run ghcp-lab sdd-compare</code> 祭出 12 项企业契约评分卡，现场反差极大！</li>
+        <li><strong>用户动手逆转</strong>：让用户在 <code>playground/</code> 先亲自 Vibe Coding 跑分“踩坑”，复位后再走完整 SDD 流程冲击 12/12，亲身体验从挫败到掌控的成就感。</li>
+        <li><strong>实验过关标准</strong>：<code>uv run python -m evaluator.evaluate_playground</code> 达到 12/12 全绿且通过 <code>/sdd-verify</code> 审计。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<section class="card" id="schedules">
+  <h2><span>🗓️ 三种推荐授课节奏编排方案</span></h2>
+  <p>可根据授众角色和可用时长，直接选用以下三种学习形式：</p>
+  <div class="track-grid">
+    <div class="track-card">
+      <span class="track-time">方案 A · 30–45 分钟</span>
+      <h3>高层 / 客户高光演示</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0;">目标：最快建立对 GitHub Copilot 企业级工程价值的震撼认知。</p>
+      <ol>
+        <li><strong>SDD 3 分钟评分卡</strong>：直接对比 Vibe Coding 假绿灯 vs SDD 12/12 全绿。</li>
+        <li><strong>Lab 02 软硬护栏</strong>：展示 Instructions 生效 + Hooks 硬拦截危险命令。</li>
+        <li><strong>Lab 03 企业 MCP</strong>：一条对话串联内网库存查询、草稿与发布合规检查。</li>
+        <li><strong>Lab 05 成本审计</strong>：展示 AI Credits 上下文省流与 IP 治理机制。</li>
+      </ol>
+    </div>
+    <div class="track-card">
+      <span class="track-time">方案 B · 3 小时半日工作坊</span>
+      <h3>研发团队核心实战</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0;">目标：让一线工程师亲手掌握日常最提效的高级工作流。</p>
+      <ol>
+        <li><strong>Lab 01（35m）</strong>：Plan → Agent/Autopilot 游标分页与错误自愈。</li>
+        <li><strong>Lab 02（40m）</strong>：Instructions、Agent Skills、只读 Agent 与 Hooks 实战。</li>
+        <li><strong>Lab 03（30m）</strong>：启动并扩展企业 MCP Server 工具。</li>
+        <li><strong>Lab 04（30m）</strong>：识破假测试、真实 SQLi 攻防与双端 Code Review。</li>
+        <li><strong>SDD 专题（45m）</strong>：演示对比 + <code>playground/</code> SDD 逆转冲刺。</li>
+      </ol>
+    </div>
+    <div class="track-card">
+      <span class="track-time">方案 C · 6 小时全天训练营</span>
+      <h3>企业架构与全栈深度实训</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0;">目标：系统培养具备 AI 工程规范制定与落地能力的骨干团队。</p>
+      <ol>
+        <li><strong>上午（3h）</strong>：Lab 01 全量（含 CLI &amp; Cloud Agent）+ Lab 02 全套定制 + Lab 03 MCP 扩展实战。</li>
+        <li><strong>下午前半（1.5h）</strong>：Lab 04 安全攻防与 CodeQL Autofix + Lab 05 治理与 8 步 Capstone 综合验收。</li>
+        <li><strong>下午压轴（1.5h）</strong>：SDD 专题完整 A/B 亲手双轮实战（先 Vibe 踩坑，再 SDD 12/12 逆转复盘）。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="prep-reset">
+  <h2><span>🛠️ 课前环境准备、目录避坑与课后一键复位</span></h2>
+  <div class="callout warn"><div class="callout-title">⚠️ 实验环境操作提醒（VS Code 打开目录层级）</div><div>演示或动手操作 <strong>Lab 02、Lab 03、SDD</strong> 时，请务必在 VS Code 中<strong>单独打开对应子文件夹</strong>（而不是打开整个仓库根目录），以确保每个实验独立的 <code>.github/</code>、<code>.mcp.json</code>、<code>.vscode/mcp.json</code> 与 <code>.agents/skills/</code> 精准生效。</div></div>
+
+  <h3>1. 课前 1 分钟环境同步与全量自检</h3>
+  <div class="code-block"><div class="code-header"><span>课前一键验证（根目录执行）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv sync --all-packages
+uv run ghcp-lab verify</code></pre></div>
+
+  <h3>2. SDD 对比评分卡 </h3>
+  <div class="code-block"><div class="code-header"><span>3 秒输出 Vibe Coding vs SDD 12 项企业契约评分卡</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab sdd-compare</code></pre></div>
+
+  <h3>3. 演示 / 实验操作后一键复原干净环境</h3>
+  <div class="code-block"><div class="code-header"><span>课后快速复位</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># 一键还原 Lab 02 干净 Before 态并重置 SDD/playground/
+uv run ghcp-lab reset
+
+# 如需同时清空 Lab 01 / 04 / 05 的课堂代码修改
+git checkout -- labs/
+git clean -fd labs/</code></pre></div>
+
+  <h3>4. 快速直达全部教程页面</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>核心主题</th>
+          <th>推荐打开目录</th>
+          <th>教程入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>仓库总览</strong></td>
+          <td>目录结构、前置依赖、一键命令与离线说明</td>
+          <td>仓库根目录</td>
+          <td><a href="README.html">查看仓库总览 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Labs 路线图</strong></td>
+          <td>Labs 01–05 时长与独立验证命令速查</td>
+          <td><code>labs/</code></td>
+          <td><a href="labs/README.html">查看实验路线图 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 01</strong></td>
+          <td>Plan / Agent / Autopilot / CLI / Cloud Agent</td>
+          <td><code>labs/lab01-agent-plan-and-autopilot/</code></td>
+          <td><a href="labs/lab01-agent-plan-and-autopilot/README.html">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 02</strong></td>
+          <td>Instructions / Agent Skills / 只读 Agent / Hooks / Spaces</td>
+          <td><strong>单独打开</strong> <code>labs/lab02-customization-skills-hooks/</code></td>
+          <td><a href="labs/lab02-customization-skills-hooks/README.html">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 03</strong></td>
+          <td>自建企业 stdio MCP Server 与工具扩展</td>
+          <td><strong>单独打开</strong> <code>labs/lab03-mcp-server-and-tools/</code></td>
+          <td><a href="labs/lab03-mcp-server-and-tools/README.html">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 04</strong></td>
+          <td>AI TDD、假测试识破、SQLi/eval 攻防、Code Review &amp; Autofix</td>
+          <td><code>labs/lab04-testing-security-and-review/</code></td>
+          <td><a href="labs/lab04-testing-security-and-review/README.html">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 05</strong></td>
+          <td>企业治理、IP Indemnity、AI Credits 省流 &amp; 8 步 Capstone</td>
+          <td><code>labs/lab05-enterprise-governance-and-capstone/</code></td>
+          <td><a href="labs/lab05-enterprise-governance-and-capstone/README.html">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>SDD 专题</strong></td>
+          <td>Vibe Coding vs OpenSpec 12 项企业契约对比与逆转实战</td>
+          <td><strong>单独打开</strong> <code>SDD/</code></td>
+          <td><a href="SDD/README.html">打开操作步骤 →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+      <nav class="pager" aria-label="页面导航"><div></div><a class="pager-card next" href="README.html"><span class="pager-dir">下一页 →</span><span class="pager-title">仓库总览（环境准备与快速验收）</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="TEACHING_GUIDE.html">返回教学指南</a> ·
+          <a href="README.html">仓库总览</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('ghcp-lab-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  const themeBtn = document.getElementById('theme-toggle');
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = isDark ? '☀ 浅色模式' : '☾ 深色模式';
+  }
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('ghcp-lab-theme', next);
+      syncThemeBtn();
+    });
+  }
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const container = btn.closest('.code-block, .prompt-block');
+      const code = container ? container.querySelector('pre') : null;
+      if (!code) return;
+      const text = code.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1600);
+    });
+  });
+
+  const pageKey = 'ghcp-lab-checks:' + (document.body.dataset.pageKey || 'default');
+  const checkboxes = Array.from(document.querySelectorAll('.step-checkbox'));
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-text');
+  const resetBtn = document.getElementById('progress-reset');
+
+  function loadChecks() {
+    try { return JSON.parse(localStorage.getItem(pageKey) || '{}'); }
+    catch { return {}; }
+  }
+  function saveChecks(state) {
+    try { localStorage.setItem(pageKey, JSON.stringify(state)); } catch {}
+  }
+  function updateProgress() {
+    if (!checkboxes.length) return;
+    const done = checkboxes.filter((c) => c.checked).length;
+    const pct = Math.round((done / checkboxes.length) * 100);
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.textContent = done + ' / ' + checkboxes.length + ' 步完成';
+    checkboxes.forEach((c) => {
+      const lbl = c.closest('.step-check-label');
+      if (lbl) lbl.classList.toggle('checked', c.checked);
+    });
+  }
+
+  if (checkboxes.length) {
+    const state = loadChecks();
+    checkboxes.forEach((c) => {
+      if (state[c.dataset.stepId]) c.checked = true;
+      c.addEventListener('change', () => {
+        const cur = loadChecks();
+        cur[c.dataset.stepId] = c.checked;
+        saveChecks(cur);
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      saveChecks({});
+      checkboxes.forEach((c) => { c.checked = false; });
+      updateProgress();
+    });
+  }
+
+  const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const targets = tocLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    );
+    targets.forEach((el) => observer.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

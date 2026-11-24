@@ -1,6 +1,21 @@
 # SDD 独立实战实验：Vibe Coding vs Specification-Driven Development（Python + uv + OpenSpec + 12 项企业契约评测）
 
-> **核心目标**：用同一个真实企业级 Brownfield 业务场景（**订单部分退款升级 · FastAPI**），让学员和客户在 **3 秒钟内直观看到“不用 SDD（Vibe Coding）”与“使用 SDD（OpenSpec + Agent Skills + TDD）”的本质差距**，并支持在 `playground/` 中无限次复刻动手对比（零 Node.js 硬依赖，仅装 `uv` 即可开箱跑通）。
+> **核心目标**：用同一个真实企业级 Brownfield 业务场景（**订单部分退款升级 · FastAPI**），让用户和客户在 **3 秒钟内直观看到“不用 SDD（Vibe Coding）”与“使用 SDD（OpenSpec + Agent Skills + TDD）”的本质差距**，并支持在 `playground/` 中无限次复刻动手对比（零 Node.js 硬依赖，仅装 `uv` 即可开箱跑通）。
+
+---
+
+## 0. 什么是 SDD（规格驱动开发）？
+
+**SDD（Specification-Driven Development，规格驱动开发）**是一种面向 AI 编程时代的软件工程方法：**在编写任何一行业务代码之前，先把需求拆解为结构化、版本化、可机器验证的规格（Spec），并将其作为唯一事实来源（Single Source of Truth），再驱动 AI 严格按规格实现代码与测试。**
+
+与“一句话凭感觉让 AI 自由发挥”的 **Vibe Coding** 不同，SDD 通过一套清晰的四步工程闭环消除需求漏项与架构漂移：
+
+1. **边界追问（Specify / Grill）**：先不急着写代码，强制追问金融精度、状态机、幂等、权限审批、审计留痕与非目标边界（Non-Goals）。
+2. **规格固化（Proposal → Specs → Design → Tasks）**：用 OpenSpec 将变更落盘为带编号（如 `REQ-01..REQ-12`）的可评审契约，并由独立架构视角前置把关。
+3. **按规格 TDD 实施（Apply + TDD）**：AI 严格依据任务清单和规格契约先写测试再写实现，避免“改着改着破坏原项目规范”。
+4. **反向一致性核验（Verify）**：逐条比对代码、测试与 `REQ-XX`，确保 100% 可追溯且未越界改动。
+
+> 简言之：Vibe Coding 追求“快速跑出看起来能用的原型”，而 **SDD 专为复杂存量系统（Brownfield）和高合规企业业务而生**——让 AI 的速度与企业级确定性兼得。
 
 ---
 
@@ -41,7 +56,7 @@ SDD/
 ├── evaluator/                       # 12 项企业契约黑盒评测引擎 & 对比评分卡
 └── scripts/
     ├── validate_openspec.py         # 纯 Python 严格 OpenSpec 2.1 校验器（支持 --use-npx 叠加官方 CLI）
-    └── reset_playground.py          # 重置 playground/ 给学员亲手体验 A/B 对比
+    └── reset_playground.py          # 重置 playground/ 给用户亲手体验 A/B 对比
 ```
 
 ---
@@ -65,7 +80,7 @@ uv run python -m evaluator.compare
 
 ---
 
-## 4. 学员亲手实战：在 `playground/` 里完整走一遍 Vibe → SDD 逆转
+## 4. 用户亲手实战：在 `playground/` 里完整走一遍 Vibe → SDD 逆转
 
 > **建议打开方式**：用 VS Code **单独打开 `SDD/` 文件夹**，即可同时识别 OpenSpec 生成的 `.agents/skills/` 以及 `.github/skills/`、`.github/agents/`。
 

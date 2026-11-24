@@ -1,7 +1,7 @@
 # GitHub Copilot 2026-11 新旧能力适配与替代方案对照表
 
 > 核对基准：2026 年 11 月 VS Code 官方文档与 GitHub Copilot 官方文档。  
-> 目的：确保本实验仓库（`GHCP_Lab`）所展示的所有高级能力均适配当前最新版本，对旧 GH-300 教材中已过时或被替代的机制给出明确替代方案。
+> 目的：确保本实验仓库（`GHCP_Lab`）所展示的所有高级能力均适配当前最新版本，对已过时或被替代的机制给出明确替代方案。
 
 | 旧课程/早期教材写法 | 2026-11 当前状态 | 本仓库采用的新方案 / 替代功能 | 对应实验 |
 |---|---|---|---|
@@ -16,4 +16,4 @@
 | **Premium Request Units (PRUs) + 降级回退** | 已于 2026-06-01 切换 | 全面采用 **GitHub AI Credits**（按实际 token 计费，Business/Enterprise 组织池化 + 四级预算控制，无旧版自动回退） | Lab 05 |
 | **GitHub Spark (`github.com`)** | 已于 **2026-08-31 退役** | 本实验仓库已彻底移除 Spark 相关内容，改以 Agent Mode + SDD 工程闭环替代 | 全局 |
 | **依赖原生 C++ 编译扩展（如 `better-sqlite3`）** | 跨 OS / 架构易编译失败 | 本仓库全面采用 **Python 3.11+ + `uv` 统一环境管理**，Lab 04 直接使用 Python 标准库 **`sqlite3`**，实现零 C++ 编译依赖跨平台运行真实 SQL 注入演示 | Lab 04、全局 |
-| **需要额外装 Node.js 才能做 SDD 校验** | 限制纯 Python 学员开箱体验 | SDD 内置严格遵循 OpenSpec 2.1 规范的纯 Python 校验器（`uv run python scripts/validate_openspec.py`），并支持有 Node 环境时可选叠加 `--use-npx` 调用官方 `@fission-ai/openspec` CLI | SDD |
+| **需要额外装 Node.js 才能做 SDD 校验** | 限制纯 Python 用户开箱体验 | SDD 内置严格遵循 OpenSpec 2.1 规范的纯 Python 校验器（`uv run python scripts/validate_openspec.py`），并支持有 Node 环境时可选叠加 `--use-npx` 调用官方 `@fission-ai/openspec` CLI | SDD |

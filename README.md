@@ -1,6 +1,6 @@
-# GHCP_Lab · GitHub Copilot 高级实战与 SDD 独立实验仓库（Python + uv 版）
+# GHCP_Lab · GitHub Copilot 高级实战与 SDD 独立实验
 
-> 一个**完全独立、可编程验证、可复制离线展示、同时支持云端 GitHub 联动**的 GitHub Copilot 高级能力实战仓库（**100% Python + `uv` 环境管理**，对齐 **2026-11** 最新产品形态，剔除基础 Inline Suggestion 入门演示；原 TypeScript 版本已归档保留在 `TS` 分支）。  
+> 一个**完全独立、可编程验证、可复制离线展示、同时支持云端 GitHub 联动**的 GitHub Copilot 高级能力实战仓库（对齐 **2026-11**）。  
 > 远端仓库：`https://github.com/tianputao/GHCP_Lab`
 
 ---
@@ -28,7 +28,7 @@ GHCP_Lab/
 │   └── lab05-enterprise-governance-and-capstone/ # FastAPI · Content Exclusions、IP Indemnity、AI Credits 优化 & 8步 Capstone
 │
 └── SDD/                                       # 【板块二】独立 SDD 深度对比实验（Vibe Coding vs OpenSpec · FastAPI）
-    ├── README.md                              # 3 分钟讲师震撼演示 + 30 分钟学员 Playground 实战手册
+    ├── README.md                              # 3 分钟讲师演示 + 30 分钟用户 Playground 实战手册
     ├── openspec/                              # 真实 OpenSpec 2.1 工件链（内置纯 Python 严格校验 + 可选 npx 交叉校验）
     ├── .agents/skills/ & .github/             # OpenSpec 官方技能 + grill-me / sdd-apply-tdd / sdd-verify + 只读评审 Agent
     ├── base_app/                              # Brownfield 干净起点
@@ -41,10 +41,10 @@ GHCP_Lab/
 
 ## 环境前置要求
 
-- **仅需安装 [`uv`](https://docs.astral.sh/uv/getting-started/installation/)**（`uv` 会按 `.python-version` 自动下载并管理 Python 3.12 虚拟环境，学员无需手工装 Python、conda 或 Node.js！）
+- **仅需安装 [`uv`](https://docs.astral.sh/uv/getting-started/installation/)**（`uv` 会按 `.python-version` 自动下载并管理 Python 3.12 虚拟环境，无需手工装 Python、conda 或 Node.js！）
   - macOS / Linux：`curl -LsSf https://astral.sh/uv/install.sh | sh`
   - Windows PowerShell：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-- **VS Code**（最新稳定版）+ **GitHub Copilot** 扩展 + **Python** 扩展
+- **VS Code**（最新稳定版）+ **GitHub Copilot** 扩展 / **GHCP App** + **Python** 扩展（绝大多数实验均可在 GHCP App 中完成；仅 Lab 04 本地 Source Control 行内 Review 为 VS Code 专属 UI）
 - **可选（云端/CLI 演示）**：GitHub CLI（`gh`）与独立 `copilot` CLI；付费 Copilot 计划（体验 Cloud Agent / Spaces / Code Review）
 
 ---
@@ -71,7 +71,7 @@ uv run ghcp-lab reset
 
 ---
 
-## 推荐演示 / 学员动手顺序
+## 动手顺序
 
 ### 路线一：GitHub Copilot 高级工程能力（2–3 小时）
 1. **[Lab 01 · Plan / Agent / Autopilot / Cloud Agent](labs/lab01-agent-plan-and-autopilot/README.md)**：体验 Plan → 人工审批 → Agent/Autopilot 闭环、Task-Aware Auto，并用 `.github/ISSUE_TEMPLATE/cloud-agent-task.yml` 在 `tianputao/GHCP_Lab` 上实测 Cloud Agent。
@@ -83,13 +83,13 @@ uv run ghcp-lab reset
 ### 路线二：SDD 规格驱动开发专题（45–60 分钟）
 - 直接进入 **[SDD/README.md](SDD/README.md)**：
   - 先跑 `uv run ghcp-lab sdd-compare` 展示 Vibe Coding“自身测试全绿但企业 12 项契约大面积踩坑” vs SDD“OpenSpec + Skills + TDD 一次性 12/12 全绿”；
-  - 再用 VS Code 单独打开 `SDD/` 目录，在 `playground/` 中带学员亲手完成从 Vibe Coding 到 `/grill-me` → `SDD Architect` → `/sdd-apply-tdd` → `/sdd-verify` 的完整逆转！
+  - 再用 VS Code（或 GHCP App）单独打开 `SDD/` 目录，先运行 `uv run python scripts/reset_playground.py`（或在根目录运行 `uv run ghcp-lab reset`）生成 `playground/` 沙盒，再带领用户在 `playground/` 中亲手完成从 Vibe Coding 到 `/grill-me` → `SDD Architect` → `/sdd-apply-tdd` → `/sdd-verify` 的完整逆转！
 
 ---
 
 ## 离线拷贝与跨机展示说明
 
-- 整个仓库**纯 Python + `uv` 零 Node.js 硬依赖**，并自带锁定的 `uv.lock`；学员在 Windows / macOS / Linux 克隆后，执行 `uv sync --all-packages && uv run ghcp-lab verify` 即可开箱跑通全部本地实验与对比评测。
+- 整个仓库**纯 Python + `uv` 零 Node.js 硬依赖**，并自带锁定的 `uv.lock`；用户在 Windows / macOS / Linux 克隆后，执行 `uv sync --all-packages && uv run ghcp-lab verify` 即可开箱跑通全部本地实验与对比评测。
 - 每个子工程都带有独立的 `pyproject.toml`，既支持在根目录统一运行，也支持把单个子工程独立拷贝出去运行。
 - 云端能力（Cloud Agent、Code Review、CodeQL Autofix、Copilot Spaces）已全部预先配置好模板、Workflow 与知识库文档，推送到 `https://github.com/tianputao/GHCP_Lab` 即可直接演示。
 - 详细的新旧功能替代说明请先阅读 **[COMPATIBILITY-2026.md](COMPATIBILITY-2026.md)**。

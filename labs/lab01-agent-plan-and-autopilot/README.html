@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 01 · Plan、Agent / Autopilot 与 Cloud Agent · GitHub Copilot 实战课程</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-prompt: #eef2ff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-prompt: #c7d2fe;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.10);
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.10);
+  --green: #059669;
+  --green-soft: rgba(5, 150, 105, 0.10);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.10);
+  --code-bg: #0f172a;
+  --code-header: #1e293b;
+  --code-text: #e2e8f0;
+  --inline-code-bg: #eef2ff;
+  --inline-code-text: #3730a3;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(79, 70, 229, 0.18);
+  --hero-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0f4c81 100%);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-elev: #111827;
+  --bg-subtle: #1e293b;
+  --bg-prompt: rgba(79, 70, 229, 0.14);
+  --border: #1f2937;
+  --border-strong: #334155;
+  --border-prompt: rgba(129, 140, 248, 0.35);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-soft: rgba(129, 140, 248, 0.16);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --code-bg: #020617;
+  --code-header: #0f172a;
+  --code-text: #e2e8f0;
+  --inline-code-bg: rgba(129, 140, 248, 0.16);
+  --inline-code-text: #c7d2fe;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+  --hero-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #0c4a6e 100%);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sticky Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.brand:hover { text-decoration: none; }
+.brand-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.nav-link {
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.nav-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Page Shell */
+.shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sidebar TOC */
+.sidebar {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  padding: 18px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin: 0 0 10px;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.toc-list a {
+  display: block;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  line-height: 1.45;
+  transition: all 0.15s ease;
+}
+.toc-list a:hover {
+  color: var(--text);
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+.toc-list a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+.toc-list li.toc-sub a {
+  padding-left: 20px;
+  font-size: 12.5px;
+}
+
+/* Progress Widget inside Sidebar */
+.progress-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+.progress-bar {
+  height: 7px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4f46e5, #10b981);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.progress-reset {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.progress-reset:hover { color: var(--primary); text-decoration: underline; }
+
+/* Main Content */
+.main { min-width: 0; }
+
+/* Hero */
+.hero {
+  background: var(--hero-grad);
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 34px 36px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26), transparent 70%);
+  pointer-events: none;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.badge-accent { background: rgba(56, 189, 248, 0.24); border-color: rgba(56, 189, 248, 0.45); }
+.badge-green { background: rgba(16, 185, 129, 0.24); border-color: rgba(52, 211, 153, 0.45); }
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 29px;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+.hero p.hero-sub {
+  margin: 0;
+  font-size: 15.5px;
+  color: rgba(241, 245, 249, 0.90);
+  max-width: 78ch;
+}
+.hero-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff !important;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-hero-primary {
+  background: #ffffff;
+  color: #1e1b4b !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+.btn-hero-primary:hover { background: #eef2ff; transform: translateY(-1px); }
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.20); }
+
+/* Section Cards */
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.card h3 {
+  margin: 22px 0 10px;
+  font-size: 16.5px;
+  color: var(--text);
+}
+.card h4 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+.step-check-label {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  cursor: pointer;
+  user-select: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.step-check-label:hover { border-color: var(--green); color: var(--green); }
+.step-check-label input { accent-color: var(--green); cursor: pointer; }
+.step-check-label.checked {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Callouts */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  font-size: 14.5px;
+}
+.callout-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.callout.info { border-left-color: var(--cyan); background: var(--cyan-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.success { border-left-color: var(--green); background: var(--green-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+
+/* Lists & Inline Code */
+ul, ol { padding-left: 22px; margin: 10px 0; }
+li { margin: 6px 0; }
+p { margin: 10px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--inline-code-bg);
+  color: var(--inline-code-text);
+  padding: 2px 6px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+/* Code Blocks & Copilot Prompt Cards */
+.code-block, .prompt-block {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.code-block { background: var(--code-bg); border-color: #1e293b; }
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--code-header);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.code-block pre {
+  margin: 0;
+  padding: 15px 16px;
+  overflow-x: auto;
+  color: var(--code-text);
+  font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+.code-block pre code, .prompt-block pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  word-break: normal;
+}
+
+.prompt-block {
+  background: var(--bg-prompt);
+  border: 1.5px solid var(--border-prompt);
+}
+.prompt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.prompt-block pre {
+  margin: 0;
+  padding: 15px 16px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+
+.copy-btn {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.copy-btn:hover { background: rgba(79, 70, 229, 0.25); color: #fff; border-color: var(--primary); }
+.prompt-header .copy-btn {
+  background: var(--bg-elev);
+  color: var(--primary);
+  border-color: var(--border-prompt);
+}
+.prompt-header .copy-btn:hover { background: var(--primary); color: #fff; }
+.copy-btn.copied { background: var(--green) !important; color: #fff !important; border-color: var(--green) !important; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 35%, transparent); }
+
+/* Grids for Teaching Guide */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.pillar-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 18px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.pillar-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.pillar-card h3 { margin: 0 0 6px; font-size: 16px; }
+.pillar-card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Lab Deep-Dive Cards in Teaching Guide */
+.lab-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.lab-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, #4f46e5, #06b6d4);
+}
+.lab-card.sdd-accent::before {
+  background: linear-gradient(180deg, #059669, #0ea5e9);
+}
+.lab-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.lab-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.lab-card.sdd-accent .lab-tag { background: var(--green-soft); color: var(--green); }
+.lab-card-head h3 { margin: 0; font-size: 20px; line-height: 1.35; }
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.meta-pill {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+.sub-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px 17px;
+}
+.sub-box h4 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sub-box ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.sub-box li { margin: 5px 0; }
+.vs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.vs-before, .vs-after {
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 14px;
+}
+.vs-before {
+  background: var(--red-soft);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+}
+.vs-after {
+  background: var(--green-soft);
+  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+}
+.vs-label { font-weight: 800; font-size: 12.5px; margin-bottom: 5px; display: block; }
+.vs-before .vs-label { color: var(--red); }
+.vs-after .vs-label { color: var(--green); }
+
+/* Schedule Cards */
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.track-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.track-time {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.track-card h3 { margin: 0; font-size: 17px; }
+.track-card ol { margin: 4px 0 0; padding-left: 20px; font-size: 14px; }
+
+/* Prev / Next Footer */
+.pager {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.16s ease;
+  text-decoration: none !important;
+}
+.pager-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.pager-card.next { text-align: right; }
+.pager-dir { font-size: 12px; color: var(--text-faint); font-weight: 600; }
+.pager-title { font-size: 15px; color: var(--text); font-weight: 700; }
+
+.footer {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; max-height: none; }
+  .vs-row { grid-template-columns: 1fr; }
+  .pager { grid-template-columns: 1fr; }
+  .hero { padding: 26px 22px; }
+  .hero h1 { font-size: 24px; }
+  .card, .lab-card { padding: 20px 18px; }
+}
+
+@media print {
+  .topbar, .sidebar, .copy-btn, .hero-actions, .pager, .step-check-label { display: none !important; }
+  .shell { grid-template-columns: 1fr; padding: 0; }
+  .card, .lab-card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body data-page-key="lab01">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../TEACHING_GUIDE.html">
+        <span class="brand-dot">CP</span>
+        <span>GitHub Copilot 实战教程</span>
+      </a>
+      <nav class="nav-links" aria-label="课程导航">
+        <a class="nav-link" href="../../TEACHING_GUIDE.html">总教学指南</a>
+        <a class="nav-link" href="../../README.html">仓库总览</a>
+        <a class="nav-link" href="../../labs/README.html">实验路线图</a>
+        <a class="nav-link active" href="../../labs/lab01-agent-plan-and-autopilot/README.html">Lab 01</a>
+        <a class="nav-link" href="../../labs/lab02-customization-skills-hooks/README.html">Lab 02</a>
+        <a class="nav-link" href="../../labs/lab03-mcp-server-and-tools/README.html">Lab 03</a>
+        <a class="nav-link" href="../../labs/lab04-testing-security-and-review/README.html">Lab 04</a>
+        <a class="nav-link" href="../../labs/lab05-enterprise-governance-and-capstone/README.html">Lab 05</a>
+        <a class="nav-link" href="../../SDD/README.html">SDD 专题</a>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle">☾ 深色模式</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#step0">0. 启动前验证基线</a></li>
+            <li><a href="#ex1">练习 1：Plan → 审批 → Agent/Autopilot 游标分页</a></li>
+            <li><a href="#ex2">练习 2：观察 Agent 错误自愈循环（限流中间件）</a></li>
+            <li><a href="#ex3">练习 3：现代 Copilot CLI 终端工作流</a></li>
+            <li><a href="#ex4">练习 4：GitHub Issue → Cloud Agent 异步交付</a></li>
+            <li><a href="#cleanup">完成后清理现场</a></li>
+      </ul>
+      
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>实操进度</span>
+            <strong id="progress-text">0 步完成</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <button type="button" class="progress-reset" id="progress-reset">重置本页打卡</button>
+        </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">Lab 01 · 自主工程闭环</span>
+          <span class="badge badge-green">预计 25–35 分钟</span>
+          <span class="badge ">FastAPI · pytest · mypy</span>
+        </div>
+        <h1>Lab 01 · Plan Mode、Agent / Autopilot、Auto 路由与 Cloud Agent 委派</h1>
+        <p class="hero-sub">掌握 Plan → 人工审批 → Agent/Autopilot 自主闭环、Task-Aware Auto 智能模型路由、多文件错误自愈、Copilot CLI 与云端 Issue 异步交付。</p>
+        <div class="hero-actions"><a class="btn btn-hero-ghost" href="../../TEACHING_GUIDE.html#guide-lab01">← 查看本实验教学目的与带教要点</a></div>
+      </section>
+
+      <div class="callout info"><div class="callout-title">📂 建议打开方式</div><div>用 VS Code 单独打开目录 <code>labs/lab01-agent-plan-and-autopilot/</code>（或在根目录打开并用 <code>#file</code> 精准指定文件路径）。</div></div><section class="card" id="step0"><h2><span>0. 启动前验证基线</span><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="l1-s0" />已完成</label></h2><p>进入本实验目录并确认基线类型检查与单元测试全部通过（如独立拷贝本目录，请先执行一次 <code>uv sync</code>）：</p><div class="code-block"><div class="code-header"><span>验证基线环境</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd labs/lab01-agent-plan-and-autopilot
+uv run mypy src tests &amp;&amp; uv run pytest</code></pre></div><div class="callout success"><div class="callout-title">✅ 预期结果</div><div>3 个基线测试全部通过（项目默认内置 25 条确定性种子任务，便于测试多页游标分页）。</div></div></section><section class="card" id="ex1"><h2><span>练习 1：Plan Mode → 人工审批 → Agent / Autopilot 实现游标分页</span><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="l1-ex1" />已完成</label></h2><h3>为什么要先 Plan 再执行？</h3><p>直接让 Agent 动手写多文件代码，容易忽略排序稳定性、非法参数返回码、向后兼容性等隐性边界。推荐的标准工程节奏是：<strong>先 Plan 审阅方案 → 再切换到 Agent 或 Autopilot 执行 → 最后由人审查 Diff 和测试</strong>。</p><h3>操作步骤</h3><ol><li>打开 VS Code Copilot Chat，在底部 <strong>Session Target</strong> 优先选择 <strong>Copilot</strong>（Agent Host 模式）。</li><li>模型选择器保持 <strong>Auto</strong>（Task-Aware Auto，观察它在规划与实现阶段自动匹配的模型）。</li><li>将模式切换到 <strong>Plan</strong>，粘贴以下需求：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Plan Mode 需求提示词（游标分页）</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>请先只读分析 #file:src/routes/tasks.py、#file:src/store.py、#file:src/models.py 和 #file:tests/test_tasks.py，
+给出为 GET /tasks 增加游标分页（cursor-based pagination）的详细实施计划，先不要修改代码。
+
+需求与验收标准：
+1. 查询参数：limit（整数，默认 10，最小 1，最大 50）和可选 cursor（base64 编码的 task id）。
+2. 排序规则：按 createdAt 降序，时间相同按 id 降序保证稳定分页。
+3. 响应结构：{ data: Task[], nextCursor: string | null, hasMore: boolean }。
+4. 非法 limit（非整数、&lt;=0、&gt;50）或无效/不存在的 cursor 返回 HTTP 400，使用项目现有错误格式 { error: { code, message } }。
+5. 不破坏现有 POST / PATCH / DELETE / GET /{task_id} 接口。
+6. 更新并补充 tests/test_tasks.py，覆盖第 1 页、第 2 页、末页、非法参数和空结果。</code></pre></div><ol start="4"><li><strong>人工审核计划</strong>：仔细检查计划是否明确覆盖了“末页 <code>nextCursor: null, hasMore: false</code>”以及“非法 cursor 返回 400”。如有遗漏，先在 Plan 模式追问修正，再开始写代码。</li><li><strong>进入执行</strong>：<ul><li><strong>受控演示</strong>：点击 Plan 下方的 <strong>Start Implementation</strong>（或切回 <strong>Interactive / Agent</strong>），逐步观察它修改多文件并执行校验命令。</li><li><strong>自主执行体验（Autopilot）</strong>：在隔离分支中切换到 <strong>Autopilot</strong>，观察它自动改代码 → 跑测试 → 根据报错自修 → 直到验收通过。</li></ul></li><li><strong>人工验收</strong>：审阅全部 Diff 并运行类型检查与测试：</li></ol><div class="code-block"><div class="code-header"><span>人工最终验收</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>git diff
+uv run mypy src tests &amp;&amp; uv run pytest</code></pre></div></section><section class="card" id="ex2"><h2><span>练习 2：观察 Agent 错误自愈循环（限流中间件）</span><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="l1-ex2" />已完成</label></h2><p>本练习用于直观观察 Agent 遇到严格类型检查报错或测试失败时，如何自主完成 <code>Plan → Code → Test → Iterate</code> 自愈闭环：</p><div class="prompt-block"><div class="prompt-header"><span>💬 Agent 闭环实现提示词（滑动窗口限流中间件）</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>在 #file:src/app.py 中增加一个内存滑动窗口限流中间件，并写独立 pytest 测试验证：
+- 每个来源 IP 每分钟最多 60 次请求（可通过 create_app 参数配置上限，方便测试）
+- 返回标准响应头：X-RateLimit-Limit、X-RateLimit-Remaining、X-RateLimit-Reset
+- 超限时返回 429 Too Many Requests，响应体遵循 { error: { code: &quot;RATE_LIMITED&quot;, message } } 并带 Retry-After 头
+- /health 探针不受限流影响
+- 完成后运行 uv run mypy src tests &amp;&amp; uv run pytest 确保严格类型检查和全部测试通过</code></pre></div><div class="callout info"><div class="callout-title">👀 课堂观察点</div><div>记录 Agent 一共经历了多少次“运行测试/mypy → 读取报错 → 自动修复 → 重跑验证”，体会闭环工具执行与纯聊天生成代码的本质差异。</div></div></section><section class="card" id="ex3"><h2><span>练习 3：现代 Copilot CLI 终端工作流（可选）</span><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="l1-ex3" />已完成</label></h2><p>需本机已安装独立 <code>copilot</code> CLI，在终端体验与 IDE 同源的代理能力（支持 <code>@file</code>、<code>/plan</code> 与 <code>Shift+Tab</code> 切换模式）：</p><div class="code-block"><div class="code-header"><span>Copilot CLI 演示命令</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># 启动交互式终端助手
+copilot
+
+# 在 copilot 会话内尝试以下命令：
+@src/routes/tasks.py 解释当前路由校验有哪些重复逻辑
+/plan 为 GET /tasks 增加按 status 和 priority 过滤的能力，暂不改文件
+# 按 Shift+Tab 切换 standard / plan / autopilot 模式
+
+# 或非交互受限续跑演示（建议在隔离分支运行）
+copilot --autopilot --max-autopilot-continues 5 -p &quot;运行 uv run pytest 并总结当前测试覆盖缺口，不修改代码&quot;</code></pre></div></section><section class="card" id="ex4"><h2><span>练习 4：GitHub Issue → Copilot Cloud Agent 云端异步交付</span><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="l1-ex4" />已完成</label></h2><p>仓库已预置好 Issue 模板与 GitHub Actions CI（<code>.github/workflows/ci.yml</code>），推送到 GitHub 后即可体验云端异步委派：</p><ol><li>打开仓库的 <strong>Issues → New issue</strong>，选择 <strong>Cloud Agent Task (Lab 01)</strong> 模板提交 Issue。</li><li>在 Issue 右侧 <strong>Assignees</strong> 选择 <strong>Copilot</strong>（需要已启用 Cloud Agent 策略的付费 Copilot 计划），或在终端执行：</li></ol><div class="code-block"><div class="code-header"><span>通过 GitHub CLI 委派给 Cloud Agent</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>gh issue edit &lt;ISSUE_NUMBER&gt; --repo &lt;OWNER&gt;/&lt;REPO&gt; --add-assignee &quot;@copilot&quot;</code></pre></div><ol start="3"><li>观察 Cloud Agent 在云端沙箱自动创建分支、编写代码、运行测试并提交 Draft PR。</li><li>打开 PR 检查 GitHub Actions CI 状态，在评论区 <code>@copilot</code> 提出一轮修改意见，体验异步迭代与人工 Merge 门禁。</li></ol></section><section class="card" id="cleanup"><h2><span>完成后清理现场（便于重复演示）</span></h2><div class="code-block"><div class="code-header"><span>还原 Lab 01 到干净基线</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>git checkout -- labs/lab01-agent-plan-and-autopilot/
+git clean -fd labs/lab01-agent-plan-and-autopilot/
+uv run mypy src tests &amp;&amp; uv run pytest</code></pre></div></section>
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="../../labs/README.html"><span class="pager-dir">← 上一页</span><span class="pager-title">Labs 01–05 实验路线图</span></a><a class="pager-card next" href="../../labs/lab02-customization-skills-hooks/README.html"><span class="pager-dir">下一页 →</span><span class="pager-title">Lab 02 · 定制化全家桶与确定性 Hooks</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="../../TEACHING_GUIDE.html">返回总教学指南</a> ·
+          <a href="../../README.html">仓库总览</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('ghcp-lab-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  const themeBtn = document.getElementById('theme-toggle');
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = isDark ? '☀ 浅色模式' : '☾ 深色模式';
+  }
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('ghcp-lab-theme', next);
+      syncThemeBtn();
+    });
+  }
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const container = btn.closest('.code-block, .prompt-block');
+      const code = container ? container.querySelector('pre') : null;
+      if (!code) return;
+      const text = code.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1600);
+    });
+  });
+
+  const pageKey = 'ghcp-lab-checks:' + (document.body.dataset.pageKey || 'default');
+  const checkboxes = Array.from(document.querySelectorAll('.step-checkbox'));
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-text');
+  const resetBtn = document.getElementById('progress-reset');
+
+  function loadChecks() {
+    try { return JSON.parse(localStorage.getItem(pageKey) || '{}'); }
+    catch { return {}; }
+  }
+  function saveChecks(state) {
+    try { localStorage.setItem(pageKey, JSON.stringify(state)); } catch {}
+  }
+  function updateProgress() {
+    if (!checkboxes.length) return;
+    const done = checkboxes.filter((c) => c.checked).length;
+    const pct = Math.round((done / checkboxes.length) * 100);
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.textContent = done + ' / ' + checkboxes.length + ' 步完成';
+    checkboxes.forEach((c) => {
+      const lbl = c.closest('.step-check-label');
+      if (lbl) lbl.classList.toggle('checked', c.checked);
+    });
+  }
+
+  if (checkboxes.length) {
+    const state = loadChecks();
+    checkboxes.forEach((c) => {
+      if (state[c.dataset.stepId]) c.checked = true;
+      c.addEventListener('change', () => {
+        const cur = loadChecks();
+        cur[c.dataset.stepId] = c.checked;
+        saveChecks(cur);
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      saveChecks({});
+      checkboxes.forEach((c) => { c.checked = false; });
+      updateProgress();
+    });
+  }
+
+  const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const targets = tocLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    );
+    targets.forEach((el) => observer.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
