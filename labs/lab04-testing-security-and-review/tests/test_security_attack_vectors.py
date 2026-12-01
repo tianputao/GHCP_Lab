@@ -17,10 +17,11 @@ def test_sql_injection_dumps_all_users_vs_parameterized_query() -> None:
     try:
         attack_payload = "' OR '1'='1' --"
 
-        # Vulnerable version leaks all 3 users including superadmin!
-        leaked = search_users_vulnerable(conn, attack_payload)
-        assert len(leaked) == 3
-        assert any(u["role"] == "admin" for u in leaked)
+        # Hardened version treats payload as a literal string -> 0 leaked rows
+        assert search_users_vulnerable(conn, attack_payload) == []
+        alice_vuln = search_users_vulnerable(conn, "alice")
+        assert len(alice_vuln) == 1
+        assert alice_vuln[0]["email"] == "alice@example.com"
 
         # Parameterized version treats payload as a literal string -> 0 leaked rows
         safe = search_users_safe(conn, attack_payload)
@@ -35,8 +36,12 @@ def test_sql_injection_dumps_all_users_vs_parameterized_query() -> None:
 
 
 def test_eval_executes_expression_while_hardened_parser_rejects_it() -> None:
-    # Vulnerable eval() executes arbitrary Python expressions instead of plain numbers
-    assert apply_discount_vulnerable(100, "5 + 5") == 90.0
+    # Hardened version accepts plain numbers and rejects expressions/injections
+    assert apply_discount_vulnerable(100, "10") == 90.0
+    with pytest.raises(ValueError):
+        apply_discount_vulnerable(100, "5 + 5")
+    with pytest.raises(ValueError):
+        apply_discount_vulnerable(100, "__import__('os').environ")
 
     # Safe version accepts plain numbers and rejects expressions/injections
     assert apply_discount_safe(100, "10") == 90.0

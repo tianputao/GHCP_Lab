@@ -41,12 +41,11 @@ def _rows_to_dicts(rows: list[tuple[int, str, str, str]]) -> list[UserRow]:
 
 
 def search_users_vulnerable(conn: sqlite3.Connection, username: str) -> list[UserRow]:
-    """INTENTIONALLY VULNERABLE: f-string interpolation in SQL query (OWASP A03).
-
-    Attack payload `' OR '1'='1' --` dumps all rows including `superadmin`.
-    """
-    sql = f"SELECT id, username, role, email FROM users WHERE username = '{username}'"
-    cursor = conn.execute(sql)
+    """Hardened with a parameterized SQL query using `?` placeholder."""
+    cursor = conn.execute(
+        "SELECT id, username, role, email FROM users WHERE username = ?",
+        (username,),
+    )
     return _rows_to_dicts(cursor.fetchall())
 
 
