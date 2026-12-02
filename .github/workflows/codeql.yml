@@ -2,9 +2,15 @@ name: CodeQL Security Scan (Lab 04 Autofix Demo)
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - 'lab04-codeql-*'
+    paths:
+      - 'labs/lab04-testing-security-and-review/src/api_demo.py'
   pull_request:
     branches: [main]
+    paths:
+      - 'labs/lab04-testing-security-and-review/src/api_demo.py'
   workflow_dispatch:
 
 permissions:

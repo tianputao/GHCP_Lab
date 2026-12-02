@@ -147,61 +147,42 @@ uv run ghcp-lab stop-preview lab04
 ## Task 4：CodeQL + Copilot Autofix（云端静态安全扫描与一键补丁）
 
 > **CodeQL 和 Copilot Autofix 是什么？环境在哪里？怎么配置出来的？**
-> - **什么是 CodeQL**：GitHub 原生企业级**静态应用安全测试（SAST）扫描引擎**。不同于简单的关键字查找，它会把整个仓库代码解析成“数据流图”，专门追踪“外部输入有没有一路流进 SQL 查询或 `eval()` 等高危危险函数”，精准报出 OWASP 漏洞。
-> - **什么是 Copilot Autofix**：CodeQL 扫出安全告警后，Copilot 直接在告警页生成**带漏洞原理解释的修复代码补丁**，工程师审查确认后可一键建 PR 修复，把平均漏洞修复时间（MTTR）从数天压到几分钟。
-> - **运行环境在哪里**：扫描跑在 **GitHub Actions 托管的 `ubuntu-latest` 运行器**上，本机无需安装 CodeQL；走终端路线只需安装并登录 GitHub CLI（`gh`）。
-> - **怎么配置出来的**：本仓库已预置 **`.github/workflows/codeql.yml`**：
->   1. `push` 到 `main`、提交以 `main` 为目标的 PR，或通过 `workflow_dispatch` 从网页或终端手动触发扫描；
->   2. `github/codeql-action/init@v4` + `languages: python` — 指定扫描 Python 代码（`src/api_demo.py` 作为离线教学路由，将 HTTP 查询参数静态连通至 `search_users_vulnerable` 与 `apply_discount_vulnerable`，让 CodeQL 追踪完整的数据流路径）；
->   3. `permissions: security-events: write` — 将结果自动上报到 GitHub 仓库的 **Security → Code scanning alerts** 看板。
-> - **权限与费用说明**：对 **Public（公开）仓库**，GitHub 免费开放 CodeQL 与 Copilot Autofix；**Private（私有）仓库**需要开启 GitHub Code Security / Advanced Security。另外 GitHub 仅向拥有仓库写权限的成员展示安全告警，因此**必须在你自己 Fork 的仓库中查看**。
+> - **什么是 CodeQL**：GitHub 原生企业级**静态应用安全测试（SAST）扫描引擎**。不同于简单的关键字查找，它会把整个仓库代码解析成“数据流图”，专门追踪“外部输入（HTTP 查询参数）有没有一路流进 SQL 查询或 `eval()` 等高危危险函数”，精准报出 OWASP 漏洞。
+> - **什么是 Copilot Autofix**：CodeQL 扫出安全告警后，Copilot 直接在 PR 和告警页生成**带漏洞原理解释的修复代码补丁**，工程师审查确认后可一键采纳修复，把平均漏洞修复时间（MTTR）从数天压到几分钟。
+> - **运行环境在哪里**：扫描完全跑在 **GitHub Actions 托管的 `ubuntu-latest` 运行器**上，**本机无需安装任何 CodeQL 软件**！
+> - **怎么配置出来的（专属隔离触发）**：本仓库已预置 **`.github/workflows/codeql.yml`**（使用 `codeql-action@v4`），并刻意加上了路径过滤 `paths: ['labs/lab04-testing-security-and-review/src/api_demo.py']`：
+>   1. **绝不干扰其他实验**：你修改 Lab 01/02/03/05、SDD、文档或 Lab 04 Task 1–3 时，**不会**白跑 CodeQL；
+>   2. **只在 Lab 04 Task 4 触发**：仅当你按下方步骤取消 `src/api_demo.py` 中的 Task 4 演练路由注释并 `git push` 到 `lab04-codeql-*` 分支（或提 PR）时，才会自动触发扫描；
+>   3. **`main` 始终保持 0 告警基线**：默认状态下 `src/api_demo.py` 只挂载安全路由，他人 Fork 后看到的是干净的 0 告警状态，演示完一条 `reset` 命令即可完全复原。
+> - **权限与费用说明**：对 **Public（公开）仓库**，GitHub 免费开放 CodeQL 与 Copilot Autofix；**Private（私有）仓库**需要开启 GitHub Code Security / Advanced Security。另外 GitHub 仅向拥有仓库写权限的成员展示安全告警，因此**必须在自己有写权限的仓库（如自己的 Fork）中操作**。
 
-任选一种路线触发扫描，不需要两边都跑。
-
-### 路线 A：网页操作
-1. **启用 Fork 仓库的 Actions 并一键触发扫描**：
-   - 打开**你自己 Fork 的仓库**主页（`https://github.com/<你的GitHub用户名>/GHCP_Lab`），点击顶部 **Actions** 页签；
-   - 如果页面提示工作流被暂停，点击绿色按钮 **“I understand my workflows, go ahead and enable them”**；
-   - 在左侧工作流列表选中 **`CodeQL Security Scan (Lab 04 Autofix Demo)`** → 点击右侧 **`Run workflow`** → 选择 **`main`** 分支点绿色 **`Run workflow`** 按钮。
-   > **为什么扫 `main`？** 两条路线都扫描 GitHub 上 `main` 的已提交代码，不受本机当前分支或 Task 2 尚未推送的修改影响。
-2. **查看 CodeQL 扫描结果**：
-   - 等待 `CodeQL Security Scan` 运行完成。绿色对勾表示工作流执行成功，不代表没有告警；
-   - 点击仓库顶部的 **Security** 页签 → 左侧菜单选择 **Code scanning**（告警列表）；
-   - 如果有告警，点进详情并展开 **Show paths** 查看相关数据流。实际告警取决于远端代码和扫描规则，不保证一定出现 SQL 注入或 `eval()` 告警。
-3. **体验 Copilot Autofix 一键生成修复补丁**：
-   - 对支持 Autofix 的告警，在详情页点击 **Generate fix（Copilot Autofix）**；
-   - 仔细审阅 Copilot 自动生成的 **代码 Diff 补丁** 与 **漏洞成因/修复说明**（也可点击 **Create PR with fix** 体验一键提修复 PR）。
+### 操作步骤（本地取消注释 + push 自动触发，网页直观体验 Autofix，约 3 分钟）
+1. **确认仓库 Actions 已启用**（首次 Fork 时需要）：打开你的 GitHub 仓库 → **Actions** 页签，如提示工作流默认暂停，点击绿色按钮 **“I understand my workflows, go ahead and enable them”**。
+2. **切出临时分支并打开 `src/api_demo.py` 中的 Task 4 演练开关**：
+   - 在终端新建临时分支（绝不直接污染 `main`）：
+     ```bash
+     git checkout -b lab04-codeql-autofix-demo
+     ```
+   - 打开 `labs/lab04-testing-security-and-review/src/api_demo.py`，**取消文件末尾 `legacy_search_users_endpoint` 与 `legacy_preview_discount_endpoint` 两条离线教学路由的注释**并保存（也可直接让 Copilot 帮你取消这两段注释）。
+3. **仅提交 `src/api_demo.py` 并 `git push` 自动触发 CodeQL**：
+   ```bash
+   git add :/labs/lab04-testing-security-and-review/src/api_demo.py
+   git commit -m "demo(lab04): trigger CodeQL and Copilot Autofix"
+   git push -u origin lab04-codeql-autofix-demo
+   ```
+   > **✨ 为什么一 `push` 就能触发，且只针对 Lab 04 Task 4？** 因为 `codeql.yml` 监听 `push` 到 `lab04-codeql-*` 分支且路径精准锁定在 `labs/lab04-testing-security-and-review/src/api_demo.py`。此时打开仓库 **Actions** 页签就能立刻看到 `CodeQL Security Scan` 已自动跑起来！
+4. **在 GitHub 网页新建 PR，直观查看 CodeQL 告警 + Copilot Autofix 一键补丁**：
+   - 打开仓库主页，点击顶部黄色提示条的 **Compare & pull request** → 标题填写 **`Lab 04 CodeQL Autofix demo`** → 点击 **Create pull request**；
+   - 等待约 1 分钟待 `CodeQL / Analyze Python` 扫描完成，直接留在 PR 页面即可看到：
+     - **Checks / Files changed** 中直接标出 Python **SQL 注入（High）** 与 **`eval()` 代码注入（Critical）** 两条高危告警；
+     - 点击告警展开 **Show paths**，直观看到 HTTP 查询参数一路流向 `conn.execute(sql)` 与 `eval(rule)` 的完整数据流路径；
+     - 告警下方已自动附带 **Copilot Autofix 生成的修复补丁与漏洞原理解释**（支持点击 **Commit suggestion** 体验一键修复，也可到 **Security → Code scanning** 按分支查看告警详情）。
    - **安全责任红线**：Autofix 提供的是高质量修复建议，但工程师必须结合业务上下文与测试完成人工审查，对最终合入的代码负全责，切勿盲目点接受。
-
-### 路线 B：从本地终端触发并查看结果
-
-先用 `gh auth status` 确认已登录对 Fork 有写权限的账号，并确认 Fork 已启用 Actions、默认分支上已有该工作流。把下列命令里的 `OWNER/GHCP_Lab` 换成你自己的仓库全名。
-
-**1. 手动触发扫描**。等同于网页上的 **Run workflow → main**，不需要切换本地分支、不需要提交或 `git push`。
-
-```bash
-gh workflow run codeql.yml --repo OWNER/GHCP_Lab --ref main
-```
-
-**2. 等待云端结果**。把 `RUN_ID` 换成刚触发的运行链接 `/actions/runs/` 后面的数字。如果命令没有返回链接，先用 `gh run list` 找到对应运行的 `ID`。
-
-```bash
-gh run list --repo OWNER/GHCP_Lab --workflow codeql.yml --branch main --event workflow_dispatch --limit 5
-gh run watch RUN_ID --repo OWNER/GHCP_Lab --exit-status
-```
-
-**3. 查看 `main` 上当前打开的 CodeQL 告警**。没有输出表示没有匹配的开放告警。若有告警，打开输出中的 `url` 可以继续查看详情和补丁。
-
-```bash
-gh api 'repos/OWNER/GHCP_Lab/code-scanning/alerts?ref=refs/heads/main&state=open&tool_name=CodeQL' --paginate --jq '.[] | {number, severity: .rule.security_severity_level, url: .html_url}'
-```
-
-**选做：用 CLI 请求生成 Autofix**。当 `main` 是默认分支且有支持 Autofix 的告警时，把 `ALERT_NUMBER` 换成上一步的告警 `number`。第一条请求生成，第二条查询状态与说明；如果仍在生成，稍后再执行查询。两条命令都不会提交代码或创建 PR，完整补丁仍可在告警页审阅。
-
-```bash
-gh api --method POST repos/OWNER/GHCP_Lab/code-scanning/alerts/ALERT_NUMBER/autofix
-gh api repos/OWNER/GHCP_Lab/code-scanning/alerts/ALERT_NUMBER/autofix
-```
+5. **切回 `main` 并一键还原本地与云端现场**（无需合并该演示 PR）：
+   ```bash
+   git checkout main
+   uv run ghcp-lab reset lab04 --cloud   # 自动恢复 src/api_demo.py 初始注释态 + 关闭演示 PR + 删除远端 lab04-codeql-autofix-demo 分支
+   ```
 
 ---
 
