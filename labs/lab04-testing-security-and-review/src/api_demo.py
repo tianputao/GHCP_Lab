@@ -63,7 +63,6 @@ def legacy_search_users_endpoint(username: str) -> dict[str, list[UserRow]]:
 
 @app.get("/legacy/discounts/preview")
 def legacy_preview_discount_endpoint(amount: float, rule: str) -> dict[str, float]:
-    """INTENTIONAL VULNERABILITY for Lab 04 Task 4: eval() code injection (OWASP A03)."""
-    percent = float(eval(rule))  # noqa: S307
-    safe_percent = min(max(percent, 0.0), 100.0)
-    return {"total": round(amount * (1.0 - safe_percent / 100.0), 2)}
+    """Legacy route kept for lab flow, but uses safe numeric discount parsing."""
+    total = apply_discount_safe(amount, rule)
+    return {"total": total}
