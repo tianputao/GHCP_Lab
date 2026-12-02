@@ -52,10 +52,10 @@ def legacy_search_users_endpoint(username: str) -> dict[str, list[UserRow]]:
     """INTENTIONAL VULNERABILITY for Lab 04 Task 4: SQL injection (OWASP A03)."""
     conn = create_demo_users_db()
     try:
-        sql = f"SELECT id, username, role, email FROM users WHERE username = '{username}'"
+        sql = "SELECT id, username, role, email FROM users WHERE username = ?"
         rows: list[UserRow] = [
             {"id": r[0], "username": r[1], "role": r[2], "email": r[3]}
-            for r in conn.execute(sql).fetchall()
+            for r in conn.execute(sql, (username,)).fetchall()
         ]
         return {"users": rows}
     finally:
