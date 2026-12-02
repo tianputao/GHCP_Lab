@@ -3,7 +3,9 @@ name = "lab04-testing-security-and-review"
 version = "2.0.0"
 description = "Lab 04: AI TDD, Tautological Test Detection, Live Python sqlite3 SQLi & eval() Remediation, Code Review & CodeQL Autofix"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115.0",
+]
 
 [dependency-groups]
 dev = [

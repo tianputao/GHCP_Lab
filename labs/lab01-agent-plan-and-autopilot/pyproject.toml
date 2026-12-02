@@ -1,7 +1,7 @@
 [project]
 name = "lab01-agent-plan-and-autopilot"
 version = "2.0.0"
-description = "Lab 01: Plan Mode, Agent Mode, Autopilot, Task-Aware Auto, Copilot CLI & Cloud Agent (Python + FastAPI)"
+description = "Lab 01: Plan Mode, Agent Mode, Autopilot, Task-Aware Auto/Copilot Fusion, Copilot CLI & Cloud Agent (Python + FastAPI)"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",

@@ -1,6 +1,8 @@
 # SDD 独立实战实验：Vibe Coding vs Specification-Driven Development（Python + uv + OpenSpec + 12 项企业契约评测）
 
-> **核心目标**：用同一个真实企业级 Brownfield 业务场景（**订单部分退款升级 · FastAPI**），让用户和客户在 **3 秒钟内直观看到“不用 SDD（Vibe Coding）”与“使用 SDD（OpenSpec + Agent Skills + TDD）”的本质差距**，并支持在 `playground/` 中无限次复刻动手对比（零 Node.js 硬依赖，仅装 `uv` 即可开箱跑通）。
+> **项目与业务背景**：本工程是一个**已在线上运行的电商订单服务（Brownfield 存量系统，FastAPI）**，已支持创建订单、支付和查询订单。现在业务提出升级需求——新增“**订单部分退款**”，背后暗藏 12 项真实金融与合规契约（分整数精度防浮点误差、优惠券实付上限、订单状态机、幂等防双倍退钱、≥500 元四眼审批、不可变审计日志、不可破坏既有错误格式）。  
+> **预计时长**：50–65 分钟（含 3 分钟可视化大屏对比 + 30 分钟双轮逆转实战）  
+> **核心目标**：用同一个真实企业级 Brownfield 业务场景，让用户和客户在 **3 秒钟内直观看到“不用 SDD（Vibe Coding）”与“使用 SDD（OpenSpec + Agent Skills + TDD）”的本质差距**，并支持在 `playground/` 中无限次复刻动手对比（零 Node.js 硬依赖，仅装 `uv` 即可开箱跑通）。
 
 ---
 
@@ -61,7 +63,17 @@ SDD/
 
 ---
 
-## 3. 讲师 3 分钟震撼现场演示（一键可重复运行）
+## 3. 讲师 3 分钟震撼现场演示（网页大屏 / 终端命令双支持）
+
+> **最直观方式（推荐）**：启动可视化对比与跑分大屏（`http://127.0.0.1:8006`），一屏直观对比 12 项企业金融契约的红绿矩阵，还支持直接在网页里一键重置并评测你的 `playground/` 得分！
+> ```bash
+> cd SDD
+> uv run python scripts/demo_ui.py
+> # 关闭对比大屏 Web 服务（也可在启动终端按 Ctrl+C）：
+> uv run ghcp-lab stop-preview sdd
+> ```
+
+也可在终端依次运行以下 3 条命令查看纯文本评分卡：
 
 ```bash
 cd SDD
@@ -82,11 +94,12 @@ uv run python -m evaluator.compare
 
 ## 4. 用户亲手实战：在 `playground/` 里完整走一遍 Vibe → SDD 逆转
 
-> **建议打开方式**：用 VS Code **单独打开 `SDD/` 文件夹**，即可同时识别 OpenSpec 生成的 `.agents/skills/` 以及 `.github/skills/`、`.github/agents/`。
+> **终端目录提示**：若前一步的大屏服务仍占用原终端，请新开终端并先执行 `cd SDD` 进入本实验目录后再运行下方命令（`uv run ghcp-lab ...` 任意目录可用）。
 
 ### 第一轮：亲身体验 Vibe Coding（约 10 分钟）
 1. 初始化干净的沙盒工程：
    ```bash
+   cd SDD
    uv run python scripts/reset_playground.py
    ```
 2. 打开 `playground/src/app.py`，在 Copilot Chat 中故意不引用 OpenSpec，直接输入 `track_a_vibe_coding/prompt-used.md` 的模糊提示词让 Agent 实现部分退款。
@@ -97,9 +110,11 @@ uv run python -m evaluator.compare
    记录哪些隐含金融/合规要求被漏掉了。
 
 ### 第二轮：切到 SDD 完整工程流（约 20 分钟）
-1. 重置沙盒回到同一起跑线：
+1. 重置沙盒回到同一起跑线，并激活 SDD 专属技能与只读评审 Agent（让当前 VS Code 窗口自动加载 `/grill-me`、`/sdd-apply-tdd`、`/sdd-verify` 与 `SDD Architect` / `SDD QA Auditor`）：
    ```bash
+   cd SDD
    uv run python scripts/reset_playground.py
+   uv run ghcp-lab use sdd              # 让当前 VS Code 窗口加载 SDD 专属技能与只读评审 Agent
    ```
 2. **需求追问（原子技能 `/grill-me`）**：在 Chat 输入：
    ```text
@@ -113,7 +128,10 @@ uv run python -m evaluator.compare
    ```text
    /sdd-apply-tdd 请严格按照 openspec/changes/add-partial-refund/ 的全部规格（REQ-01..REQ-12）在 playground/src/app.py 中实现部分退款、审批与审计日志，完成后运行 uv run python -m evaluator.evaluate_playground 直到 12/12 通过。
    ```
-5. **反向一致性审计（`/sdd-verify` & `SDD QA Auditor`）**：确认每条 `REQ-XX` 都有代码与测试证据、且未触碰 Non-Goals。
+5. **反向一致性审计（`/sdd-verify` & `SDD QA Auditor`）**：切换到 **SDD QA Auditor** 或执行 `/sdd-verify`，核验每条 `REQ-XX` 均有代码与测试证据、且未触碰 Non-Goals：
+   ```text
+   /sdd-verify 请逐条核对 REQ-01..REQ-12 在 playground/ 中的代码实现与测试覆盖，确认没有遗漏任何契约且未触碰 Non-Goals。
+   ```
 
 ---
 
@@ -123,3 +141,14 @@ uv run python -m evaluator.compare
 - **OpenSpec 2.1 校验**：默认由 `scripts/validate_openspec.py` 纯 Python 严格校验（零 Node.js 依赖）；如环境已装 Node.js，可加 `--use-npx` 叠加调用官方 `@fission-ai/openspec` CLI。
 - **OpenSpec 内置 Copilot Skills**：`.agents/skills/openspec-{explore,propose,apply-change,update-change,sync-specs,archive-change}`。
 - **自定义 SDD Skills & 只读 Agents**：`.github/skills/{grill-me,sdd-apply-tdd,sdd-verify}` + `.github/agents/{sdd-architect,sdd-qa-auditor}.agent.md`。
+
+---
+
+## 6. 完成后关闭对比大屏与重置沙盒
+
+```bash
+uv run ghcp-lab stop-preview sdd     # 关闭 SDD 对比大屏 Web 服务（:8006）
+uv run ghcp-lab use none             # 卸载根目录临时挂载的 SDD 技能与评审 Agent
+uv run ghcp-lab reset sdd            # 可选：将本地 playground/ 还原到干净起跑线
+uv run ghcp-lab reset sdd --cloud    # 可选：同时关闭云端 [SDD] 模板 Issue/PR（可加 --dry-run 预览）
+```

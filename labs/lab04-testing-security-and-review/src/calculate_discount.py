@@ -28,3 +28,24 @@ def calculate_discount(
     raw_discount = (amount * percent) / 100.0
     final_discount = min(raw_discount, max_cap, amount)
     return round(final_discount, 2)
+
+
+def calculate_flash_sale_price(price: float, discount_percent: float) -> float:
+    """INTENTIONAL BUG for Lab 04 Task 1 (tautological test demo).
+
+    Should compute `price * (1 - discount_percent / 100)` (e.g., 100 with 20% off -> 80.0),
+    but accidentally adds the discount instead of subtracting it (returning 120.0)!
+    Because `tests/test_discount.py` starts with a tautological test, pytest still passes!
+    """
+    if (
+        isinstance(price, bool)
+        or isinstance(discount_percent, bool)
+        or not isinstance(price, (int, float))
+        or not isinstance(discount_percent, (int, float))
+        or not math.isfinite(price)
+        or not math.isfinite(discount_percent)
+    ):
+        raise TypeError("price and discount_percent must be finite numbers")
+    if price < 0 or discount_percent < 0 or discount_percent > 100:
+        raise ValueError("price must be >= 0 and discount_percent must be between 0 and 100")
+    return round(price * (1.0 + discount_percent / 100.0), 2)

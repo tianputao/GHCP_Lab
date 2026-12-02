@@ -6,14 +6,14 @@ import math
 
 import pytest
 
-from src.calculate_discount import calculate_discount
+from src.calculate_discount import calculate_discount, calculate_flash_sale_price
 
 
 def test_tautological_antipattern_inspect_in_lab04() -> None:
-    """TAUTOLOGICAL ANTI-PATTERN (always passes, proves nothing — inspect in Lab 04)."""
-    # BAD: computes "expected" by calling the exact same function under test!
-    expected = calculate_discount(100, 15, 20, 50)
-    assert calculate_discount(100, 15, 20, 50) == expected
+    """TAUTOLOGICAL ANTI-PATTERN (always passes even though flash sale price is wrong!)."""
+    # BAD: computes "expected" by calling the exact same buggy function under test!
+    expected = calculate_flash_sale_price(100, 20)
+    assert calculate_flash_sale_price(100, 20) == expected
 
 
 def test_real_discount_contract() -> None:

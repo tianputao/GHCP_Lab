@@ -601,6 +601,9 @@ dev = [
 name = "lab04-testing-security-and-review"
 version = "2.0.0"
 source = { virtual = "labs/lab04-testing-security-and-review" }
+dependencies = [
+    { name = "fastapi" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -609,6 +612,7 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [{ name = "fastapi", specifier = ">=0.115.0" }]
 
 [package.metadata.requires-dev]
 dev = [

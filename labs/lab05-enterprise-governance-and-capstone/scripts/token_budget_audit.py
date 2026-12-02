@@ -64,7 +64,7 @@ def main() -> None:
     print(f"Naive full-folder context estimate:    ~{naive_tokens} input tokens/turn")
     print(f"Targeted #file context estimate:       ~{targeted_tokens} input tokens/turn ({reduction_pct}% input reduction)")
     print(f"10-turn Agent session savings:         ~{(naive_tokens - targeted_tokens) * 10} input tokens saved")
-    print("Tip: Pair targeted #file context + concise instructions + Task-Aware Auto + local fast tests to optimize AI Credits.")
+    print("Tip: Pair targeted #file context + concise instructions + Task-Aware Auto/Copilot Fusion + local fast tests to optimize AI Credits.")
 
 
 if __name__ == "__main__":

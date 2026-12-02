@@ -1,0 +1,48 @@
+# ==============================================================================
+# [示例模板 - 默认不执行] Push 分支后自动创建 Draft PR 的 GitHub Actions Workflow
+# ==============================================================================
+# 说明：
+# 1. GitHub Actions 只会执行 `.github/workflows/` 下以 `.yml` 或 `.yaml` 结尾的文件。
+#    本文件刻意使用 `.yml.example` 后缀，因此默认不会被 GitHub 执行，仅作教学参考。
+# 2. 真实企业最佳实践：
+#    - 推荐在仓库 `Settings → Rules → Rulesets` 勾选
+#      `Automatically request Copilot code review`（零代码自动触发 AI 评审）；
+#    - 通常由开发者决定何时开 PR，避免半成品 push 制造大量噪音 PR 与配额消耗。
+# 3. 如确实想启用“Push 自动开 Draft PR”：
+#    a) 将本文件重命名为 `.github/workflows/auto-draft-pr.yml`；
+#    b) 在仓库 Secrets 中添加具备 `pull-requests: write` 权限的个人 PAT：`AUTO_PR_PAT`
+#       （避免使用默认 GITHUB_TOKEN，否则不会级联触发 CI / CodeQL / Copilot 自动评审）；
+#    c) 在 `Settings → Actions → General → Workflow permissions` 勾选
+#       `Allow GitHub Actions to create and approve pull requests`。
+# ==============================================================================
+
+name: Auto Draft PR on Push
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - 'fix/**'
+      - 'lab04-*'        # 只对特定命名分支自动开 PR，绝不对 main 触发
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create Draft PR if not exists
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_PR_PAT }}
+        run: |
+          BRANCH="${GITHUB_REF_NAME}"
+          if ! gh pr view "$BRANCH" >/dev/null 2>&1; then
+            gh pr create --draft \
+              --base main \
+              --head "$BRANCH" \
+              --title "WIP: $BRANCH" \
+              --body "Auto-created from push"
+          fi

@@ -23,3 +23,14 @@ labs/lab02-customization-skills-hooks/.github/
 labs/lab02-customization-skills-hooks/api/test_route.py
 labs/lab02-customization-skills-hooks/.hook-audit.log
 SDD/playground/
+
+# Active lab context mounted at repo root via `uv run ghcp-lab use <lab>`
+/.github/.ghcp-lab-active.json
+/.github/instructions/
+/.github/skills/
+/.github/agents/
+/.github/hooks/
+/.agents/
+/.mcp.json
+/.vscode/mcp.json
+/.hook-audit.log

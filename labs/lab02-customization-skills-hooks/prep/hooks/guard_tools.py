@@ -14,7 +14,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 from typing import Any
 
 DANGEROUS_SHELL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -92,7 +92,7 @@ def main() -> None:
     audit_path = os.environ.get("HOOK_AUDIT_LOG")
     if audit_path:
         entry = {
-            "timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+            "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),  # noqa: UP017
             "toolName": event.get("toolName") or event.get("tool_name") or "unknown",
             "decision": decision["permissionDecision"],
             "reason": decision["permissionDecisionReason"],

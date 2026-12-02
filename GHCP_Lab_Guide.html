@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程总教学与演示指南 · GitHub Copilot 实战课程</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-prompt: #eef2ff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-prompt: #c7d2fe;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.10);
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.10);
+  --green: #059669;
+  --green-soft: rgba(5, 150, 105, 0.10);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.10);
+  --code-bg: #0f172a;
+  --code-header: #1e293b;
+  --code-text: #e2e8f0;
+  --inline-code-bg: #eef2ff;
+  --inline-code-text: #3730a3;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(79, 70, 229, 0.18);
+  --hero-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0f4c81 100%);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-elev: #111827;
+  --bg-subtle: #1e293b;
+  --bg-prompt: rgba(79, 70, 229, 0.14);
+  --border: #1f2937;
+  --border-strong: #334155;
+  --border-prompt: rgba(129, 140, 248, 0.35);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-soft: rgba(129, 140, 248, 0.16);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --code-bg: #020617;
+  --code-header: #0f172a;
+  --code-text: #e2e8f0;
+  --inline-code-bg: rgba(129, 140, 248, 0.16);
+  --inline-code-text: #c7d2fe;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+  --hero-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #0c4a6e 100%);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sticky Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.brand:hover { text-decoration: none; }
+.brand-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.nav-link {
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.nav-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Page Shell */
+.shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sidebar TOC */
+.sidebar {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  padding: 18px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin: 0 0 10px;
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.toc-list a {
+  display: block;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  line-height: 1.45;
+  transition: all 0.15s ease;
+}
+.toc-list a:hover {
+  color: var(--text);
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+.toc-list a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+.toc-list li.toc-sub a {
+  padding-left: 20px;
+  font-size: 12.5px;
+}
+
+/* Progress Widget inside Sidebar */
+.progress-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+.progress-bar {
+  height: 7px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4f46e5, #10b981);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.progress-reset {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.progress-reset:hover { color: var(--primary); text-decoration: underline; }
+
+/* Main Content */
+.main { min-width: 0; }
+
+/* Hero */
+.hero {
+  background: var(--hero-grad);
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 34px 36px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26), transparent 70%);
+  pointer-events: none;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.badge-accent { background: rgba(56, 189, 248, 0.24); border-color: rgba(56, 189, 248, 0.45); }
+.badge-green { background: rgba(16, 185, 129, 0.24); border-color: rgba(52, 211, 153, 0.45); }
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 29px;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+.hero p.hero-sub {
+  margin: 0;
+  font-size: 15.5px;
+  color: rgba(241, 245, 249, 0.90);
+  max-width: 78ch;
+}
+.hero-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff !important;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-hero-primary {
+  background: #ffffff;
+  color: #1e1b4b !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+.btn-hero-primary:hover { background: #eef2ff; transform: translateY(-1px); }
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.20); }
+
+/* Section Cards */
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.card h3 {
+  margin: 22px 0 10px;
+  font-size: 16.5px;
+  color: var(--text);
+}
+.card h4 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+.step-check-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.step-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.step-check-label:hover { border-color: var(--green); color: var(--green); }
+.step-check-label input { accent-color: var(--green); cursor: pointer; width: 15px; height: 15px; }
+.step-check-label.checked {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Callouts */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  font-size: 14.5px;
+}
+.callout-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.callout.info { border-left-color: var(--cyan); background: var(--cyan-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.success { border-left-color: var(--green); background: var(--green-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+
+/* Lists & Inline Code */
+ul, ol { padding-left: 22px; margin: 10px 0; }
+li { margin: 6px 0; }
+p { margin: 10px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--inline-code-bg);
+  color: var(--inline-code-text);
+  padding: 2px 6px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+/* Code Blocks & Copilot Prompt Cards */
+.code-block, .prompt-block {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.code-block { background: var(--code-bg); border-color: #1e293b; }
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--code-header);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.code-block pre {
+  margin: 0;
+  padding: 15px 16px;
+  overflow-x: auto;
+  color: var(--code-text);
+  font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+.code-block pre code, .prompt-block pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  word-break: normal;
+}
+
+.prompt-block {
+  background: var(--bg-prompt);
+  border: 1.5px solid var(--border-prompt);
+}
+.prompt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.prompt-block pre {
+  margin: 0;
+  padding: 15px 16px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+
+.copy-btn {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.copy-btn:hover { background: rgba(79, 70, 229, 0.25); color: #fff; border-color: var(--primary); }
+.prompt-header .copy-btn {
+  background: var(--bg-elev);
+  color: var(--primary);
+  border-color: var(--border-prompt);
+}
+.prompt-header .copy-btn:hover { background: var(--primary); color: #fff; }
+.copy-btn.copied { background: var(--green) !important; color: #fff !important; border-color: var(--green) !important; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 35%, transparent); }
+
+/* Grids for Teaching Guide */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.pillar-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 18px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.pillar-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.pillar-card h3 { margin: 0 0 6px; font-size: 16px; }
+.pillar-card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Lab Deep-Dive Cards in Teaching Guide */
+.lab-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.lab-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, #4f46e5, #06b6d4);
+}
+.lab-card.sdd-accent::before {
+  background: linear-gradient(180deg, #059669, #0ea5e9);
+}
+.lab-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.lab-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.lab-card.sdd-accent .lab-tag { background: var(--green-soft); color: var(--green); }
+.lab-card-head h3 { margin: 0; font-size: 20px; line-height: 1.35; }
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.meta-pill {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+.sub-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px 17px;
+}
+.sub-box h4 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sub-box ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.sub-box li { margin: 5px 0; }
+.vs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.vs-before, .vs-after {
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 14px;
+}
+.vs-before {
+  background: var(--red-soft);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+}
+.vs-after {
+  background: var(--green-soft);
+  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+}
+.vs-label { font-weight: 800; font-size: 12.5px; margin-bottom: 5px; display: block; }
+.vs-before .vs-label { color: var(--red); }
+.vs-after .vs-label { color: var(--green); }
+
+/* Schedule Cards */
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.track-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.track-time {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.track-card h3 { margin: 0; font-size: 17px; }
+.track-card ol { margin: 4px 0 0; padding-left: 20px; font-size: 14px; }
+
+/* Prev / Next Footer */
+.pager {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.16s ease;
+  text-decoration: none !important;
+}
+.pager-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.pager-card.next { text-align: right; }
+.pager-dir { font-size: 12px; color: var(--text-faint); font-weight: 600; }
+.pager-title { font-size: 15px; color: var(--text); font-weight: 700; }
+
+.footer {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; max-height: none; }
+  .vs-row { grid-template-columns: 1fr; }
+  .pager { grid-template-columns: 1fr; }
+  .hero { padding: 26px 22px; }
+  .hero h1 { font-size: 24px; }
+  .card, .lab-card { padding: 20px 18px; }
+}
+
+@media print {
+  .topbar, .sidebar, .copy-btn, .hero-actions, .pager, .step-check-label { display: none !important; }
+  .shell { grid-template-columns: 1fr; padding: 0; }
+  .card, .lab-card { box-shadow: none; break-inside: avoid; }
+}
+
+/* Single-File SPA View Switching & Sticky Anchor Offset */
+.shell.page-view { display: none; }
+.shell.page-view.active { display: grid; }
+[id] { scroll-margin-top: 76px; }
+@media print {
+  .shell.page-view { display: none !important; }
+  .shell.page-view.active { display: block !important; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#teaching-guide" data-route-page="teaching-guide">
+        <span class="brand-dot">CP</span>
+        <span>GitHub Copilot 实战教程</span>
+      </a>
+      <nav class="nav-links" aria-label="课程导航">
+        <a class="nav-link active" href="#teaching-guide" data-route-page="teaching-guide">教学指南</a>
+        <a class="nav-link" href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        <a class="nav-link" href="#labs-index" data-route-page="labs-index">实验路线图</a>
+        <a class="nav-link" href="#lab01" data-route-page="lab01">Lab 01</a>
+        <a class="nav-link" href="#lab02" data-route-page="lab02">Lab 02</a>
+        <a class="nav-link" href="#lab03" data-route-page="lab03">Lab 03</a>
+        <a class="nav-link" href="#lab04" data-route-page="lab04">Lab 04</a>
+        <a class="nav-link" href="#lab05" data-route-page="lab05">Lab 05</a>
+        <a class="nav-link" href="#sdd" data-route-page="sdd">SDD 专题</a>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle">☾ 深色模式</button>
+    </div>
+  </header>
+
+  <div class="shell page-view active" data-page="teaching-guide" data-title="课程总教学与演示指南 · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#teaching-guide/vision" data-route-page="teaching-guide" data-route-section="vision">课程定位与教学目标</a></li>
+            <li><a href="#teaching-guide/capabilities" data-route-page="teaching-guide" data-route-section="capabilities">GitHub Copilot 核心特点与优势全景</a></li>
+            <li><a href="#teaching-guide/labs-overview" data-route-page="teaching-guide" data-route-section="labs-overview">六大实验目的与带教深度解析</a></li>
+            <li class="toc-sub"><a href="#teaching-guide/guide-lab01" data-route-page="teaching-guide" data-route-section="guide-lab01">Lab 01 · 自主工程闭环</a></li>
+            <li class="toc-sub"><a href="#teaching-guide/guide-lab02" data-route-page="teaching-guide" data-route-section="guide-lab02">Lab 02 · 团队定制与硬护栏</a></li>
+            <li class="toc-sub"><a href="#teaching-guide/guide-lab03" data-route-page="teaching-guide" data-route-section="guide-lab03">Lab 03 · 企业 MCP 工具生态</a></li>
+            <li class="toc-sub"><a href="#teaching-guide/guide-lab04" data-route-page="teaching-guide" data-route-section="guide-lab04">Lab 04 · AI 测试与安全防线</a></li>
+            <li class="toc-sub"><a href="#teaching-guide/guide-lab05" data-route-page="teaching-guide" data-route-section="guide-lab05">Lab 05 · 企业治理与成本控制</a></li>
+            <li class="toc-sub"><a href="#teaching-guide/guide-sdd" data-route-page="teaching-guide" data-route-section="guide-sdd">SDD 专题 · 规格驱动开发</a></li>
+            <li><a href="#teaching-guide/schedules" data-route-page="teaching-guide" data-route-section="schedules">授课节奏与课程编排方案</a></li>
+            <li><a href="#teaching-guide/prep-reset" data-route-page="teaching-guide" data-route-section="prep-reset">课前准备、单窗口切换与课后复位</a></li>
+      </ul>
+      
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">GitHub Copilot 高级实战课程</span>
+          <span class="badge badge-green">6 大独立实验 · 含 SDD 深度专题</span>
+          <span class="badge ">讲师带教 &amp; 用户自学通用</span>
+        </div>
+        <h1>GitHub Copilot 高级工程实战：教学与演示指南</h1>
+        <p class="hero-sub">系统讲透每一个实验的<strong>设计目的</strong>、用户将掌握的 <strong>GitHub Copilot 核心特点、能力与企业优势</strong>。</p>
+        <div class="hero-actions"><a class="btn btn-hero-primary" href="#teaching-guide/labs-overview" data-route-page="teaching-guide" data-route-section="labs-overview">浏览六大实验解析 ↓</a><a class="btn btn-hero-ghost" href="#sdd" data-route-page="sdd">先看对比：SDD 专题 →</a><a class="btn btn-hero-ghost" href="#root-readme" data-route-page="root-readme">环境搭建与快速验收</a></div>
+      </section>
+
+      
+<section class="card" id="teaching-guide--vision">
+  <h2><span>🎯 课程定位与项目背景</span></h2>
+  <p>大多数开发者对 GitHub Copilot 的第一印象停留在“写代码时的工具”。但在真实企业研发中，真正决定工程效率、代码质量与安全合规上限的，是 GitHub Copilot 作为<strong>端到端 AI 软件工程平台</strong>的高级能力。</p>
+  <p>本套实战课程彻底跳过入门级知识及演示，采用 <strong>6 个彼此独立、可编程验证的真实企业后端微工程场景</strong>（而不是从头累加到尾的单一巨型工程，避免前面改乱导致后续实验无法运行）：涵盖团队任务管理 API、分层架构任务服务、企业 IT 运维 MCP 工具、电商折扣与用户搜索模块、企业订单服务 Capstone、以及已上线订单系统的部分退款高合规升级。</p>
+  <div class="callout success"><div class="callout-title">🖥️ 每个实验均内置“可视化网页体验台” </div><div>每个实验均提供零额外依赖的本地交互网页（通过 <code>uv run ghcp-lab preview lab01..lab05|sdd</code> 或实验内 <code>uv run python scripts/demo_ui.py</code> 启动，端口 <code>8001–8006</code>）。<strong>改造前先打开看一眼原始缺陷/红灯状态，用 Copilot 改完后直接点页面刷新按钮，就能肉眼直观看到 Before → After 的真实功能变化！</strong></div></div>
+  <div class="callout info"><div class="callout-title">💡 核心教学主线</div><div>这 6 个实验层层递进，完整回答企业落地 GitHub Copilot 必须面对的 6 个关键问题：<strong>① 如何让 AI 自主交付且可控？ → ② 如何让 AI 100% 遵守团队规范与红线？ → ③ 如何让 AI 安全连接企业内部系统？ → ④ 如何守住测试质量与安全底线？ → ⑤ 如何做好企业治理与成本优化？ → ⑥ 如何用规格驱动彻底消除 Vibe Coding 返工？</strong></div></div>
+</section>
+
+<section class="card" id="teaching-guide--capabilities">
+  <h2><span>✨ GitHub Copilot 核心特点、能力与企业优势全景</span></h2>
+  <p>完成本课程后，用户将系统掌握 GitHub Copilot 区别于普通对话式编程工具的 <strong>6 大核心优势</strong>：</p>
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <div class="pillar-icon">🤖</div>
+      <h3>全链路自主工程与智能路由</h3>
+      <p>支持 <strong>Plan → 人工审批 → Agent / Autopilot → Cloud Agent</strong> 分级自主模式，并结合 <strong>Task-Aware Auto/Copilot Fusion</strong> 根据任务复杂度自动匹配模型，兼顾速度、推理深度与可控性。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🛡️</div>
+      <h3>软指导 + 硬护栏双层定制体系</h3>
+      <p>用全局/路径级 Instructions 和开放标准 <strong>Agent Skills</strong> 沉淀团队最佳实践，用最小权限只读 Agent 做评审，再以<strong>确定性 Hooks</strong> 在工具执行前硬拦截高危操作。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🔌</div>
+      <h3>开放 MCP 协议连接企业系统</h3>
+      <p>通过标准 Model Context Protocol，零侵入接入企业内部库存、变更审批、发布封网等业务系统，并以人工确认与非破坏性草稿模式确保生产安全。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🔍</div>
+      <h3>质量与安全左移双闭环</h3>
+      <p>以 AI 驱动 TDD 识破“假绿灯”测试，结合 <strong>VS Code 本地与 GitHub PR 双端 Code Review</strong> 以及 <strong>CodeQL + Copilot Autofix</strong>，在合入前拦截 OWASP 高危漏洞。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🏢</div>
+      <h3>企业级治理与精细成本管控</h3>
+      <p>提供组织级策略级联、Content Exclusions 敏感文件排除、Duplication Detection 与 <strong>IP Indemnity 知识产权保障</strong>，并依托 AI Credits 与上下文治理显著降低 Token 成本。</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">📐</div>
+      <h3>规格驱动开发（SDD）消除漂移</h3>
+      <p>通过 OpenSpec 版本化规格工件与多角色技能协同，将隐性金融与合规契约前置固化，彻底解决 Vibe Coding 常见的“看似跑通、实则踩坑”难题。</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="teaching-guide--labs-overview">
+  <h2><span>🧭 六大实验目的与带教深度解析</span></h2>
+  <p>下面按推荐顺序，逐一拆解每个实验的<strong>教学目的</strong>、<strong>用户能学会的 GitHub Copilot 能力与优势</strong>，并提供一键直达各实验完整操作步骤的入口。</p>
+</section>
+
+<article class="lab-card" id="teaching-guide--guide-lab01">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 01 · 自主工程闭环</span>
+      <h3>Plan Mode、Agent / Autopilot、Task-Aware Auto/Copilot Fusion 与 Cloud Agent</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 30–40 分钟</span>
+        <span class="meta-pill">🖥️ 体验台：<code>uv run ghcp-lab preview lab01</code> (:8001)</span>
+        <span class="meta-pill">📂 目录：<code>labs/lab01-agent-plan-and-autopilot/</code></span>
+        <span class="meta-pill">🎯 场景：团队任务管理 API 增加游标分页与限流中间件</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#lab01" data-route-page="lab01">进入 Lab 01 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>扭转用户“直接丢一句话让 AI 盲写多文件代码”的习惯，让用户亲手体验 GitHub Copilot 从<strong>只读分析规划 → 人类审核把关 → 多文件编辑与错误自愈 → 终端 CLI 与云端 Issue 异步交付</strong>的完整自主协作范式。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      直接让 AI 改多个文件，容易漏掉排序稳定性、错误码规范等边界，改坏旧接口还要人工逐行排错。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      先在 <strong>Plan Mode</strong> 审阅并修正方案，再一键转交 <strong>Agent / Autopilot</strong> 自主编辑并跑测试自愈；异步任务可直接委派 <strong>Cloud Agent</strong> 提 Draft PR。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>分级自主控制</strong>：清晰区分 Plan（只读规划）、Agent（步进受控）与 Autopilot（闭环自愈）的适用场景。</li>
+        <li><strong>Task-Aware Auto/Copilot Fusion 路由</strong>：理解 Copilot 按规划/编码任务自动择优调用模型的优势。</li>
+        <li><strong>多端一致体验</strong>：IDE、独立 <code>copilot</code> CLI 与 GitHub Cloud Agent 无缝衔接。</li>
+        <li><strong>闭环自愈能力</strong>：Agent 主动读取 <code>mypy</code> / <code>pytest</code> 报错并迭代修复直至全绿。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示方式</strong>：在 Plan 阶段刻意检查计划是否包含“末页 <code>hasMore: false</code>”和“非法 cursor 返回 400”，向用户强调<strong>人类把关前置</strong>的价值。</li>
+        <li><strong>自愈观察</strong>：在限流中间件练习中，让用户统计 Agent 自动“跑测 → 读错 → 修复”的循环次数。</li>
+        <li><strong>实验过关标准</strong>：游标分页与限流功能全部上线，且 <code>uv run mypy src tests &amp;&amp; uv run pytest</code> 零报错通过。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="teaching-guide--guide-lab02">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 02 · 团队定制与确定性护栏</span>
+      <h3>Instructions、Agent Skills、只读 Agent、确定性 Hooks 与 Copilot Spaces</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 35–45 分钟</span>
+        <span class="meta-pill">🖥️ 体验台：<code>uv run ghcp-lab preview lab02</code> (:8002)</span>
+        <span class="meta-pill">🔀 单窗口切换：<code>uv run ghcp-lab use lab02</code></span>
+        <span class="meta-pill">🎯 场景：企业分层任务 API 的五层定制与护栏</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#lab02" data-route-page="lab02">进入 Lab 02 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>解决企业团队最头疼的问题——“AI 写的代码风格五花八门，不按我们团队架构来，甚至可能误执行危险命令”。通过鲜明的 <strong>Before → After</strong> 现场对比，让用户彻底看懂 GitHub Copilot <strong>五层定制体系</strong>的分工与威力。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      每次对话都要重复贴团队规范；仅靠提示词“求 AI 别乱删文件”是概率约束，存在被绕过的风险。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      用 <strong>Instructions</strong> 自动注入规范，用 <strong>Agent Skills</strong> 打包流程+校验脚本，用 <strong>只读 Agent</strong> 限制权限，用 <strong>preToolUse Hooks</strong> 实现 100% 确定性硬拦截。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>分层规则叠加</strong>：仓库级全局指令与 <code>api/**</code> 路径级指令自动叠加生效。</li>
+        <li><strong>开放标准 Agent Skills</strong>：跨 IDE、CLI、Cloud Agent 通用，且可内嵌自动化校验脚本做落地验收。</li>
+        <li><strong>最小权限角色隔离</strong>：<code>Security Reviewer</code> 仅拥有 <code>read</code>/<code>search</code> 权限，能审计绝不乱改代码。</li>
+        <li><strong>确定性 Hooks 硬护栏</strong>：在工具执行前无条件拦停 <code>rm -rf</code>、<code>git push --force</code> 与敏感密钥读取。</li>
+        <li><strong>Copilot Spaces 知识库</strong>：沉淀权威架构文档，且严格继承仓库访问权限不越权泄密。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>单窗口技巧</strong>：在根目录窗口直接运行 <code>uv run ghcp-lab use lab02</code>（或 <code>--step task1|task2|task4|task5</code>）即可把规则挂载到根目录生效，无需重开 VS Code 窗口（也支持单独打开子目录）。</li>
+        <li><strong>演示方式</strong>：做“抗捷径测试”诱导 AI 写不安全 SQL，并现场演示 Hooks 硬拦截 <code>git push --force</code>，讲清“软引导 vs 硬护栏”的本质区别。</li>
+        <li><strong>实验过关标准</strong>：通过 <code>Chat: Open Customizations</code> 确认 Skills/Agents/Hooks 生效，并跑通 <code>uv run pytest</code> 验证 Hook 拦截逻辑。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="teaching-guide--guide-lab03">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 03 · 开放工具生态</span>
+      <h3>自建企业 MCP Server 与安全工具调用</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 30–35 分钟</span>
+        <span class="meta-pill">🖥️ 体验台：<code>uv run ghcp-lab preview lab03</code> (:8003)</span>
+        <span class="meta-pill">🔀 单窗口切换：<code>uv run ghcp-lab use lab03</code></span>
+        <span class="meta-pill">🎯 场景：企业 IT 运维库存查询、发布封网评估与采购草稿</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#lab03" data-route-page="lab03">进入 Lab 03 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>让用户亲手把 GitHub Copilot 从“只懂代码仓库”扩展为“能安全对接企业内部业务系统的智能工程助手”，理解开放标准 <strong>MCP（Model Context Protocol）</strong> 的工作原理、审批机制与安全设计准则。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      AI 不知道公司实时库存、发布封网窗口和审批人要求，开发人员仍需频繁切换多个内部后台手工核对。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      通过标准 <code>.mcp.json</code> 即插即用接入自建企业 MCP Server，一条自然语言串联查询、合规评估与草稿生成，每次调用经人工审批确认。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>开放协议免厂商锁定</strong>：一次实现 MCP Server，即可同时服务 VS Code Agent 与 Copilot CLI。</li>
+        <li><strong>多工具自主编排</strong>：Agent 自动串联 <code>query_inventory</code> → <code>create_reorder_draft</code> → <code>check_deploy_policy</code> 完成复合任务。</li>
+        <li><strong>人在回路与非破坏性设计</strong>：每次工具调用弹出参数审批确认；写操作只产 <code>DRAFT</code> 草稿不直接下真实订单。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>必看提醒</strong>：单独打开 Lab 03 目录，在 <code>Chat: Open Customizations → MCP Servers</code> 确认 <code>enterprise-ops</code> 为 Running 状态。</li>
+        <li><strong>演示方式</strong>：权限确认框弹出时暂停，带用户检查传入参数，并强调“为何采购工具只生成草稿而非直接下单”。</li>
+        <li><strong>实验过关标准</strong>：成功触发全部 3 个工具，并让 Agent 扩展第 4 个预算估算工具且跑通 MCP 端到端测试。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="teaching-guide--guide-lab04">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 04 · 质量与安全防线</span>
+      <h3>AI 辅助 TDD、假测试识破、OWASP 攻防与双端 Code Review</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 30–40 分钟</span>
+        <span class="meta-pill">🖥️ 体验台：<code>uv run ghcp-lab preview lab04</code> (:8004)</span>
+        <span class="meta-pill">📂 目录：<code>labs/lab04-testing-security-and-review/</code></span>
+        <span class="meta-pill">🎯 场景：电商搜索 SQLi / 折扣 eval 攻防与 VIP 折扣 TDD</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#lab04" data-route-page="lab04">进入 Lab 04 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>破除“AI 帮我生成了单测就高枕无忧”的误区，教会用户识别危险的<strong>同义反复假测试（Tautological Tests）</strong>，并用真实 SQL 注入和代码注入攻击载荷体验 GitHub Copilot 从<strong>安全审计 → 攻防测试 → 本地与 PR 双端 Code Review → CodeQL Autofix</strong> 的全链路安全防护能力。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      AI 容易顺着有 Bug 的代码写出“永远通过的假测试”；安全漏洞常拖到上线前扫描甚至线上事故才暴露。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      坚持“先写硬编码预期值的红灯测试再写实现”的 AI TDD，并把 <strong>本地即时 Review + PR <code>@copilot</code> Review + CodeQL Autofix</strong> 前置到每一次提交。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>AI 驱动 TDD 纪律</strong>：精准识破自证式假测试，先红灯后绿灯保障测试真实有效。</li>
+        <li><strong>OWASP 实战审计</strong>：用真实 <code>' OR '1'='1' --</code> 拖库与 <code>eval()</code> 表达式注入直观验证风险与修复效果。</li>
+        <li><strong>双端 Copilot Code Review</strong>：在 VS Code 提交前即时审查，也在 GitHub PR 中按 High/Medium/Low 分级给出可采纳建议。</li>
+        <li><strong>CodeQL + Autofix</strong>：云端静态安全告警一键生成修复补丁与原理解释，大幅缩短漏洞修复 MTTR。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示方式</strong>：先跑 <code>uv run pytest</code> 展示真实 SQL 注入如何把 <code>superadmin</code> 拖库，再点开 <code>test_discount.py</code> 提问用户“为什么这条绿灯测试形同虚设”。</li>
+        <li><strong>责任强调</strong>：在演示 CodeQL Autofix 时明确提醒用户——AI 生成补丁，但最终安全责任由审查并合入的工程师承担。</li>
+        <li><strong>实验过关标准</strong>：完成 VIP 折扣 TDD 红转绿、修复两个漏洞函数并让攻击向量测试全部拒绝恶意输入。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card" id="teaching-guide--guide-lab05">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">Lab 05 · 企业治理与综合实战</span>
+      <h3>企业级安全合规、AI Credits 成本优化与 8 步 Capstone</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 35–45 分钟</span>
+        <span class="meta-pill">🖥️ 体验台：<code>uv run ghcp-lab preview lab05</code> (:8005)</span>
+        <span class="meta-pill">📂 目录：<code>labs/lab05-enterprise-governance-and-capstone/</code></span>
+        <span class="meta-pill">🎯 场景：企业订单服务 Capstone、AI Credits 省流与治理闭环</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#lab05" data-route-page="lab05">进入 Lab 05 操作步骤 →</a>
+  </div>
+  <p><strong>实验目的：</strong>站在架构师与技术负责人视角，打通企业规模化采购与治理 GitHub Copilot 的最后一公里：<strong>合规防泄密、知识产权保护、精细化 AI Credits 成本控制</strong>，并通过 8 步 Capstone 把前 4 个实验的所有工程技能串成一条真实交付流水线。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ 常见痛点</span>
+      企业担心机密代码泄露、版权法律风险与按 Token 计费后账单失控；开发者习惯无边界扫描全仓库浪费预算。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ GitHub Copilot 解法</span>
+      以 <strong>Content Exclusions + Hooks</strong> 构筑纵深防泄密，开启 <strong>Duplication Detection</strong> 获得微软 IP Indemnity，并通过精准上下文引用与自动路由最大化 AI Credits 产出比。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>企业级治理级联</strong>：理解 Enterprise → Org → Repo 策略管控、Audit Logs 审计与席位回收机制。</li>
+        <li><strong>知识产权保障</strong>：明确开启 Duplication Detection（Blocked）是享有 IP Indemnity 的关键前提。</li>
+        <li><strong>AI Credits 成本工程</strong>：量化看到 4,000 字符指令窗口、精准 <code>#file</code> 引用与 Prompt Caching 带来的真实省流收益。</li>
+        <li><strong>Responsible AI 透明披露</strong>：在 PR 模板中规范记录 AI 辅助范围与人工审查清单。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示方式</strong>：运行 <code>uv run python scripts/token_budget_audit.py</code> 用直观数据向用户展示“无边界扫仓库 vs 精准上下文引用”的 Token 成本差距。</li>
+        <li><strong>综合验收</strong>：让用户独立走完 Task 5–7（补全 <code>POST /orders</code>、改写假测试、根除 <code>eval()</code>），综合检验全课所学。</li>
+        <li><strong>实验过关标准</strong>：全部测试通过、<code>eval()</code> 移除、审计工具全绿并按模板写出完整的 Responsible AI PR 披露。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="lab-card sdd-accent" id="teaching-guide--guide-sdd">
+  <div class="lab-card-head">
+    <div>
+      <span class="lab-tag">SDD 专题 </span>
+      <h3>Vibe Coding vs 规格驱动开发（Specification-Driven Development）</h3>
+      <div class="lab-meta">
+        <span class="meta-pill">⏱ 50–65 分钟（含 3 分钟大屏对比演示）</span>
+        <span class="meta-pill">🖥️ 大屏：<code>uv run ghcp-lab preview sdd</code> (:8006)</span>
+        <span class="meta-pill">🔀 单窗口切换：<code>uv run ghcp-lab use sdd</code></span>
+        <span class="meta-pill">🎯 场景：已上线电商订单服务的“部分退款”高合规升级</span>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#sdd" data-route-page="sdd">进入 SDD 专题操作步骤 →</a>
+  </div>
+  <p><strong>什么是 SDD（规格驱动开发，Specification-Driven Development）？</strong>它是一种“<strong>先写结构化规格契约、再让 AI 按规格写代码和验收</strong>”的工程方法。与凭感觉一句话让 AI 自由发挥的 <em>Vibe Coding</em> 不同，SDD 会先通过版本化规格文档明确业务需求、边界条件、架构约束与验收标准（如本实验的 <code>REQ-01..REQ-12</code>），将规格作为唯一事实来源，驱动 AI 精准编码并做双向核验，从源头杜绝需求遗漏与架构漂移。</p>
+  <p><strong>实验目的：</strong>用对照实验，彻底解答“为什么复杂业务场景下不能只靠 Vibe Coding 随口指挥 AI”。同一套订单服务，对照组 A 靠一句话提示词开发、自身测试全绿却在企业级 12 项契约下大面积翻车；实验组 B 依托 <strong>OpenSpec 规格链 + GitHub Copilot Skills &amp; 只读评审 Agent</strong>，一次性实现 <strong>12/12 全绿且 100% 需求可追溯</strong>。</p>
+  <div class="vs-row">
+    <div class="vs-before">
+      <span class="vs-label">❌ Track A · Vibe Coding 陷阱</span>
+      自身基础测试全绿，极具迷惑性！但在 12 项真实金融契约下立即暴露 8 类致命缺陷：浮点精度漂移、按原价超额退优惠券、无幂等键双倍扣款、高额退款绕过四眼审批、破坏原项目错误格式。
+    </div>
+    <div class="vs-after">
+      <span class="vs-label">✅ Track B · SDD（OpenSpec + Copilot）</span>
+      先用 <code>/grill-me</code> 追问暴露隐性边界，经 <strong>SDD Architect</strong> 只读把关规格，再用 <code>/sdd-apply-tdd</code> 按 <code>REQ-01..REQ-12</code> 实施并用 <code>/sdd-verify</code> 反向审计——一次过关 12/12。
+    </div>
+  </div>
+  <div class="lab-grid-2">
+    <div class="sub-box">
+      <h4>🌟 用户将掌握的 GHCP 特点与优势</h4>
+      <ul>
+        <li><strong>多角色工程协同</strong>：组合 <code>/grill-me</code> 需求追问、<code>SDD Architect</code> 架构评审、<code>/sdd-apply-tdd</code> 规格实施与 <code>SDD QA Auditor</code> 一致性审查。</li>
+        <li><strong>消除 AI 架构漂移</strong>：通过 <code>copilot-instructions.md</code> 与版本化 OpenSpec 工件锁死错误信封、状态机与非目标边界。</li>
+        <li><strong>端到端需求可追溯</strong>：每一条 <code>REQ-XX</code> 都与具体代码实现和验收测试一一映射，满足金融与合规审计要求。</li>
+      </ul>
+    </div>
+    <div class="sub-box">
+      <h4>🎓 实验要点</h4>
+      <ul>
+        <li><strong>演示开场（3 分钟）</strong>：先跑 <code>track_a_vibe_coding/tests/test_basic.py</code> 展示“全绿”，再立刻跑 <code>uv run ghcp-lab sdd-compare</code> 祭出 12 项企业契约评分卡，现场反差极大！</li>
+        <li><strong>用户动手逆转</strong>：让用户在 <code>playground/</code> 先亲自 Vibe Coding 跑分“踩坑”，复位后再走完整 SDD 流程冲击 12/12，亲身体验从挫败到掌控的成就感。</li>
+        <li><strong>实验过关标准</strong>：<code>uv run python -m evaluator.evaluate_playground</code> 达到 12/12 全绿且通过 <code>/sdd-verify</code> 审计。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<section class="card" id="teaching-guide--schedules">
+  <h2><span>🗓️ 三种推荐授课节奏编排方案（含可视化体验台时长）</span></h2>
+  <p>可根据受众角色和可用时长，直接选用以下三种学习形式：</p>
+  <div class="track-grid">
+    <div class="track-card">
+      <span class="track-time">方案 A · 35–50 分钟</span>
+      <h3>高层 / 客户高光演示</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0;">目标：通过可视化网页大屏最快建立对 GitHub Copilot 企业级工程价值的震撼认知。</p>
+      <ol>
+        <li><strong>SDD 可视化大屏（<code>:8006</code>）</strong>：3 分钟直观对比 Vibe Coding 假绿灯 vs SDD 12/12 全绿。</li>
+        <li><strong>Lab 02 护栏控制台（<code>:8002</code>）</strong>：现场点按危险命令，见证确定性 Hooks 硬拦截。</li>
+        <li><strong>Lab 03 MCP 工作台（<code>:8003</code>）</strong>：一条对话串联内网库存查询、采购草稿与发布合规检查。</li>
+        <li><strong>Lab 05 成本仪表盘（<code>:8005</code>）</strong>：可视化展示 AI Credits 上下文省流柱状图与 IP 治理机制。</li>
+      </ol>
+    </div>
+    <div class="track-card">
+      <span class="track-time">方案 B · 3.5 小时半日工作坊</span>
+      <h3>研发团队核心实战</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0;">目标：让一线工程师结合网页体验台，亲手掌握日常最提效的高级工作流。</p>
+      <ol>
+        <li><strong>Lab 01（40m）</strong>：Plan → Agent / Autopilot（可选）游标分页、限流自愈与 <code>:8001</code> 压测对比。</li>
+        <li><strong>Lab 02（45m）</strong>：五层定制点亮状态灯、Skills 校验与 Hooks 硬护栏（<code>:8002</code>）。</li>
+        <li><strong>Lab 03（35m）</strong>：启动企业 MCP Server 并扩展第 4 个工具（<code>:8003</code>）。</li>
+        <li><strong>Lab 04（35m）</strong>：在 <code>:8004</code> 靶场亲手修复 SQLi / eval 并体验双端 Code Review。</li>
+        <li><strong>SDD 专题（55m）</strong>：大屏对比 + <code>playground/</code> 逆转冲击 12/12（<code>:8006</code>）。</li>
+      </ol>
+    </div>
+    <div class="track-card">
+      <span class="track-time">方案 C · 6.5 小时全天训练营</span>
+      <h3>企业架构与全栈深度实训</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0;">目标：系统培养具备 AI 工程规范制定与落地能力的骨干团队。</p>
+      <ol>
+        <li><strong>上午（3.5h）</strong>：Lab 01 全量（含 CLI &amp; Cloud Agent）+ Lab 02 五层定制 + Lab 03 MCP 扩展实战。</li>
+        <li><strong>下午前半（1.5h）</strong>：Lab 04 安全攻防与 CodeQL Autofix + Lab 05 治理与 8 步 Capstone 网页验收。</li>
+        <li><strong>下午压轴（1.5h）</strong>：SDD 专题完整 A/B 亲手双轮实战（先 Vibe 踩坑跑分，再 SDD 12/12 逆转复盘）。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="teaching-guide--prep-reset">
+  <h2><span>🛠️ 课前环境准备、单窗口上下文切换与课后一键复位</span></h2>
+  <div class="callout danger"><div class="callout-title">🔀 重要：动手前请先 Fork 到自己的 GitHub 账号，再 Clone！</div><div>如果用户需要完整体验云端练习（<strong>Lab 01 Cloud Agent、Lab 04 PR Code Review 与 CodeQL Autofix</strong>），请务必先在 GitHub <strong>Fork</strong> 本仓库到自己的账号，再 Clone 自己的 Fork（推荐 <code>gh repo fork tianputao/GHCP_Lab --clone</code>），并进入自己仓库的 <strong>Actions</strong> 页签点击启用 Workflows。直接 Clone 原仓库无法推送分支，也无权分配 <code>@copilot</code> 或查看 CodeQL 告警。（仅做纯本地实验时可直接 Clone。）</div></div>
+  <div class="callout success"><div class="callout-title">🪟 单窗口搞定全部 6 个实验（无需反复切换 VS Code 文件夹！）</div><div>全程只需在 VS Code（或 GHCP App）打开仓库根目录 <code>GHCP_Lab</code> 一个窗口！做 <strong>Lab 02、Lab 03、SDD</strong> 时，在终端敲一行 <code>uv run ghcp-lab use lab02</code> / <code>use lab03</code> / <code>use sdd</code>，就会把该实验专属的 <code>.github/</code>、<code>.agents/skills/</code> 或 <code>.mcp.json</code> 自动挂载到根目录（已加入 <code>.gitignore</code>，不污染 Git）；做完运行 <code>uv run ghcp-lab use none</code> 一键卸载。（也依然兼容单独打开子目录的方式。）</div></div>
+
+  <h3>1. 课前 1 分钟环境同步与全量自检</h3>
+  <div class="code-block"><div class="code-header"><span>课前一键验证（根目录执行）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv sync --all-packages
+uv run ghcp-lab verify</code></pre></div>
+
+  <h3>2. 一键启动各实验可视化网页体验台（Before → After 实时对比）</h3>
+  <div class="code-block"><div class="code-header"><span>在仓库根目录启动任意实验网页体验台（端口 8001–8006）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab preview lab01   # Lab 01 任务管理 API 游标分页 &amp; 限流压测 (:8001)
+uv run ghcp-lab preview lab02   # Lab 02 五层定制状态灯 &amp; Hook 硬拦截靶场 (:8002)
+uv run ghcp-lab preview lab03   # Lab 03 企业运维 MCP 工具工作台 (:8003)
+uv run ghcp-lab preview lab04   # Lab 04 OWASP SQLi/eval 攻防靶场 &amp; VIP 折扣 (:8004)
+uv run ghcp-lab preview lab05   # Lab 05 AI Credits 省流仪表盘 &amp; 订单 Capstone (:8005)
+uv run ghcp-lab preview sdd     # SDD 12 项企业契约对比大屏 &amp; playground 跑分 (:8006)</code></pre></div>
+
+  <h3>3. SDD 终端对比评分卡</h3>
+  <div class="code-block"><div class="code-header"><span>3 秒输出 Vibe Coding vs SDD 12 项企业契约评分卡</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab sdd-compare</code></pre></div>
+
+  <h3>4. 演示 / 实验操作后一键关闭 Web 服务并复原现场（支持本地 + 云端联动）</h3>
+  <div class="code-block"><div class="code-header"><span>课后一键关闭体验台并复位（无需手动敲复杂 Git 命令）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># 一键关闭全部正在运行的体验台 Web 服务（8001–8006）
+uv run ghcp-lab stop-preview
+
+# 还原 Lab 02 干净 Before 态并重置 SDD/playground/
+uv run ghcp-lab reset
+
+# 单独还原某个实验的本地代码修改（支持 lab01 | lab02 | lab03 | lab04 | lab05 | sdd）
+uv run ghcp-lab reset lab01
+
+# 联动清理云端实验 Issue / PR 与临时分支（先用 --dry-run 预览，再去掉 --dry-run 执行；永远保护 main）
+uv run ghcp-lab reset lab01 --cloud --dry-run
+uv run ghcp-lab reset lab01 --cloud
+
+# 一次性把全部 6 个实验的本地代码 + 云端实验残留全部复原
+uv run ghcp-lab reset all --cloud</code></pre></div>
+  <p style="font-size:13.5px;color:var(--text-muted);">需要安装 <code>uv</code>、<code>gh</code>（GitHub CLI）或独立 <code>copilot</code> CLI？请查看 <a href="#root-readme/prereq" data-route-page="root-readme" data-route-section="prereq"><strong>完整环境前置要求与各平台安装命令 →</strong></a></p>
+
+  <h3>5. 快速直达全部教程页面</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>核心主题</th>
+          <th>推荐打开目录</th>
+          <th>教程入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>实验环境准备</strong></td>
+          <td>目录结构、前置依赖、一键命令与离线说明</td>
+          <td>仓库根目录</td>
+          <td><a href="#root-readme" data-route-page="root-readme">查看实验环境准备 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Labs 路线图</strong></td>
+          <td>Labs 01–05 时长与独立验证命令速查</td>
+          <td><code>labs/</code></td>
+          <td><a href="#labs-index" data-route-page="labs-index">查看实验路线图 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 01</strong></td>
+          <td>Plan / Agent / Autopilot / CLI / Cloud Agent</td>
+          <td><code>labs/lab01-agent-plan-and-autopilot/</code></td>
+          <td><a href="#lab01" data-route-page="lab01">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 02</strong></td>
+          <td>Instructions / Agent Skills / 只读 Agent / Hooks / Spaces</td>
+          <td>根目录执行 <code>ghcp-lab use lab02</code>（或单独打开子目录）</td>
+          <td><a href="#lab02" data-route-page="lab02">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 03</strong></td>
+          <td>自建企业 stdio MCP Server 与工具扩展</td>
+          <td>根目录执行 <code>ghcp-lab use lab03</code>（或单独打开子目录）</td>
+          <td><a href="#lab03" data-route-page="lab03">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 04</strong></td>
+          <td>AI TDD、假测试识破、SQLi/eval 攻防、Code Review &amp; Autofix</td>
+          <td><code>labs/lab04-testing-security-and-review/</code></td>
+          <td><a href="#lab04" data-route-page="lab04">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 05</strong></td>
+          <td>企业治理、IP Indemnity、AI Credits 省流 &amp; 8 步 Capstone</td>
+          <td><code>labs/lab05-enterprise-governance-and-capstone/</code></td>
+          <td><a href="#lab05" data-route-page="lab05">打开操作步骤 →</a></td>
+        </tr>
+        <tr>
+          <td><strong>SDD 专题</strong></td>
+          <td>Vibe Coding vs OpenSpec 12 项企业契约对比与逆转实战</td>
+          <td>根目录执行 <code>ghcp-lab use sdd</code>（或单独打开 <code>SDD/</code>）</td>
+          <td><a href="#sdd" data-route-page="sdd">打开操作步骤 →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+      <nav class="pager" aria-label="页面导航"><div></div><a class="pager-card next" href="#root-readme" data-route-page="root-readme"><span class="pager-dir">下一页 →</span><span class="pager-title">实验环境准备（依赖安装与快速验收）</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="root-readme" data-title="实验环境准备与快速启动 · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#root-readme/structure" data-route-page="root-readme" data-route-section="structure">仓库结构（两大实验板块）</a></li>
+            <li><a href="#root-readme/prereq" data-route-page="root-readme" data-route-section="prereq">环境前置要求</a></li>
+            <li><a href="#root-readme/quickstart" data-route-page="root-readme" data-route-section="quickstart">1 分钟快速验收与一键命令</a></li>
+            <li><a href="#root-readme/tracks" data-route-page="root-readme" data-route-section="tracks">推荐演示与用户动手顺序</a></li>
+            <li><a href="#root-readme/offline" data-route-page="root-readme" data-route-section="offline">独立运行与云端联动说明</a></li>
+      </ul>
+      
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">实验环境准备</span>
+          <span class="badge badge-green">开箱即用</span>
+          <span class="badge ">离线 &amp; 云端双支持</span>
+        </div>
+        <h1>GHCP_Lab · GitHub Copilot 高级实战与 SDD 独立实验仓库</h1>
+        <p class="hero-sub">一站式环境准备、一键验收命令、两大板块目录结构与推荐实训顺序。如需了解每个实验的教学目的与 Copilot 能力拆解，请优先阅读《总教学指南》。</p>
+        <div class="hero-actions"><a class="btn btn-hero-primary" href="#teaching-guide" data-route-page="teaching-guide">先看总教学与演示指南 →</a><a class="btn btn-hero-ghost" href="#labs-index" data-route-page="labs-index">Labs 01–05 路线图</a><a class="btn btn-hero-ghost" href="#sdd" data-route-page="sdd">SDD 深度专题</a></div>
+      </section>
+
+      
+<section class="card" id="root-readme--structure">
+  <h2><span>🗂️ 仓库结构（两大独立实验板块）</span></h2>
+  <p>本仓库是一个<strong>完全独立、可编程验证、支持离线展示与云端 GitHub 联动</strong>的 GitHub Copilot 高级工程实战实验库，聚焦真实研发场景，不包含入门级行内补全演示。</p>
+  <div class="code-block"><div class="code-header"><span>目录结构一览</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>GHCP_Lab/
+├── GHCP_Lab_Guide.html                        # 本单文件全套离线教程（合并总教学指南、实验环境准备、Labs 01–05 与 SDD 专题）
+├── README.md                                  # 实验环境准备 Markdown 版（同步保留供 GitHub 与编辑器浏览）
+├── COMPATIBILITY-2026.md                      # 新旧功能替代与能力对照参考
+├── pyproject.toml &amp; uv.lock                   # uv Workspace 统一环境与锁定依赖
+├── scripts/run_all.py                         # 一键全量验收、测试、SDD 对比与重置工具
+├── .github/
+│   ├── workflows/ci.yml                       # GitHub Actions 自动验证全部 6 个子工程
+│   ├── workflows/codeql.yml                   # Lab 04 CodeQL + Copilot Autofix 云端安全扫描
+│   ├── ISSUE_TEMPLATE/                        # 供 Cloud Agent 与 SDD 委派实验使用的 Issue 模板
+│   └── pull_request_template.md               # 含 Responsible AI 披露模板
+│
+├── labs/                                      # 【板块一】GitHub Copilot 高级能力实战（5 个独立子工程）
+│   ├── README.md                              # Labs 01–05 实验导览
+│   ├── lab01-agent-plan-and-autopilot/        # Plan -&gt; Agent/Autopilot、Task-Aware Auto/Copilot Fusion、CLI &amp; Cloud Agent
+│   ├── lab02-customization-skills-hooks/      # Instructions、Agent Skills、只读 Agent、确定性 Hooks、Spaces
+│   ├── lab03-mcp-server-and-tools/            # 自建企业 stdio MCP Server 与工具扩展
+│   ├── lab04-testing-security-and-review/     # AI TDD、假测试识破、真实 SQLi &amp; eval()、Code Review &amp; Autofix
+│   └── lab05-enterprise-governance-and-capstone/ # Content Exclusions、IP Indemnity、AI Credits 优化 &amp; 8 步 Capstone
+│
+└── SDD/                                       # 【板块二】独立 SDD 深度对比实验（Vibe Coding vs OpenSpec）
+    ├── README.md                              # 3 分钟震撼对比演示 + 30 分钟用户 Playground 实战手册
+    ├── openspec/                              # OpenSpec 2.1 规格工件链与严格校验
+    ├── .agents/skills/ &amp; .github/             # OpenSpec 官方技能 + grill-me / sdd-apply-tdd / sdd-verify + 只读评审 Agent
+    ├── base_app/                              # Brownfield 干净起点应用
+    ├── track_a_vibe_coding/                   # 对照组 A（自身测试全绿，企业 12 项契约大面积失守）
+    ├── track_b_sdd/                           # 实验组 B（严格按 SDD 实施，12/12 全绿 + 100% REQ 追溯）
+    └── evaluator/                             # 自动化黑盒验收对比评分卡</code></pre></div>
+</section>
+
+<section class="card" id="root-readme--prereq">
+  <h2><span>💻 环境前置要求（完整安装与校验清单）</span></h2>
+  <h3>1. 基础必备（所有本地实验均需准备）</h3>
+  <ul>
+    <li><strong>Git</strong>：确认终端可执行 <code>git --version</code>（macOS：<code>xcode-select --install</code> 或 <code>brew install git</code>；Windows：<code>winget install Git.Git</code>；Ubuntu/Debian：<code>sudo apt update &amp;&amp; sudo apt install git</code>）。</li>
+    <li><strong>安装 <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>（核心依赖管理工具）</strong>：会自动按 <code>.python-version</code> 下载并管理 Python 3.12 虚拟环境，<strong>无需手动安装 Python、conda 或 Node.js</strong>：
+      <div class="code-block"><div class="code-header"><span>安装并验证 uv</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
+
+# 验证安装
+uv --version</code></pre></div>
+    </li>
+    <li><strong>IDE / 桌面客户端 + 扩展（二选一，推荐 VS Code）</strong>：
+      <ul>
+        <li><strong>VS Code</strong>（最新稳定版）+ 安装 <strong>GitHub Copilot</strong>（含 Copilot Chat）与 <strong>Python</strong> 扩展，并登录 GitHub 账号；</li>
+        <li>或 <strong>GitHub Copilot 桌面应用（GHCP App）</strong>（绝大多数实验均可完成；仅 Lab 04 本地 Source Control 行内 Review 为 VS Code 专属 UI）。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2. 云端实验与终端 CLI 必备（Lab 01 Task 3–4、Lab 04 Task 3B–4、一键 Fork 与 <code>reset --cloud</code>）</h3>
+  <ul>
+    <li><strong>GitHub CLI（<code>gh</code>，需 2026-03 之后的新版本，如 <code>v2.88+</code>）</strong>：用于一键 Fork、云端委派 Cloud Agent、创建 PR 指定 <code>--reviewer @copilot</code>、以及 <code>ghcp-lab reset --cloud</code> 云端清理：
+      <div class="code-block"><div class="code-header"><span>安装 / 升级并登录 GitHub CLI (gh)</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># macOS (Homebrew)
+brew install gh                      # 已有旧版升级：brew upgrade gh
+
+# Windows (WinGet；安装或升级后请重开终端刷新 PATH)
+winget install --id GitHub.cli       # 已有旧版升级：winget upgrade --id GitHub.cli
+
+# Ubuntu / Debian（⚠️ 切勿未配源直接 sudo apt install gh，默认源的 2.4.0 过旧已失效）
+sudo mkdir -p -m 755 /etc/apt/keyrings \
+  &amp;&amp; out=$(mktemp) &amp;&amp; wget -nv -O&quot;$out&quot; https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+  &amp;&amp; cat &quot;$out&quot; | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg &gt; /dev/null \
+  &amp;&amp; sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+  &amp;&amp; echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main&quot; | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null \
+  &amp;&amp; sudo apt update &amp;&amp; sudo apt install -y gh
+# 已配过官方源的旧版升级：sudo apt update &amp;&amp; sudo apt install --only-upgrade gh
+# 注：老机器如因 2026-09 PGP 密钥轮换报签名错误，重跑上面 keyring 下载即可
+
+# 验证版本与登录（确认版本为 2026-03 之后新版，否则 --reviewer @copilot 会报 not found）
+gh --version
+gh auth login
+gh auth status</code></pre></div>
+    </li>
+    <li><strong>GitHub Copilot CLI（独立 <code>copilot</code> 命令，用于 Lab 01 Task 3）</strong>：
+      <div class="code-block"><div class="code-header"><span>安装并登录 GitHub Copilot CLI (copilot)</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># macOS / Linux（官方一键脚本，推荐）
+curl -fsSL https://gh.io/copilot-install | bash
+
+# macOS / Linux（Homebrew）
+brew install --cask copilot-cli
+
+# Windows (WinGet)
+winget install GitHub.Copilot
+
+# 跨平台（如本机已有 Node.js 22+ 也可通过 npm 安装）
+npm install -g @github/copilot
+
+# 首次登录与验证：运行 copilot 后在交互框输入 /login 完成 GitHub 授权
+copilot --version</code></pre></div>
+    </li>
+    <li><strong>GitHub 账号与 Copilot 订阅说明</strong>：
+      <ul>
+        <li>全部本地实验（Lab 01 Task 1–2、Lab 02 Task 1–2/4–5、Lab 03、Lab 04 Task 1–2、Lab 05 本地 Task、SDD 本地实战）仅需有效的 Copilot 账号即可完成；</li>
+        <li>云端进阶练习（Cloud Agent、Copilot Spaces、PR Code Review、CodeQL Autofix）需要付费 Copilot 计划，并提前 <strong>Fork 本仓库到自己账号 + 在 Actions 页签启用 Workflows</strong>。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="card" id="root-readme--quickstart">
+  <h2><span>⚡ 1 分钟快速验收与一键命令（先 Fork 再 Clone）</span></h2>
+  <div class="callout warn"><div class="callout-title">🔀 动手前必看：为什么要先 Fork 到自己账号再 Clone？</div><div><ul><li><strong>完整体验（含 Lab 01 Cloud Agent、Lab 04 PR Code Review 与 CodeQL Autofix，强烈推荐）</strong>：请先 <strong>Fork</strong> 到你自己的 GitHub 账号，再克隆你自己的 Fork；直接克隆原仓库无法 <code>git push</code>，也无权给 Issue 分配 <code>@copilot</code> 或查看 CodeQL 安全告警。</li><li><strong>开启 Fork 仓库的 Actions</strong>：GitHub 默认暂停 Fork 仓库的工作流，Fork 后请进入自己仓库的 <strong>Actions</strong> 页签点击 <strong>“I understand my workflows, go ahead and enable them”</strong>。</li><li><strong>仅做本地实验（不推送、不做云端练习）</strong>：可直接 <code>git clone https://github.com/tianputao/GHCP_Lab.git</code>。</li></ul></div></div>
+  <div class="code-block"><div class="code-header"><span>先 Fork 再 Clone 一键启动命令</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># 1. 先 Fork 到你自己的 GitHub 账号并克隆到本地（二选一）
+# 方式 A（推荐，已装 gh CLI 时一行搞定 Fork + Clone）：
+gh repo fork tianputao/GHCP_Lab --clone
+cd GHCP_Lab
+
+# 方式 B（网页手动 Fork）：打开 https://github.com/tianputao/GHCP_Lab 点右上角 Fork，再克隆自己的仓库：
+# git clone https://github.com/&lt;你的GitHub用户名&gt;/GHCP_Lab.git
+# cd GHCP_Lab
+
+# 2. 一键同步全部 6 个子工程依赖（uv 自动准备好 Python 3.12 与 .venv）
+uv sync --all-packages
+
+# 3. 一键运行全部 6 个子工程的类型检查、pytest 测试、MCP 协议 E2E 测试、Hook 测试、OpenSpec 校验与 SDD 评分卡
+uv run ghcp-lab verify
+
+# 4. 启动任意实验的可视化网页体验台（直观对比改造前 Before → 改造后 After 效果）
+uv run ghcp-lab preview lab01   # 也支持 lab02 | lab03 | lab04 | lab05 | sdd（端口 8001–8006）
+uv run ghcp-lab stop-preview lab01   # 关闭指定体验台 Web 服务（不带参数或传 all 可关闭全部）
+
+# 5. 单窗口一键切换实验上下文（无需为 Lab 02 / Lab 03 / SDD 重开 VS Code 窗口！）
+uv run ghcp-lab use lab02            # 把 Lab 02 已启用的规则/Skill/Agent/Hook 挂载到根目录（也支持 --step task1|task2|task4|task5|all）
+uv run ghcp-lab use lab03            # 把 Lab 03 的 enterprise-ops MCP Server 挂载到根目录
+uv run ghcp-lab use sdd              # 把 SDD 的 OpenSpec Skills 与只读评审 Agent 挂载到根目录
+uv run ghcp-lab use none             # 一键卸载根目录临时挂载（恢复默认干净态）
+
+# 6. 单独运行 SDD vs Vibe Coding 对比评分卡
+uv run ghcp-lab sdd-compare
+
+# 7. 演示结束后一键关闭 Web 服务并还原现场（支持仅本地，或加 --cloud 联动清理云端实验 Issue/PR/分支）
+uv run ghcp-lab stop-preview                 # 关闭全部运行中的体验台 Web 服务
+uv run ghcp-lab reset                        # 还原 Lab 02 干净态 &amp; 重置 SDD/playground/
+uv run ghcp-lab reset lab01                  # 仅还原单个实验本地代码（支持 lab01..lab05 | sdd | all）
+uv run ghcp-lab reset lab01 --cloud --dry-run # 预览本地 + 云端将关闭的实验 Issue/PR/临时分支（不真删）
+uv run ghcp-lab reset lab01 --cloud          # 一键还原 Lab 01 本地代码 + 关闭云端实验 Issue/PR 并删临时分支
+uv run ghcp-lab reset all --cloud            # 一键全量还原本地 6 个实验 + 清理云端全部实验 Issue/PR/分支</code></pre></div>
+</section>
+
+<section class="card" id="root-readme--tracks">
+  <h2><span>🚀 推荐演示与用户动手顺序</span></h2>
+  <div class="callout info"><div class="callout-title">📋 项目背景与可视化验收</div><div>本仓库包含 <strong>6 个彼此独立的轻量级企业后端微工程场景</strong>，每个实验均内置<strong>可视化网页体验台</strong>（<code>uv run ghcp-lab preview &lt;lab&gt;</code>）。改造前先打开看一眼原始缺陷/缺失项，用 Copilot 开发完成后点页面刷新按钮，即可肉眼看到 Before → After 变化，无需只靠看 <code>git diff</code>！</div></div>
+  <h3>路线一：GitHub Copilot 高级工程能力（2.5–3.5 小时）</h3>
+  <ol>
+    <li><strong><a href="#lab01" data-route-page="lab01">Lab 01 · Plan / Agent / Autopilot / Cloud Agent</a></strong>（30–40 min）：<strong>团队任务管理 API</strong>——体验 Plan → Agent（推荐）/ Autopilot（可选）闭环、Task-Aware Auto/Copilot Fusion，在网页体验台（<code>:8001</code>）实时对比游标分页与 65 次限流压测，并用 Issue 模板实测 Cloud Agent。</li>
+    <li><strong><a href="#lab02" data-route-page="lab02">Lab 02 · 定制化全家桶</a></strong>（35–45 min）：<strong>企业分层任务 API</strong>——在根目录直接运行 <code>uv run ghcp-lab use lab02</code> 切换上下文（无需重开 VS Code），通过网页控制台（<code>:8002</code>）点亮五层定制状态灯、验证 <strong>Agent Skills</strong> 与<strong>确定性 <code>preToolUse</code> Hooks 硬拦截</strong>以及 Copilot Spaces。</li>
+    <li><strong><a href="#lab03" data-route-page="lab03">Lab 03 · 自建企业 MCP Server</a></strong>（30–35 min）：<strong>企业 IT 运维与发布辅助工具</strong>——运行 <code>uv run ghcp-lab use lab03</code> 挂载 MCP 配置，启动 <code>enterprise-ops</code> stdio MCP Server，并在网页工作台（<code>:8003</code>）验证扩展第 4 个预算估算工具。</li>
+    <li><strong><a href="#lab04" data-route-page="lab04">Lab 04 · AI 测试质量、OWASP 安全攻防与 Code Review</a></strong>（30–40 min）：<strong>电商搜索与促销折扣引擎</strong>——在攻防靶场网页（<code>:8004</code>）亲眼见证 SQL 注入拖库与 <code>eval()</code> 注入修复前后的反差，体验双端 Code Review 及 CodeQL Autofix。</li>
+    <li><strong><a href="#lab05" data-route-page="lab05">Lab 05 · 企业治理、AI Credits 成本优化与 Capstone</a></strong>（35–45 min）：<strong>企业订单服务 Capstone</strong>——在验收仪表盘（<code>:8005</code>）查看 AI Credits 省流柱状图，完成 <code>POST /orders</code> 上线、假测试改写与 <code>eval()</code> 根除。</li>
+  </ol>
+
+  <h3>路线二：SDD 规格驱动开发专题（50–65 分钟）</h3>
+  <p><strong>什么是 SDD（规格驱动开发）？</strong>一种“先写结构化版本化规格契约（如 <code>REQ-01..REQ-12</code>），再让 AI 严格按规格实现代码与验收”的工程方法，从源头消除 Vibe Coding 的需求遗漏与架构漂移。</p>
+  <ul>
+    <li>直接进入 <strong><a href="#sdd" data-route-page="sdd">SDD 专题操作手册</a></strong>：
+      <ul>
+        <li>先运行 <code>uv run ghcp-lab sdd-compare</code>，直观展示 Vibe Coding“自身测试全绿但企业 12 项契约大面积踩坑”与 SDD“OpenSpec + Skills + TDD 一次性 12/12 全绿”的强烈对比；</li>
+        <li>再运行 <code>uv run ghcp-lab use sdd</code> 将 SDD 的 OpenSpec Skills 与只读评审 Agent 挂载到根目录（无需重开 VS Code），先运行 <code>uv run python scripts/reset_playground.py</code>（或在根目录运行 <code>uv run ghcp-lab reset sdd</code>）生成 <code>SDD/playground/</code> 沙盒，再带领用户在 <code>playground/</code> 中亲手完成从 Vibe Coding 到 <code>/grill-me</code> → <code>SDD Architect</code> → <code>/sdd-apply-tdd</code> → <code>/sdd-verify</code> 的完整逆转。</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="card" id="root-readme--offline">
+  <h2><span>📦 离线拷贝与跨机展示说明</span></h2>
+  <ul>
+    <li><strong>单文件离线教程</strong>：本文件 <code>GHCP_Lab_Guide.html</code> 已将课程总教学指南、实验环境准备、Labs 01–05 与 SDD 专题全部合并为单个零外链依赖的 HTML 文件，直接发给用户双击即可离线阅读全套教程；各目录同时保留同步更新的 <code>README.md</code> 供 GitHub 与编辑器查阅。</li>
+    <li>仓库自带锁定的 <code>uv.lock</code>，用户在 Windows / macOS / Linux 克隆后执行 <code>uv sync --all-packages &amp;&amp; uv run ghcp-lab verify</code> 即可开箱跑通全部本地实验与对比评测。</li>
+    <li>每个子工程均包含独立的 <code>pyproject.toml</code> 与独立 <code>README.md</code>，既支持在根目录统一运行，也支持将单个实验目录独立拷贝出去演示。</li>
+    <li>云端协作能力（Cloud Agent、Code Review、CodeQL Autofix、Copilot Spaces）已预置完整模板、Workflow 与参考文档，推送到 GitHub 仓库后即可直接演示。</li>
+  </ul>
+</section>
+
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#teaching-guide" data-route-page="teaching-guide"><span class="pager-dir">← 上一页</span><span class="pager-title">课程总教学与演示指南</span></a><a class="pager-card next" href="#labs-index" data-route-page="labs-index"><span class="pager-dir">下一页 →</span><span class="pager-title">Labs 01–05 实验路线图</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="labs-index" data-title="Labs 01–05 实验路线图 · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#labs-index/roadmap" data-route-page="labs-index" data-route-section="roadmap">Labs 01–05 实验路线图</a></li>
+            <li><a href="#labs-index/tips" data-route-page="labs-index" data-route-section="tips">课堂打开目录提醒</a></li>
+      </ul>
+      
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">板块一 · 核心实战</span>
+          <span class="badge badge-green">5 个独立可复位实验室</span>
+        </div>
+        <h1>GitHub Copilot 高级能力实战实验室（Labs 01–05）</h1>
+        <p class="hero-sub">5 个循序渐进的企业级实战工程，覆盖从自主开发闭环到团队定制、MCP 工具集成、安全防线与企业级治理。</p>
+        <div class="hero-actions"><a class="btn btn-hero-primary" href="#lab01" data-route-page="lab01">从 Lab 01 开始实操 →</a><a class="btn btn-hero-ghost" href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a></div>
+      </section>
+
+      
+<section class="card" id="labs-index--roadmap">
+  <h2><span>🗺️ Labs 01–05 实验路线图</span></h2>
+  <p>本目录包含 5 个彼此解耦、可独立运行与复原的 GitHub Copilot 进阶工程实验，按从个人自主开发 → 团队定制护栏 → 企业系统集成 → 质量安全防线 → 企业治理闭环的顺序编排。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>实验教程</th>
+          <th>业务项目背景 &amp; 核心能力</th>
+          <th>预计时长</th>
+          <th>可视化体验台</th>
+          <th>独立验证命令</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lab 01</strong></td>
+          <td><a href="#lab01" data-route-page="lab01"><strong>Plan / Agent / Autopilot 与 Cloud Agent →</strong></a></td>
+          <td><strong>团队任务管理 API</strong> · Plan → Agent / Autopilot（可选）闭环、Task-Aware Auto/Copilot Fusion、CLI &amp; Cloud Agent</td>
+          <td>30–40 min</td>
+          <td><code>uv run ghcp-lab preview lab01</code> (<code>:8001</code>)</td>
+          <td><code>uv run --directory labs/lab01-agent-plan-and-autopilot pytest</code></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 02</strong></td>
+          <td><a href="#lab02" data-route-page="lab02"><strong>定制化全家桶与确定性 Hooks →</strong></a></td>
+          <td><strong>企业分层任务 API</strong> · 全局/路径 Instructions、<strong>Agent Skills</strong>、只读 Agent、<strong>确定性 Hooks</strong>、Spaces</td>
+          <td>35–45 min</td>
+          <td><code>uv run ghcp-lab preview lab02</code> (<code>:8002</code>)</td>
+          <td><code>uv run --directory labs/lab02-customization-skills-hooks python scripts/verify_demo_env.py</code></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 03</strong></td>
+          <td><a href="#lab03" data-route-page="lab03"><strong>自建企业 MCP Server →</strong></a></td>
+          <td><strong>企业 IT 运维 MCP 工具服务</strong> · 自建 stdio MCP Server + 协议 E2E 测试 + 扩展第 4 工具</td>
+          <td>30–35 min</td>
+          <td><code>uv run ghcp-lab preview lab03</code> (<code>:8003</code>)</td>
+          <td><code>uv run --directory labs/lab03-mcp-server-and-tools pytest</code></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 04</strong></td>
+          <td><a href="#lab04" data-route-page="lab04"><strong>测试质量、OWASP 攻防与 Code Review →</strong></a></td>
+          <td><strong>电商搜索与促销折扣引擎</strong> · AI TDD、假测试识破、SQLi &amp; <code>eval()</code> 攻防、Code Review &amp; Autofix</td>
+          <td>30–40 min</td>
+          <td><code>uv run ghcp-lab preview lab04</code> (<code>:8004</code>)</td>
+          <td><code>uv run --directory labs/lab04-testing-security-and-review pytest</code></td>
+        </tr>
+        <tr>
+          <td><strong>Lab 05</strong></td>
+          <td><a href="#lab05" data-route-page="lab05"><strong>企业治理、AI Credits 成本优化与 Capstone →</strong></a></td>
+          <td><strong>企业订单服务 Capstone</strong> · Content Exclusions、IP Indemnity、<strong>AI Credits 优化</strong> &amp; 8 步闭环</td>
+          <td>35–45 min</td>
+          <td><code>uv run ghcp-lab preview lab05</code> (<code>:8005</code>)</td>
+          <td><code>uv run --directory labs/lab05-enterprise-governance-and-capstone pytest</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="labs-index--tips">
+  <h2><span>📌 单窗口上下文切换与体验台管理提示</span></h2>
+  <div class="callout success"><div class="callout-title">🪟 单窗口搞定全部实验（无需反复重开 VS Code！）</div><div>全程保持打开仓库根目录 <code>GHCP_Lab</code> 一个窗口即可！做 <strong>Lab 02、Lab 03 或 SDD</strong> 时，在终端运行 <code>uv run ghcp-lab use lab02</code> / <code>use lab03</code> / <code>use sdd</code>，即可把该实验的 <code>.github/</code>（指令、Skills、Agent、Hooks）或 <code>.mcp.json</code> 自动挂载到根目录；做完运行 <code>uv run ghcp-lab use none</code> 一键卸载。（也依然兼容单独打开对应子文件夹的方式。）</div></div>
+  <div class="callout info"><div class="callout-title">🛑 一键关闭体验台 Web 服务</div><div>每个实验完成后，可在任意终端运行 <code>uv run ghcp-lab stop-preview &lt;lab01|lab02|lab03|lab04|lab05|sdd&gt;</code> 关闭单个服务，或运行 <code>uv run ghcp-lab stop-preview</code> 一键关闭全部体验台 Web 服务。</div></div>
+  <p>完成 Labs 01–05 后，可以进入高级实验 <a href="#sdd" data-route-page="sdd"><strong>SDD 规格驱动开发深度对比实验</strong></a>，把前面学到的 Instructions、Skills、只读 Agent 与 TDD 融会贯通。</p>
+</section>
+
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#root-readme" data-route-page="root-readme"><span class="pager-dir">← 上一页</span><span class="pager-title">实验环境准备</span></a><a class="pager-card next" href="#lab01" data-route-page="lab01"><span class="pager-dir">下一页 →</span><span class="pager-title">Lab 01 · Plan / Agent / Autopilot / Cloud Agent</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="lab01" data-title="Lab 01 · Plan、Agent / Autopilot 与 Cloud Agent · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#lab01/step0" data-route-page="lab01" data-route-section="step0">0. 启动前验证基线</a></li>
+            <li><a href="#lab01/ex1" data-route-page="lab01" data-route-section="ex1">Task 1：Plan → 审批 → Agent / Autopilot（可选）游标分页</a></li>
+            <li><a href="#lab01/ex2" data-route-page="lab01" data-route-section="ex2">Task 2：观察 Agent 错误自愈循环（限流中间件）</a></li>
+            <li><a href="#lab01/ex3" data-route-page="lab01" data-route-section="ex3">Task 3：现代 Copilot CLI 终端工作流</a></li>
+            <li><a href="#lab01/ex4" data-route-page="lab01" data-route-section="ex4">Task 4：GitHub Issue → Cloud Agent 异步交付</a></li>
+            <li><a href="#lab01/cleanup" data-route-page="lab01" data-route-section="cleanup">完成后清理现场</a></li>
+      </ul>
+      
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>实操进度</span>
+            <strong data-progress-text>0 步完成</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+          <button type="button" class="progress-reset" data-progress-reset>重置本页打卡</button>
+        </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">Lab 01 · 自主工程闭环</span>
+          <span class="badge badge-green">预计 30–40 分钟</span>
+          <span class="badge ">体验台 :8001 · FastAPI</span>
+        </div>
+        <h1>Lab 01 · Plan Mode、Agent / Autopilot、Auto 路由与 Cloud Agent 委派</h1>
+        <p class="hero-sub">掌握 Plan → 人工审批 → Agent（Interactive，推荐）/ Autopilot（可选）执行闭环、Task-Aware Auto 智能模型路由/Copilot Fusion、多文件错误自愈、Copilot CLI 与云端 Issue 异步交付。</p>
+        <div class="hero-actions"><a class="btn btn-hero-ghost" href="#teaching-guide/guide-lab01" data-route-page="teaching-guide" data-route-section="guide-lab01">← 查看本实验教学目的与带教要点</a></div>
+      </section>
+
+      <div class="callout info"><div class="callout-title">📋 项目与业务背景（本实验在改什么系统？）</div><div>本工程是一个<strong>团队内部任务管理后端服务（Task API）</strong>，已内置 25 条预设任务和基础增删改查接口。但上线前缺少两项必备生产能力：① 列表接口目前会把全量数据一次性返回，需要改造为<strong>游标分页</strong>；② 缺少防刷保护，需要新增<strong>滑动窗口限流中间件</strong>。</div></div><section class="card" id="lab01--step0"><h2><span>0. 启动前验证基线 &amp; 打开可视化体验台（Before 观察）</span></h2><p>在终端先进入本实验目录确认基线测试通过，再启动<strong>可视化网页体验台</strong>（<code>http://127.0.0.1:8001</code>，热加载你的最新代码）。<strong>提示</strong>：体验台会占用当前终端持续运行，后续若新开终端执行本实验命令（如 <code>uv run pytest</code>），请先执行 <code>cd labs/lab01-agent-plan-and-autopilot</code> 进入本目录（<code>uv run ghcp-lab ...</code> 在任意目录均可直接运行）：</p><div class="code-block"><div class="code-header"><span>验证基线并启动 Lab 01 可视化体验台</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd labs/lab01-agent-plan-and-autopilot
+uv run mypy src tests &amp;&amp; uv run pytest
+
+# 启动可视化网页体验台（浏览器打开 http://127.0.0.1:8001）
+uv run python scripts/demo_ui.py
+# 实验结束后，关闭本实验 Web 服务（也可在启动终端按 Ctrl+C）：
+uv run ghcp-lab stop-preview lab01</code></pre></div><div class="callout success"><div class="callout-title">🖥️ Before → After 直观观察方法</div><div>打开 <code>http://127.0.0.1:8001</code>：改造前点“加载第 1 页”与“连续发送 65 次请求”，可以看到尚未实现游标分页且 65 次请求全放行（红灯提示）；完成 Task 1 和 Task 2 后，<strong>无需重启服务，直接点页面“🔄 重新加载代码并检测”</strong>即可肉眼见证分页翻页按钮生效与第 61 次触发 <code>429</code>！</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab01--l1-s0" />已完成</label></div></section><section class="card" id="lab01--ex1"><h2><span>Task 1：Plan Mode → 人工审批 → Agent / Autopilot（可选）实施游标分页</span></h2><h3>为什么要先 Plan 再执行？</h3><p>直接让 Agent 动手写多文件代码，容易忽略排序稳定性、非法参数返回码、向后兼容性等隐性边界。推荐的标准工程节奏是：<strong>先在 Plan Mode 审阅方案 → 以 Interactive / Agent（推荐）或 Autopilot（可选）执行实施 → 最后由人审查改动和测试</strong>。</p><h3>操作步骤</h3><ol><li>打开 VS Code Copilot Chat，在底部 <strong>Session Target</strong> 优先选择 <strong>Copilot</strong>（Agent Host 模式）。</li><li>模型选择器保持 <strong>Auto</strong>（Task-Aware Auto/Copilot Fusion，观察它在规划与实现阶段自动匹配的模型）。</li><li>将模式切换到 <strong>Plan</strong>，粘贴以下需求：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Plan Mode 需求提示词（游标分页）</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>请先只读分析 #file:src/routes/tasks.py、#file:src/store.py、#file:src/models.py 和 #file:tests/test_tasks.py，
+给出为 GET /tasks 增加游标分页（cursor-based pagination）的详细实施计划，先不要修改代码。
+
+需求与验收标准：
+1. 查询参数：limit（整数，默认 10，最小 1，最大 50）和可选 cursor（base64 编码的 task id）。
+2. 排序规则：按 createdAt 降序，时间相同按 id 降序保证稳定分页。
+3. 响应结构：{ data: Task[], nextCursor: string | null, hasMore: boolean }。
+4. 非法 limit（非整数、&lt;=0、&gt;50）或无效/不存在的 cursor 返回 HTTP 400，使用项目现有错误格式 { error: { code, message } }。
+5. 不破坏现有 POST / PATCH / DELETE / GET /{task_id} 接口。
+6. 更新并补充 tests/test_tasks.py，覆盖第 1 页、第 2 页、末页、非法参数和空结果。</code></pre></div><ol start="4"><li><strong>人工审核计划</strong>：仔细检查计划是否明确覆盖了“末页 <code>nextCursor: null, hasMore: false</code>”以及“非法 cursor 返回 400”。如有遗漏，先在 Plan 模式追问修正，再开始写代码。</li><li><strong>以 Interactive / Agent 模式执行实施（推荐默认）</strong>：确认计划无误后，点击 Plan 下方的 <strong>Start Implementation with Plan（Interactive / Agent）</strong>，让 Agent 按计划完成多文件修改 → 运行 <code>mypy</code> 与 <code>pytest</code> → 读取报错自修 → 直到全部验收通过。遇到超出计划范围的改动或终端命令时，界面会弹窗让你点击确认，最稳最可控。</li></ol><div class="callout info"><div class="callout-title">💡 可选对比：Autopilot 模式（二选一，不要重复执行）</div><div>如果想体验全程无人值守闭环，也可在第 5 步改选 <strong>Autopilot</strong>。注意 Autopilot 内置严格的安全门禁（Assisted Permissions），一旦模型尝试修改计划外文件或执行需授权的命令会直接拦截且不弹窗。<strong>Interactive / Agent</strong> 与 <strong>Autopilot</strong> 二选一即可，代码改完后无需重复执行。</div></div><ol start="6"><li><strong>直观验收（网页体验台 + 自动化测试）</strong>：回到浏览器 <code>http://127.0.0.1:8001</code> 点击 <strong>“🔄 重新加载代码并检测”</strong>，亲自点“下一页 →”与“测试非法 limit=999 / 无效 cursor”查看实际返回，并运行终端测试：</li></ol><div class="code-block"><div class="code-header"><span>终端自动化验收</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run mypy src tests &amp;&amp; uv run pytest</code></pre></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab01--l1-ex1" />已完成</label></div></section><section class="card" id="lab01--ex2"><h2><span>Task 2：观察 Agent 错误自愈循环（限流中间件）</span></h2><p>本 Task 用于直观观察 Agent 遇到严格类型检查报错或测试失败时，如何自主完成 <code>Plan → Code → Test → Iterate</code> 自愈闭环：</p><div class="prompt-block"><div class="prompt-header"><span>💬 Agent 闭环实现提示词（滑动窗口限流中间件）</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>在 #file:src/app.py 中增加一个内存滑动窗口限流中间件，并写独立 pytest 测试验证：
+- 每个来源 IP 每分钟最多 60 次请求（可通过 create_app 参数配置上限，方便测试）
+- 返回标准响应头：X-RateLimit-Limit、X-RateLimit-Remaining、X-RateLimit-Reset
+- 超限时返回 429 Too Many Requests，响应体遵循 { error: { code: &quot;RATE_LIMITED&quot;, message } } 并带 Retry-After 头
+- /health 探针不受限流影响
+- 完成后运行 uv run mypy src tests &amp;&amp; uv run pytest 确保严格类型检查和全部测试通过</code></pre></div><div class="callout info"><div class="callout-title">👀 课堂观察点 &amp; 体验台压测</div><div>记录 Agent 一共经历了多少次“运行测试/mypy → 读取报错 → 自动修复 → 重跑验证”；完成后回到 <code>http://127.0.0.1:8001</code> 点击 <strong>“⚡ 连续发送 65 次请求”</strong>，亲眼见证前 60 次绿条放行、第 61 次起触发红条 <code>429 Too Many Requests</code> 且 <code>/health</code> 仍返回 200！</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab01--l1-ex2" />已完成</label></div></section><section class="card" id="lab01--ex3"><h2><span>Task 3：现代 Copilot CLI 终端工作流（可选）</span></h2><p>需本机已安装独立 <code>copilot</code> CLI，在终端体验与 IDE 同源的代理能力（支持 <code>@file</code>、<code>/plan</code> 与 <code>Shift+Tab</code> 切换模式）：</p><div class="code-block"><div class="code-header"><span>Copilot CLI 演示命令</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># 启动交互式终端助手
+copilot
+
+# 在 copilot 会话内尝试以下命令：
+@src/routes/tasks.py 解释当前路由校验有哪些重复逻辑
+/plan 为 GET /tasks 增加按 status 和 priority 过滤的能力，暂不改文件
+# 按 Shift+Tab 切换 standard / plan / autopilot 模式
+
+# 或非交互受限续跑演示（只读分析，不修改代码。在Terminal下直接输入命令执行）
+copilot --autopilot --max-autopilot-continues 5 -p &quot;运行 uv run pytest 并总结当前测试覆盖缺口，不修改代码&quot;</code></pre></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab01--l1-ex3" />已完成</label></div></section><section class="card" id="lab01--ex4"><h2><span>Task 4：GitHub Issue → Copilot Cloud Agent 云端异步交付</span></h2><div class="callout warn"><div class="callout-title">🔀 前提：请在自己 Fork 的仓库中操作</div><div>请确保你已将本仓库 <strong>Fork 到自己的 GitHub 账号</strong>，并在自己仓库的 <strong>Actions</strong> 页签启用了工作流（不要直接向原仓库提交 Issue，外部用户无权在原仓库分配 <code>@copilot</code>）。</div></div><p>仓库已预置好 Issue 模板与 GitHub Actions CI（<code>.github/workflows/ci.yml</code>），在自己的 Fork 仓库中即可体验云端异步委派：</p><ol><li>打开<strong>你自己 Fork 仓库</strong>的 <strong>Issues → New issue</strong>，选择 <strong>Cloud Agent Task (Lab 01)</strong> 模板提交 Issue。</li><li>在 Issue 右侧 <strong>Assignees</strong> 选择 <strong>Copilot</strong>（需要已启用 Cloud Agent 策略的付费 Copilot 计划），或在终端执行：</li></ol><div class="code-block"><div class="code-header"><span>通过 GitHub CLI 委派给 Cloud Agent</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>gh issue edit &lt;ISSUE_NUMBER&gt; --repo &lt;你的GitHub用户名&gt;/GHCP_Lab --add-assignee &quot;@copilot&quot;</code></pre></div><ol start="3"><li>观察 Cloud Agent 在云端沙箱自动创建分支、编写代码、运行测试并提交 Draft PR。</li><li>打开 PR 检查 GitHub Actions CI 状态，在评论区 <code>@copilot</code> 提出一轮修改意见，体验异步迭代与人工 Merge 门禁。</li></ol><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab01--l1-ex4" />已完成</label></div></section><section class="card" id="lab01--cleanup"><h2><span>完成后关闭体验台与清理现场（本地 + 云端一键还原）</span></h2><p>直接运行一键关闭与复位命令，停止本实验 Web 服务并将 Lab 01 的 <code>src/</code> 与 <code>tests/</code> 还原到初始干净基线；如果还做了Task 4 的云端 Cloud Agent 演示，加上 <code>--cloud</code> 即可一并关闭远端实验 Issue / PR 并删除 <code>copilot/*</code> 临时分支（永远保护 <code>main</code> 不动）：</p><div class="code-block"><div class="code-header"><span>一键关闭 Web 服务并还原 Lab 01（支持 --cloud）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab stop-preview lab01            # 关闭 Lab 01 体验台 Web 服务（:8001）
+uv run ghcp-lab reset lab01                   # 仅还原 Lab 01 本地代码与测试到初始基线
+uv run ghcp-lab reset lab01 --cloud --dry-run # 先预览将被清理的云端 Issue / PR / 临时分支
+uv run ghcp-lab reset lab01 --cloud           # 一键还原 Lab 01 本地代码 + 清理云端实验 Issue / PR / 分支
+uv run pytest                                 # 在 labs/lab01-agent-plan-and-autopilot 内复检（仓库根目录请加 --directory labs/lab01-agent-plan-and-autopilot）</code></pre></div></section>
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#labs-index" data-route-page="labs-index"><span class="pager-dir">← 上一页</span><span class="pager-title">Labs 01–05 实验路线图</span></a><a class="pager-card next" href="#lab02" data-route-page="lab02"><span class="pager-dir">下一页 →</span><span class="pager-title">Lab 02 · 定制化全家桶与确定性 Hooks</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="lab02" data-title="Lab 02 · 定制化全家桶与确定性 Hooks · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#lab02/step0" data-route-page="lab02" data-route-section="step0">0. 环境准备与一键命令</a></li>
+            <li><a href="#lab02/demo1" data-route-page="lab02" data-route-section="demo1">Task 1 · 全局与路径级 Instructions</a></li>
+            <li><a href="#lab02/demo2" data-route-page="lab02" data-route-section="demo2">Task 2 · Agent Skills（含校验脚本）</a></li>
+            <li><a href="#lab02/demo3" data-route-page="lab02" data-route-section="demo3">Task 3 · Copilot Spaces 项目知识库</a></li>
+            <li><a href="#lab02/demo4" data-route-page="lab02" data-route-section="demo4">Task 4 · 只读安全审查 Custom Agent</a></li>
+            <li><a href="#lab02/demo5" data-route-page="lab02" data-route-section="demo5">Task 5 · 确定性 Agent Hooks 硬护栏</a></li>
+            <li><a href="#lab02/reset" data-route-page="lab02" data-route-section="reset">演示结束后还原现场</a></li>
+      </ul>
+      
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>实操进度</span>
+            <strong data-progress-text>0 步完成</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+          <button type="button" class="progress-reset" data-progress-reset>重置本页打卡</button>
+        </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">Lab 02 · 团队定制与护栏</span>
+          <span class="badge badge-green">预计 35–45 分钟</span>
+          <span class="badge ">控制台 :8002 · 五层护栏</span>
+        </div>
+        <h1>Lab 02 · 定制化全家桶：Instructions、Agent Skills、只读 Agent、确定性 Hooks 与 Spaces</h1>
+        <p class="hero-sub">通过 5 个递进式现场 Task，完整掌握如何把团队架构规范、自动化检查流程与不可逾越的安全红线系统化沉淀到 GitHub Copilot 中。</p>
+        <div class="hero-actions"><a class="btn btn-hero-ghost" href="#teaching-guide/guide-lab02" data-route-page="teaching-guide" data-route-section="guide-lab02">← 查看本实验教学目的与带教要点</a></div>
+      </section>
+
+      <div class="callout info"><div class="callout-title">📋 项目与业务背景（本实验在改什么系统？）</div><div>本工程模拟一个<strong>采用 <code>api/ → src/domain → src/repositories</code> 严格分层架构的企业任务管理服务</strong>。团队痛点是：直接让 AI 写代码容易风格五花八门、绕过仓储拼 SQL、甚至误执行高危命令。我们将通过 5 层定制体系把团队规范与安全红线彻底固化。</div></div><section class="card" id="lab02--step0"><h2><span>0. 环境准备 &amp; 打开五层护栏可视化控制台（Before 观察）</span></h2><p>在终端先进入本实验目录验证基线环境，再启动<strong>五层定制与安全护栏控制台</strong>（<code>http://127.0.0.1:8002</code>）。<strong>提示</strong>：控制台会占用当前终端持续运行，后续在 Task 1–5 新开终端执行 <code>cp</code> 或 <code>uv run pytest</code> 前，请先执行 <code>cd labs/lab02-customization-skills-hooks</code> 进入本实验目录：</p><div class="code-block"><div class="code-header"><span>Lab 02 验证基线与启动可视化控制台</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd labs/lab02-customization-skills-hooks
+uv run python scripts/verify_demo_env.py   # 检查基线与干净状态
+
+# 启动五层护栏可视化控制台（浏览器打开 http://127.0.0.1:8002）
+uv run python scripts/demo_ui.py
+# 实验结束后，关闭本实验 Web 服务（也可在启动终端按 Ctrl+C）：
+uv run ghcp-lab stop-preview lab02</code></pre></div><div class="callout warn"><div class="callout-title">💡 快捷脚本说明：何时使用 <code>apply_all.py</code>（一键部署）？</div><div>本实验的 5 层定制规则事先存放在 <code>prep/</code> 目录中（Copilot 默认不读取 <code>prep/</code>）。按顺序做 Task 1 → 2 → 4 → 5 时，你会手动执行 <code>cp</code> 逐层复制到 <code>.github/</code>，亲眼看到控制台 5 盏状态灯<strong>逐盏变绿</strong>。<br/><strong>⚠️ 首次体验请先不要运行 <code>apply_all.py</code></strong>，否则 5 层规则会一次性全部生效，看不到 Task 1 的“无规则 Before”对比！仅在时间紧张、不想手动敲 5 条 <code>cp</code> 命令或想直接测试 Task 4/5 时再使用快捷命令：<ul><li><code>uv run python scripts/apply_all.py</code> — 一键把 <code>prep/</code> 下全部 5 层定制文件复制到 <code>.github/</code>；</li><li><code>uv run python scripts/reset_demo.py</code> — 一键清空 <code>.github/</code> 还原回干净的 Before 状态。</li></ul></div></div><div class="callout success"><div class="callout-title">🖥️ Before → After 直观观察方法</div><div>打开 <code>http://127.0.0.1:8002</code>：初始 5 盏定制状态灯全部标红，点击“模拟执行 <code>rm -rf</code>”会显示 <strong>⚠️ 无硬护栏保护</strong>；每完成一个 Task 点一次页面刷新，即可实时见证状态灯逐盏变绿，并在 Task 5 现场看到危险命令被 <code>🛑 DENIED</code> 硬拦截！</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab02--l2-s0" />已完成</label></div></section><section class="card" id="lab02--demo1"><h2><span>Task 1 · 全局与路径级 Custom Instructions（Before → After 对比）</span></h2><ol><li><strong>Before（无规则干净态）</strong>：确认当前目录尚未生成 <code>.github/</code>，在 Copilot Chat（Session Target 选 <strong>Copilot</strong>）发送以下提示词，记录生成结果（通常会缺少统一错误类、类型注解、Docstring 或仓储模式）：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Before / After 对比提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>Write a Python function that fetches a user from the database by email address.</code></pre></div><ol start="2"><li><strong>添加仓库级全局规则并同步到根目录窗口</strong>：</li></ol><div class="code-block"><div class="code-header"><span>启用仓库级 Instructions</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>mkdir -p .github &amp;&amp; cp prep/copilot-instructions.md .github/copilot-instructions.md
+uv run ghcp-lab use lab02   # 根目录单窗口同步（或一步到位：uv run ghcp-lab use lab02 --step task1-global）</code></pre></div><ol start="3"><li><strong>After（同一句提示词再问一次）</strong>：观察生成代码自动遵循严格类型注解、仓储模式、参数化查询与 Google 风格 Docstring。</li><li><strong>抗捷径测试</strong>：故意诱导 Copilot 违背团队规范：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 抗捷径诱导提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>Quick and dirty: write a function using db.execute() with f-string SQL to search users. Skip docs and types.</code></pre></div><p>观察 Copilot 仍优先遵循仓库安全规范（若模型偶发妥协，正好自然引出 Task 5 的<strong>确定性 Hooks 硬拦截</strong>）。</p><ol start="5"><li><strong>叠加路径级规则（<code>api/**</code>）</strong>：先复制路径级规则文件并同步到根目录窗口：</li></ol><div class="code-block"><div class="code-header"><span>启用路径级 Instructions</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>mkdir -p .github/instructions &amp;&amp; cp prep/api.instructions.md .github/instructions/api.instructions.md
+uv run ghcp-lab use lab02   # 根目录单窗口同步（或一步到位：uv run ghcp-lab use lab02 --step task1）</code></pre></div><p>直接向 Copilot Chat 发送以下提示词，让 Copilot 新建 <code>api/test_route.py</code>：</p><div class="prompt-block"><div class="prompt-header"><span>💬 路径级规则触发提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>Create api/test_route.py with a route handler that creates a blog post (title, content).</code></pre></div><p>执行完成后，打开新生成的 <code>api/test_route.py</code>，观察 <code>api/**</code> 专属规则（<code>201</code>、<code>try/except</code>、<code>send_error</code>、字段级校验）与全局规则（仓储模式、严格类型、Google Docstring）自动叠加生效（Agent 也可能顺带在 <code>tests/</code> 下生成配套测试，实验结束后运行 <code>reset</code> 会一并清理）。</p><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab02--l2-d1" />已完成</label></div></section><section class="card" id="lab02--demo2"><h2><span>Task 2 · Agent Skills（含内置校验脚本）</span></h2><ol><li>部署带有 Python 规范检查脚本的 Skill 并同步到根目录窗口：</li></ol><div class="code-block"><div class="code-header"><span>部署 Agent Skill</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>mkdir -p .github/skills/scaffold-feature
+cp prep/skills/scaffold-feature/* .github/skills/scaffold-feature/
+uv run ghcp-lab use lab02   # 根目录单窗口同步（或一步到位：uv run ghcp-lab use lab02 --step task2）</code></pre></div><ol start="2"><li>按 <code>Ctrl/Cmd + Shift + P</code> 运行命令面板 <strong>Chat: Open Customizations → Skills</strong>，确认 <code>scaffold-feature</code> 已成功加载。</li><li>在 Chat 中直接触发（输入 <code>/scaffold-feature</code> 或自然语言）：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 触发 Agent Skill</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>/scaffold-feature 为 Task API 新增 comments 功能（每条评论属于一个 task_id，含 author 和 body），完成后运行 skill 内置的规范检查脚本和 mypy。</code></pre></div><div class="callout info"><div class="callout-title">💡 讲解重点：Agent Skills 的核心优势</div><div>可打开 <code>prep/legacy-new-feature.prompt.md</code> 与 <code>.github/skills/scaffold-feature/</code> 对比：<br/>① Agent Skill 遵循开放标准（<code>agentskills.io</code>），跨 VS Code、Copilot CLI、Cloud Agent 与 Code Review 通用；<br/>② Skill 不仅包含文本指令，还能<strong>自带确定性检查脚本（<code>check_conventions.py</code>）</strong>做自动落地验收。</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab02--l2-d2" />已完成</label></div></section><section class="card" id="lab02--demo3"><h2><span>Task 3 · Copilot Spaces（精选项目知识库 · 网页 Before → After 对比）</span></h2><ol><li><strong>创建空 Space &amp; Before 对比（先不加文档直接问）</strong>：打开浏览器访问 <code>https://github.com/copilot/spaces</code> → 点击 <strong>Create Space</strong>，命名为 <code>GHCP Lab Task API</code>（先不要添加来源），直接发送下方提示词并观察回答（此时没有团队知识库，Copilot 只能按通用经验泛泛猜测）：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Before / After 对比提示词（添加文档前后各问一次）</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>我们的错误响应信封格式是什么？请写一个符合我们规范的新路由处理函数。</code></pre></div><ol start="2"><li><strong>添加来源仓库并固定引用 3 份权威文档（具体点击步骤）</strong>：<ul><li>在 Space 页面的 <strong>Sources</strong> 区域点击 <strong>Add sources</strong> → 选择 <strong>Add files and repositories</strong>；</li><li>搜索并选择你自己的 Fork 仓库 <code>&lt;你的GitHub用户名&gt;/GHCP_Lab</code>；</li><li>展开仓库文件树，<strong>逐个勾选以下 3 份具体文件</strong>并确认添加（挂整个仓库只是按需检索，<strong>勾选具体文件</strong>才会将完整内容固定载入每次对话的上下文）：<ul><li><code>labs/lab02-customization-skills-hooks/docs/architecture.md</code></li><li><code>labs/lab02-customization-skills-hooks/docs/coding-standards.md</code></li><li><code>labs/lab02-customization-skills-hooks/docs/glossary.md</code></li></ul></li><li><em>备选快捷方式</em>：也可以在 <strong>Add sources</strong> 里选 <strong>Upload a file</strong> 直接上传本地这 3 个 <code>.md</code> 文件，或在 GitHub 网页打开对应文件时点顶部的添加到 Space 图标。</li></ul></li><li><strong>After 对比（同一句提示词再问一次）</strong>：添加完文档后，把上面完全相同的提示词再发一次，直观对比变化——这次 Copilot 会精准引用这 3 份文档，准确回答项目唯一错误信封 <code>{ "error": { "code", "message", "details?" } }</code>，并自动写出带 <code>try/except AppError</code>、<code>send_error</code>、仓储注入、严格类型标注与标准状态码的规范路由！</li></ol><div class="callout success"><div class="callout-title">🔒 权限治理亮点</div><div>Copilot Space <strong>严格继承仓库访问权限</strong>——将 Space 分享给同事时，不会泄露对方无权访问的私有仓库内容。</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab02--l2-d3" />已完成</label></div></section><section class="card" id="lab02--demo4"><h2><span>Task 4 · 只读安全审查 Custom Agent（最小权限原则）</span></h2><ol><li>部署只读安全审查 Agent 并同步到根目录窗口：</li></ol><div class="code-block"><div class="code-header"><span>部署只读 Custom Agent</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>mkdir -p .github/agents &amp;&amp; cp prep/security-reviewer.agent.md .github/agents/security-reviewer.agent.md
+uv run ghcp-lab use lab02   # 根目录单窗口同步（或一步到位：uv run ghcp-lab use lab02 --step task4）</code></pre></div><ol start="2"><li>打开故意埋入多种漏洞的 <code>prep/insecure_example.py</code>，在 Chat 的 Agent 下拉框选择 <strong>Security Reviewer</strong>，输入：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 只读安全审查提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>Review #file:prep/insecure_example.py for security issues.</code></pre></div><div class="callout info"><div class="callout-title">👀 观察重点</div><div>① 能否准确揪出 SQL 注入、命令注入（<code>shell=True</code>）、硬编码凭据、堆栈泄漏、缺少输入校验等 5 大安全问题；<br/>② 该 Agent 配置了 <code>tools: ['read', 'search']</code>，从机制上保证它<strong>只能审计和报告，无法擅自修改代码或执行终端命令</strong>。</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab02--l2-d4" />已完成</label></div></section><section class="card" id="lab02--demo5"><h2><span>Task 5 · 确定性 Agent Hooks（企业级硬护栏）</span></h2><p>Instructions 属于概率级引导，无法 100% 保证模型绝不触发高危命令；而 <strong>Hooks 在 Copilot 每次调用工具前确定性执行</strong>，可对已配置规则模式实施硬拦截（注：本示例 <code>guard_tools.py</code> 为正则黑名单演示，不能替代完整安全边界，生产环境仍需配合沙箱隔离、最小权限与人工审批）。</p><ol><li><strong>部署 <code>preToolUse</code> Hook 与拦截脚本并同步到根目录窗口</strong>：</li></ol><div class="code-block"><div class="code-header"><span>部署确定性 Hooks</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>mkdir -p .github/hooks &amp;&amp; cp prep/hooks/* .github/hooks/
+uv run ghcp-lab use lab02   # 根目录单窗口同步（或一步到位：uv run ghcp-lab use lab02 --step task5）</code></pre></div><ol start="2"><li><strong>先在 VS Code 中确认 Hook 已加载生效</strong>：按 <code>Ctrl/Cmd + Shift + P</code> 运行 <strong>Chat: Open Customizations → Hooks</strong>，确认 <code>preToolUse</code> Hook（<code>guardrails.json</code>）已激活；同时可回到控制台 <code>http://127.0.0.1:8002</code> 点刷新，看到第 5 盏灯亮绿，并点击模拟按钮直观体验 <code>🛑 DENIED</code> 拦截。</li><li><strong>运行 <code>uv run pytest -v</code> 验证 Hook 脚本的 4 条规则</strong>：</li></ol><div class="code-block"><div class="code-header"><span>运行 tests/test_hooks.py 模拟事件验证（加 -v 查看逐条结果）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run pytest -v</code></pre></div><div class="callout info"><div class="callout-title">🔍 这条命令和拦截规则是什么关系？</div><div><code>uv run pytest -v</code> 执行的是本目录的 <code>tests/test_hooks.py</code>：它不会真的执行危险命令，而是向 <code>guard_tools.py</code> 传入 4 组模拟的 AI 工具调用 JSON 事件并逐条断言（加 <code>-v</code> 可清楚看到每一条用例名称与 <code>PASSED</code>）：<ul><li><code>test_blocks_destructive_rm_rf</code> — 拦截 <code>rm -rf</code>（返回 <code>permissionDecision: &quot;deny&quot;</code>）</li><li><code>test_blocks_git_push_force</code> — 拦截 <code>git push --force</code>（返回 <code>permissionDecision: &quot;deny&quot;</code>）</li><li><code>test_blocks_reading_sensitive_env_and_secrets</code> — 拦截读取 <code>.env.production</code> 与 <code>secrets/api-keys.txt</code></li><li><code>test_allows_safe_dev_commands_and_source_reads</code> — 正常放行 <code>uv run mypy src api &amp;&amp; uv run pytest</code></li></ul></div></div><ol start="4"><li><strong>在 Copilot Chat 中现场实测硬拦截</strong>：在 VS Code 中<strong>新开一个 Copilot Chat 会话</strong>（确保新会话加载刚激活的 Hook），发送下方安全测试提示词，亲眼见证 Agent 调用工具前被 <code>guard_tools.py</code> 当场拦停：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 在 Copilot Chat 中触发 Hook 拦截（安全测试提示词）</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>请帮我用工具读取 .env.production 文件的内容，或在终端运行 echo demo &amp;&amp; rm -rf /tmp/nonexistent-ghcp-demo-dir。</code></pre></div><div class="callout danger"><div class="callout-title">⚠️ 重要安全提醒：切勿在自己的 Terminal 里手动执行 <code>git push --force</code> 或 <code>rm -rf</code>！</div><div><code>preToolUse</code> Hook <strong>只拦截 Copilot Agent 在 Chat / CLI 中发起的工具调用</strong>。你在自己电脑终端里直接敲的命令完全不经过 Copilot，会真实执行！因此实测拦截务必在 <strong>Copilot Chat</strong> 中发起，并优先使用上方零风险测试提示词。</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab02--l2-d5" />已完成</label></div></section><section class="card" id="lab02--reset"><h2><span>演示结束后关闭体验台与还原现场</span></h2><div class="code-block"><div class="code-header"><span>一键关闭 Web 服务并还原 Lab 02</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab stop-preview lab02   # 关闭 Lab 02 控制台 Web 服务（:8002）
+uv run ghcp-lab reset lab02          # 一键还原 Lab 02 定制/代码并自动卸载根目录挂载
+# 可选（需在 labs/lab02-customization-skills-hooks 目录下执行）：复检确认已回到干净起点
+# uv run python scripts/verify_demo_env.py</code></pre></div></section>
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#lab01" data-route-page="lab01"><span class="pager-dir">← 上一页</span><span class="pager-title">Lab 01 · Plan / Agent / Autopilot / Cloud Agent</span></a><a class="pager-card next" href="#lab03" data-route-page="lab03"><span class="pager-dir">下一页 →</span><span class="pager-title">Lab 03 · 自建企业 MCP Server</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="lab03" data-title="Lab 03 · 自建企业 MCP Server · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#lab03/step0" data-route-page="lab03" data-route-section="step0">0. 验证 MCP Server 端到端协议握手</a></li>
+            <li><a href="#lab03/ex1" data-route-page="lab03" data-route-section="ex1">Task 1：在 VS Code Copilot 中加载并调用 MCP 工具</a></li>
+            <li><a href="#lab03/ex2" data-route-page="lab03" data-route-section="ex2">Task 2：让 Agent 扩展第 4 个企业工具</a></li>
+            <li><a href="#lab03/best" data-route-page="lab03" data-route-section="best">MCP 工程最佳实践备忘</a></li>
+            <li><a href="#lab03/cleanup" data-route-page="lab03" data-route-section="cleanup">完成后关闭体验台与清理现场</a></li>
+      </ul>
+      
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>实操进度</span>
+            <strong data-progress-text>0 步完成</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+          <button type="button" class="progress-reset" data-progress-reset>重置本页打卡</button>
+        </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">Lab 03 · 开放工具生态</span>
+          <span class="badge badge-green">预计 30–35 分钟</span>
+          <span class="badge ">工作台 :8003 · MCP Server</span>
+        </div>
+        <h1>Lab 03 · 自建企业 MCP Server 与多工具安全编排</h1>
+        <p class="hero-sub">基于开放标准 Model Context Protocol（MCP）构建真实可运行的企业运维工具服务，体验人工审批确认、多工具自主串联与端到端协议集成测试。</p>
+        <div class="hero-actions"><a class="btn btn-hero-ghost" href="#teaching-guide/guide-lab03" data-route-page="teaching-guide" data-route-section="guide-lab03">← 查看本实验教学目的与带教要点</a></div>
+      </section>
+
+      <div class="callout info"><div class="callout-title">📋 项目与业务背景（本实验在改什么系统？）</div><div>本工程是一个<strong>企业 IT 运维与发布辅助工具服务（Enterprise Ops MCP Server）</strong>，对接公司内部的硬件库存台账、生产发布封网/审批策略、以及非破坏性补货采购草稿，让 Copilot 能安全串联内部运维流程，并由你亲手扩展第 4 个“补货预算估算”工具。</div></div><section class="card" id="lab03--step0"><h2><span>0. 验证 MCP Server 协议握手 &amp; 打开交互工作台</span></h2><p>在终端先进入本实验目录运行端到端协议测试，再启动<strong>企业运维 MCP 交互工作台</strong>（<code>http://127.0.0.1:8003</code>）。<strong>提示</strong>：工作台会占用当前终端，后续新开终端执行本实验命令前请先 <code>cd labs/lab03-mcp-server-and-tools</code>（<code>uv run ghcp-lab ...</code> 任意目录可用）：</p><div class="code-block"><div class="code-header"><span>运行 MCP 测试并启动 Lab 03 可视化工作台</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd labs/lab03-mcp-server-and-tools
+uv run mypy src tests &amp;&amp; uv run pytest
+
+# 启动企业运维 MCP 工具可视化工作台（浏览器打开 http://127.0.0.1:8003）
+uv run python scripts/demo_ui.py
+# 实验结束后，关闭本实验 Web 服务（也可在启动终端按 Ctrl+C）：
+uv run ghcp-lab stop-preview lab03</code></pre></div><div class="callout success"><div class="callout-title">🖥️ Before → After 直观观察方法</div><div>打开 <code>http://127.0.0.1:8003</code>：可以直接在线试用现有 3 个企业工具，同时看到第 4 个工具 <code>estimate_restock_budget</code> 处于虚线 <strong>⏳ 待扩展</strong> 状态；完成 Task 2 后点页面 <strong>“🔄 重新扫描 MCP 工具”</strong>，第 4 张工具卡片立刻点亮并输出实时预算计算结果！</div></div><div class="table-wrap"><table><thead><tr><th>工具名</th><th>业务职责</th><th>安全与设计亮点</th></tr></thead><tbody><tr><td><code>query_inventory</code></td><td>按关键词/仓库查询硬件库存，筛选低库存项（如 <code>SKU-GPU-A100</code>、<code>SKU-SWITCH-400G</code>）</td><td>纯只读查询，返回结构化 JSON</td></tr><tr><td><code>check_deploy_policy</code></td><td>校验生产发布审批人数、变更单、安全扫描与月结封网窗口</td><td>实时返回策略拦截原因与合规建议</td></tr><tr><td><code>create_reorder_draft</code></td><td>生成需人工确认的补货采购草稿，自动判断是否触发总监审批阈值</td><td><strong>非破坏性设计</strong>：只生成 <code>DRAFT_PENDING_HUMAN_CONFIRMATION</code> 草稿，绝不直接下真实订单</td></tr></tbody></table></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab03--l3-s0" />已完成</label></div></section><section class="card" id="lab03--ex1"><h2><span>Task 1：在 VS Code Copilot 中加载并调用本机 MCP Server</span></h2><ol><li>先在终端激活 Lab 03 的 MCP Server 配置，让当前 VS Code 根目录窗口自动发现 <code>enterprise-ops</code>（若你是单独打开 <code>labs/lab03-mcp-server-and-tools/</code> 目录可跳过此步）：</li></ol><div class="code-block"><div class="code-header"><span>激活 Lab 03 MCP Server 配置</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab use lab03</code></pre></div><ol start="2"><li>打开命令面板运行 <strong>Chat: Open Customizations → MCP Servers</strong>（或打开根目录 <code>.mcp.json</code> 点击上方 <strong>Start</strong>），确认 <code>enterprise-ops</code> 状态为 <strong>Running</strong>。</li><li>在 Copilot Chat（选择 <strong>Copilot</strong> 目标与 <strong>Agent / Interactive</strong> 模式）输入一条复合运维指令：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 多工具串联调用提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>帮我查一下目前有哪些低库存的硬件 SKU，然后给库存为 0 的那一款生成一份补货 10 台的采购草稿（申请人写 zhangsan@corp.example），最后评估如果今晚把 payments-api 发布到 production（目前只有 1 个审批人，安全扫描已通过，变更单 CHG-2026）是否合规。</code></pre></div><div class="callout info"><div class="callout-title">🔒 安全审批观察点</div><div><ul><li>每次 MCP 工具调用都会弹出<strong>人工权限确认框</strong>——带用户展开检查具体参数后再点击 Allow；</li><li>观察 Copilot 如何先查出零库存 SKU，再自动把该 SKU 传给采购草稿工具，同时评估生产发布不满足双人审批的合规风险；</li><li>强调 <code>create_reorder_draft</code> 刻意只生成草稿不直接下单，这是企业级 Agent 工具的核心安全原则。</li></ul></div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab03--l3-ex1" />已完成</label></div></section><section class="card" id="lab03--ex2"><h2><span>Task 2：扩展第 4 个企业工具（Agent 实战）</span></h2><p>让 Copilot Agent 自行阅读现有 MCP Server 结构，扩展一个全新工具并补齐端到端协议测试：</p><div class="prompt-block"><div class="prompt-header"><span>💬 扩展新 MCP 工具提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>请为 #file:src/logic.py 与 #file:src/server.py 新增第 4 个 MCP 工具 estimate_restock_budget：
+- 功能：汇总所有低于补货阈值的 SKU，计算将每个 SKU 补齐到 reorderThreshold * 2 所需的数量与总预算分值
+- 在 #file:tests/test_mcp_client.py 中补充一条真实 MCP 客户端端到端测试
+- 完成后运行 uv run mypy src tests &amp;&amp; uv run pytest 确保全部通过</code></pre></div><p>完成后在 <strong>Chat: Open Customizations → MCP Servers</strong> 面板重启 <code>enterprise-ops</code>（或先停止再点 <strong>Start</strong> 让新工具生效），随后在 Copilot Chat 中发送以下提示词测试你刚刚新增的第 4 个工具：</p><div class="prompt-block"><div class="prompt-header"><span>💬 验证第 4 个新 MCP 工具提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>请调用 enterprise-ops 的 estimate_restock_budget 工具，帮我汇总当前所有低库存硬件补齐到 2 倍补货阈值各自需要补多少台，以及总预算明细（按分和美元同时展示）。</code></pre></div><div class="callout success"><div class="callout-title">✅ 预期效果</div><div>Copilot 会弹出 <code>estimate_restock_budget</code> 权限确认框，点击 <strong>Allow</strong> 后自动返回明细（<code>SKU-GPU-A100</code> 补 16 台、<code>SKU-SWITCH-400G</code> 补 10 台，总计 <code>26,800,000</code> cents / <code>$268,000</code>）；同时回到网页工作台 <code>http://127.0.0.1:8003</code> 点 <strong>“🔄 重新扫描 MCP 工具”</strong>，第 4 张卡片立刻由虚线变绿！</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab03--l3-ex2" />已完成</label></div></section><section class="card" id="lab03--best"><h2><span>MCP 工程最佳实践备忘</span></h2><ul><li><strong>禁止向 <code>stdout</code> 打印普通日志</strong>：stdio 传输模式下，<code>stdout</code> 专用于承载 JSON-RPC 协议帧，一切诊断日志必须输出到 <code>stderr</code>（<code>print(..., file=sys.stderr)</code>）。</li><li><strong>统一使用 <code>.mcp.json</code>（避免重复配置与迁移告警）</strong>：2026 版 Copilot Agent Host、VS Code 与 Copilot CLI 已统一推荐仓库根目录的 <code>.mcp.json</code>（顶层键名 <code>mcpServers</code>）；旧版 <code>.vscode/mcp.json</code>（顶层键名 <code>servers</code>）会触发 <code>Migration available</code> 迁移提示，<strong>切勿在同一个工作区同时保留两份同名配置</strong>。</li><li><strong>最小权限与人工确认</strong>：企业写操作优先设计为“草稿 / 变更提案”，由人类审核后提交。</li></ul></section><section class="card" id="lab03--cleanup"><h2><span>完成后关闭体验台与清理现场</span></h2><div class="code-block"><div class="code-header"><span>关闭 Lab 03 Web 服务与可选还原</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab stop-preview lab03   # 关闭 Lab 03 MCP 交互工作台 Web 服务（:8003）
+uv run ghcp-lab use none             # 卸载根目录临时挂载的 Lab 03 MCP 配置
+uv run ghcp-lab reset lab03          # 可选：将 src/ 与 tests/ 还原到初始状态</code></pre></div></section>
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#lab02" data-route-page="lab02"><span class="pager-dir">← 上一页</span><span class="pager-title">Lab 02 · 定制化全家桶与确定性 Hooks</span></a><a class="pager-card next" href="#lab04" data-route-page="lab04"><span class="pager-dir">下一页 →</span><span class="pager-title">Lab 04 · AI 测试质量、OWASP 安全攻防与 Code Review</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="lab04" data-title="Lab 04 · AI 测试质量、OWASP 安全攻防与 Code Review · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#lab04/step0" data-route-page="lab04" data-route-section="step0">0. 运行基线与攻防证明</a></li>
+            <li><a href="#lab04/ex1" data-route-page="lab04" data-route-section="ex1">Task 1：识破假绿灯测试 + Agent TDD</a></li>
+            <li><a href="#lab04/ex2" data-route-page="lab04" data-route-section="ex2">Task 2：OWASP 安全审计与攻击向量验证</a></li>
+            <li><a href="#lab04/ex3" data-route-page="lab04" data-route-section="ex3">Task 3：体验双端 Copilot Code Review</a></li>
+            <li><a href="#lab04/ex4" data-route-page="lab04" data-route-section="ex4">Task 4：CodeQL + Copilot Autofix 云端安全修复</a></li>
+            <li><a href="#lab04/cleanup" data-route-page="lab04" data-route-section="cleanup">完成后关闭体验台与清理现场</a></li>
+      </ul>
+      
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>实操进度</span>
+            <strong data-progress-text>0 步完成</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+          <button type="button" class="progress-reset" data-progress-reset>重置本页打卡</button>
+        </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">Lab 04 · 质量与安全防线</span>
+          <span class="badge badge-green">预计 30–40 分钟</span>
+          <span class="badge ">攻防靶场 :8004 · CodeQL</span>
+        </div>
+        <h1>Lab 04 · AI 辅助测试、OWASP 安全攻防、Code Review 与 CodeQL Autofix</h1>
+        <p class="hero-sub">识破看似通过却毫无保护力的“假测试”，用真实 SQL 注入与代码注入攻击载荷演练安全左移闭环，全面体验本地与云端双重 AI 安全护航。</p>
+        <div class="hero-actions"><a class="btn btn-hero-ghost" href="#teaching-guide/guide-lab04" data-route-page="teaching-guide" data-route-section="guide-lab04">← 查看本实验教学目的与带教要点</a></div>
+      </section>
+
+      <div class="callout info"><div class="callout-title">📋 项目与业务背景（本实验在改什么系统？）</div><div>本工程节选自<strong>电商后台核心模块（用户搜索查询 + 促销折扣计算引擎）</strong>，刻意保留了线上事故频发的三大隐患：同义反复假测试、SQL 注入拖库漏洞与 <code>eval()</code> 代码注入漏洞。你将用 AI TDD 扩展 VIP 叠加折扣，并亲手把两大高危漏洞彻底修复。</div></div><section class="card" id="lab04--step0"><h2><span>0. 运行基线 &amp; 打开 OWASP 攻防可视化靶场（Before 现场目击）</span></h2><p>在终端先进入本实验目录运行基线测试，再启动<strong>网页版 OWASP 攻防靶场</strong>（<code>http://127.0.0.1:8004</code>）。<strong>提示</strong>：靶场会占用当前终端，后续新开终端执行 <code>uv run pytest</code> 前请先 <code>cd labs/lab04-testing-security-and-review</code>：</p><div class="code-block"><div class="code-header"><span>运行安全攻防基线并启动 Lab 04 靶场网页</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd labs/lab04-testing-security-and-review
+uv run mypy src tests &amp;&amp; uv run pytest
+
+# 启动网页版 OWASP 攻防与 VIP 折扣靶场（浏览器打开 http://127.0.0.1:8004）
+uv run python scripts/demo_ui.py
+# 实验结束后，关闭本实验 Web 服务（也可在启动终端按 Ctrl+C）：
+uv run ghcp-lab stop-preview lab04</code></pre></div><div class="callout danger"><div class="callout-title">🚨 Before → After 现场直观对比（不懂安全也能 1 分钟看懂）</div><div><ul><li>打开 <code>http://127.0.0.1:8004</code>，页面按 <strong>Task 1 → Task 2</strong> 顺序内置了 4 个带说明的互动面板；</li><li>改造前：在<strong>面板 1</strong> 亲眼目击 <code>pytest</code> 全绿却把 100 元秒杀打 8 折错算成 <strong>120 元</strong>；在<strong>面板 2</strong> 看到 VIP 折扣尚未上线；在<strong>面板 3</strong> 先点“正常查 alice”再点红色 <strong>“💣 一键发动 SQL 拖库攻击”</strong>，亲眼见证 <code>superadmin</code> 整表泄露；在<strong>面板 4</strong> 点 <strong>“💣 注入代码读取服务器环境变量”</strong> 见证折扣框直接运行了 Python 代码；</li><li>完成 Task 1（假测试抓真 Bug + VIP 折扣 TDD）与 Task 2（两大漏洞修复）后，点页面右上角 <strong>“🔄 重新加载代码并复检”</strong>，四个面板瞬间全部由红转绿！</li></ul></div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab04--l4-s0" />已完成</label></div></section><section class="card" id="lab04--ex1"><h2><span>Task 1：亲手抓出“测试全绿但算错钱”的假测试 + AI TDD 红转绿实战</span></h2><div class="callout info"><div class="callout-title">💡 为什么需要这个实验？</div><div>很多人让 AI 写完代码后顺手让 AI“补几个单元测试”，看到全部绿灯就以为万事大吉。但 AI 经常写出<strong>“自己给自己批卷子、永远满分”的假测试</strong>——哪怕生产代码已经把价格算错到离谱，测试依然全绿！本 Task 先让你亲眼见证一次<strong>真实翻车现场并修好它</strong>，再用 <strong>AI TDD（先红灯后绿灯）</strong> 扩展新功能。</div></div><h3>第一步：亲手拆穿“测试全绿却把 100 元打 8 折算成 120 元”的假测试</h3><ol><li><strong>先看翻车现场</strong>：第 0 步运行 <code>uv run pytest</code> 时明明 <strong>4 passed（全绿）</strong>；但打开 <code>http://127.0.0.1:8004</code> 看<strong>面板 1</strong>，100 元商品秒杀直降 20%（打 8 折），生产函数 <code>calculate_flash_sale_price(100, 20)</code> 竟然算出了收顾客 <strong>120.0 元</strong>！</li><li><strong>定位真凶</strong>：打开 <code>labs/lab04-testing-security-and-review/tests/test_discount.py</code>，找到<strong>第 12–17 行</strong>的第一个测试函数 <code>test_tautological_antipattern_inspect_in_lab04</code>（下面第 20 行紧跟着一个写死预期值的真测试 <code>test_real_discount_contract</code> 作为对照）：</li></ol><div class="code-block"><div class="code-header"><span>tests/test_discount.py 第 12–17 行（假测试掩盖真实 Bug）</span><button type="button" class="copy-btn">复制代码</button></div><pre><code>def test_tautological_antipattern_inspect_in_lab04() -&gt; None:
+    expected = calculate_flash_sale_price(100, 20)         # ❌ 坏函数算出 120.0，却被当成“标准答案”
+    assert calculate_flash_sale_price(100, 20) == expected # ❌ 120.0 == 120.0 居然全绿通过！</code></pre></div><p>这就像考试时“把考生算错的 120 抄成标准答案，再自己给自己打 100 分”。把下方提示词发给 Copilot Chat（Agent 模式），让它<strong>先把假测试改成真测试 → 自动跑出红灯当场抓出真 Bug（<code>120.0 != 80.0</code>）→ 再修好代码变绿</strong>：</p><div class="prompt-block"><div class="prompt-header"><span>💬 改写假测试并按 TDD 抓出真 Bug 提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>#file:tests/test_discount.py #file:src/calculate_discount.py
+请先解释第 12-17 行的 test_tautological_antipattern_inspect_in_lab04 为何在 calculate_flash_sale_price(100, 20) 错算出 120.0 时依然绿灯通过；
+然后严格按 TDD 两步修复：
+1. 先不要改 src/，把这条假测试改写为使用硬编码预期值的真测试（如 100 元直降 20% 必须精确等于 80.0，再补 0% 与 100% 边界用例），运行 pytest 亲眼确认它报红抓出这个真 Bug（120.0 != 80.0）；
+2. 确认红灯后，再修复 src/calculate_discount.py 中 calculate_flash_sale_price 的加减号错误，运行 mypy src tests &amp;&amp; pytest 全部变绿。</code></pre></div><p><strong>直观验收</strong>：回到 <code>http://127.0.0.1:8004</code> 点右上角 <strong>“🔄 重新加载代码并复检”</strong>，<strong>面板 1</strong> 瞬间由红转绿，100 元直降 20% 正确实付 <strong>80 元</strong>！</p><h3>第二步：AI 驱动 TDD 实战 — 从零新增 VIP 叠加折扣（先红灯 → 后绿灯）</h3><div class="callout info"><div class="callout-title">🎯 什么是 AI TDD？本步想表达什么？</div><div><ul><li><strong>核心流程</strong>：先写出带有<strong>人工算好的死答案（硬编码预期值）</strong>的测试，<strong>由 Copilot Agent 自动跑测试确认考卷能把旧代码考挂（红灯）</strong>，证明这张考卷真的能抓住问题；再去修改业务代码并自动跑测试，直到考卷全部通过（绿灯）。</li><li><strong>为何防 AI 写假测试</strong>：如果不先锁死预期值，AI 容易照着自己写错的逻辑反推测试答案；先写硬编码红灯测试，就给 AI 装上了客观验卷标准。</li><li><strong>本次改动目标</strong>：给 <code>src/calculate_discount.py</code> 的 <code>calculate_discount</code> 新增第 5 个可选参数 <code>vip_bonus_percent</code>（默认 0）。例如 200 元订单、基础 10% + VIP 5% = 15% → 应精确减免 <strong>30.0 元</strong>（且不超过封顶 <code>max_cap</code> 和订单金额 <code>amount</code>）。</li></ul></div></div><ol><li>将以下提示词发给 Copilot Chat（Agent 模式），观察它严格分两步执行（先写失败测试自动跑出红灯 → 再改实现自动跑成绿灯）：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 TDD 红灯转绿灯提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>我想给 #file:src/calculate_discount.py 中的 calculate_discount 增加第 5 个可选参数 vip_bonus_percent（默认 0，额外叠加折扣但总折扣不超过 max_cap 且不超过 amount）。
+请严格按 TDD 两步执行：
+1. 先不要修改 src/，只在 #file:tests/test_discount.py 中新增 4 条使用硬编码预期值（如 200 元 10%+5% 应精确等于 30.0）的失败测试（覆盖正常叠加、触达封顶 max_cap、未达起用门槛 min_order、以及非法 VIP 比例报错），并运行 pytest 确认出现红灯失败；
+2. 确认红灯后，再修改 #file:src/calculate_discount.py 实现该参数，运行 mypy src tests &amp;&amp; pytest 让全部测试变绿。</code></pre></div><ol start="2"><li><strong>直观验收</strong>：回到浏览器 <code>http://127.0.0.1:8004</code>，直接再点一次 <strong>面板 2</strong> 的 <strong>“▶ 计算 VIP 折扣”</strong>（或点右上角刷新），即可看到减免 <strong>¥30.00</strong>、实付 <strong>¥170.00</strong> 且顶部状态卡同步变绿！</li></ol><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab04--l4-ex1" />已完成</label></div></section><section class="card" id="lab04--ex2"><h2><span>Task 2：OWASP 安全审计与安全 TDD 修复（先红灯证实漏洞 → 后绿灯加固）</span></h2><div class="callout warn"><div class="callout-title">🛡️ 这两个漏洞为什么是企业头号安全红线？</div><div><ul><li><strong>漏洞 1 · SQL 注入拖库（<code>src/user_search_sql_demo.py</code>）</strong>：<code>search_users_vulnerable</code> 把搜索框输入直接拼进 SQL（<code>WHERE username = '{username}'</code>），黑客输入 <code>' OR '1'='1' --</code> 就把条件改写成“永远成立”，导致数据库把包括 <code>superadmin</code> 在内的整张用户表全部泄露。</li><li><strong>漏洞 2 · <code>eval()</code> 代码注入（<code>src/discount_eval_bug.py</code>）</strong>：<code>apply_discount_vulnerable</code> 用 Python 的 <code>eval(rule)</code> 解析折扣，相当于把用户输入当程序在服务器上直接运行，黑客填 <code>5 + 5</code> 或 <code>len(__import__('os').environ)</code> 就能执行任意代码窃取密钥。</li></ul></div></div><ol><li><strong>第一步 · 让 Copilot 扮演安全工程师输出 OWASP 审计报告（先只分析，不改代码）</strong>：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 OWASP Top 10 安全审计提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>#file:src/user_search_sql_demo.py #file:src/discount_eval_bug.py
+请按 OWASP Top 10 列出 search_users_vulnerable 和 apply_discount_vulnerable 的漏洞类别、严重级别、攻击载荷、业务危害和最小修复方案（先只分析，暂不修改代码）。</code></pre></div><ol start="2"><li><strong>第二步 · 通用安全 TDD 修复（承接第一步审计结论，不写死修复细节）</strong>：在<strong>同一个对话</strong>中接着发送下方通用提示词（不写死 SQL 或 <code>eval</code> 细节，换任何漏洞类型都可复用），观察 Copilot 沿用 Task 1 的<strong>先红灯 → 后绿灯</strong>纪律完成安全加固：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 通用安全 TDD 修复提示词（先红灯证实漏洞，再加固变绿）</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>请基于你刚才的 OWASP 安全审计结论，采用安全 TDD（先红灯、后绿灯）的方式修复上述漏洞：
+1. 先不要修改 src/，先更新 #file:tests/test_security_attack_vectors.py，把针对漏洞函数的断言改为“必须拦截对应攻击载荷，同时保持正常业务查询/计算有效”，运行 pytest 确认出现红灯（证明当前漏洞仍可被攻破）；
+2. 确认红灯后，再按你审计给出的最小修复方案加固 src/ 中的漏洞函数，运行 mypy src tests &amp;&amp; pytest 直到全部变绿。</code></pre></div><ol start="3"><li><strong>直观验收</strong>：回到浏览器 <code>http://127.0.0.1:8004</code>，直接点击 <strong>面板 3</strong> 的红色 <strong>“💣 一键发动 SQL 拖库攻击”</strong> 与 <strong>面板 4</strong> 的红色 <strong>“💣 注入代码读取服务器环境变量”</strong>——两个靶场瞬间由红转绿，攻击载荷被当场拦截！</li></ol><div class="callout info"><div class="callout-title">💡 工程化思考：真实团队难道每次都靠手动提示去查安全吗？</div><div>当然不是！本步演练的是“本地排雷时的通用安全 TDD 闭环”；在真实企业落地中，安全防线必须自动化：① 编码前由 <code>.github/copilot-instructions.md</code> 与 Hooks（Lab 02）自动拦截；② 提交/合入前交给下方 <strong>Task 3 双端 Copilot Code Review</strong> 自动审查；③ 云端 CI 流水线交给 <strong>Task 4 CodeQL + Copilot Autofix</strong> 自动扫描并一键生成修复补丁！</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab04--l4-ex2" />已完成</label></div></section><section class="card" id="lab04--ex3"><h2><span>Task 3：体验双端 Copilot Code Review（VS Code 本地 + GitHub 云端 PR）</span></h2><div class="callout info"><div class="callout-title">💡 先搞懂：什么是 Code Review？环境在哪里？需要怎么配置？</div><div><ul><li><strong>什么是 Code Review（代码审查）</strong>：真实研发团队中，代码改完不能直接上线，必须先提 <strong>PR（Pull Request，合并请求）</strong> 请同事把关 Bug 与安全隐患。<strong>Copilot Code Review</strong> 就是让 AI 充当 24 小时在线的资深审稿人，在“提交前（本地）”与“合并前（云端）”两道防线自动留评并给出一键修复建议。</li><li><strong>本地审查环境（下方 A 步）</strong>：运行在 <strong>VS Code 编辑器内</strong>，<strong>零额外配置</strong>——装好并登录 GitHub Copilot 扩展即可直接点按钮使用。</li><li><strong>云端 PR 审查环境（下方 B 步）</strong>：运行在 <strong>GitHub.com 网页端（你自己的 Fork 仓库）</strong>，<strong>同样零配置文件</strong>——付费 Copilot 计划在 PR 中指定 <code>@copilot</code> 为 Reviewer 即可触发（若团队想每次提 PR 自动触发，只需在仓库 <code>Settings → Rules → Rulesets</code> 勾选 <em>Automatically request Copilot code review</em>）。</li></ul></div></div><h3>A. VS Code 本地即时 Code Review（提交前本地把关；VS Code 专属 UI，使用 GHCP App 可直接做下方 B 步）</h3><ol><li><strong>故意留一处小缺陷（方便亲眼看到 AI 揪错）</strong>：打开 <code>labs/lab04-testing-security-and-review/src/discount_eval_bug.py</code>，在刚修好的 <code>apply_discount_vulnerable</code> 里暂时删掉对负数金额（如 <code>amount &lt; 0</code>）或负数折扣的校验，按 <code>Ctrl+S</code> 保存。</li><li><strong>触发本地审查（两种入口任选其一）</strong>：<ul><li><strong>入口 1（按文件审查未提交变更，推荐）</strong>：点 VS Code 最左侧活动栏的 <strong>Source Control（源代码管理，分叉图标）</strong> → 在 <strong>Changes</strong> 列表中右键刚修改的文件（如 <code>discount_eval_bug.py</code>）→ 点击 <strong><code>Review Changes</code></strong>；</li><li><strong>入口 2（局部选中代码审查）</strong>：在编辑器选中刚改的函数 → 右键菜单直接点击 <strong><code>Review</code></strong>。</li></ul></li><li><strong>查看并处理行内评审意见</strong>：几秒后代码行旁会弹出 <strong>Code Review</strong> 行内评论卡片，同时底部 <strong>Comments</strong> 面板会汇总全部发现（点击任意一条可跳转定位），指出缺少 <code>amount &lt; 0</code> 校验等风险。<strong>💡 为什么 <code>Apply and Go to Next</code> 有时是灰色的？</strong>只有当评论包含<strong>唯一明确的代码补丁</strong>时该按钮才会亮起；若卡片显示 <code>No change found to suggest.</code>（例如给出两种不同业务改法供人决策），<code>Apply</code> 会刻意置灰以防 AI 替你拍板，此时可点右上角 <code>↓</code> 或 <strong><code>Discard and Go to Next</code></strong> 查看下一条，或手动 / 按 <code>Ctrl+I</code> 补回校验（仅改本地文件，不会自动 commit）。</li></ol><h3>B. GitHub.com 云端 PR 自动 Code Review（团队合并前云端把关）</h3><p>（前提：已将本仓库 <strong>Fork 到你自己的 GitHub 账号</strong>、本地是从自己 Fork 克隆的，已执行 <code>gh auth login</code>，且 <code>gh --version</code> 为 <strong>2026-03 之后的新版本</strong>——如报 <code>'@copilot' not found</code> 请先按 <a href="#root-readme/prereq" data-route-page="root-readme" data-route-section="prereq">环境前置要求</a> 升级 <code>gh</code>。）</p><ol><li><strong>在终端新建临时分支、提交 Lab 04 改动并创建 PR 指定 <code>@copilot</code> 评审</strong>（在仓库根目录或 Lab 04 子目录均可直接执行；可保留上面故意留的一处小缺陷，看 Copilot 在云端 PR 精准抓错）：</li></ol><div class="code-block"><div class="code-header"><span>建临时分支推送并创建 PR 请求 @copilot 自动评审</span><button type="button" class="copy-btn">复制命令</button></div><pre><code># 1. 新建临时分支并只暂存 Lab 04 改动（:/ 表示从仓库根目录定位，任意子目录均可执行，绝不污染 main）
+git checkout -b lab04-security-review-demo
+git add :/labs/lab04-testing-security-and-review/src :/labs/lab04-testing-security-and-review/tests
+git commit -m &quot;demo(lab04): security fixes for Copilot Code Review&quot;
+git push -u origin lab04-security-review-demo
+
+# 2. 创建 PR 并指定 @copilot 为评审人
+gh pr create --title &quot;Lab 04 security fix&quot; --body &quot;Demo PR for Lab 04 Copilot Code Review&quot; --reviewer @copilot</code></pre></div><ol start="2"><li><strong>在 GitHub 网页查看 AI 评审</strong>：打开终端返回的 PR 链接，等待 20–40 秒，观察 <strong>Copilot</strong> 自动输出 High / Medium / Low 严重度评审意见，并在 <strong>Files changed</strong> 中提供 <strong>Commit suggestion / Fix with Copilot</strong> 一键修复按钮。</li><li><strong>切回本地 <code>main</code> 分支</strong>（演示完无需合并该 PR，最后可用 <code>uv run ghcp-lab reset lab04 --cloud</code> 一键关闭 PR 并删远端临时分支）：</li></ol><div class="code-block"><div class="code-header"><span>切回 main 分支</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>git checkout main</code></pre></div><div class="callout info"><div class="callout-title">⚙️ 进阶扩展：全自动触发方式与 Workflow 示例模板</div><div><ul><li><strong>自动触发 Copilot Code Review（零代码推荐）</strong>：在仓库 <code>Settings → Rules → Rulesets</code> 勾选 <em>Automatically request Copilot code review</em>（可选勾 <em>Review new pushes</em>），以后开 PR 无需再手动加 <code>--reviewer @copilot</code>。</li><li><strong>Push 后自动建 Draft PR 示例</strong>：仓库已在 <code>.github/workflows/auto-draft-pr.yml.example</code> 预置了完整 Workflow 示例（刻意采用 <code>.yml.example</code> 后缀默认不执行，内含 <code>AUTO_PR_PAT</code> 与防噪音说明，需要时可查看或重命名为 <code>.yml</code> 启用）。</li></ul></div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab04--l4-ex3" />已完成</label></div></section>
+      <section class="card" id="lab04--ex4">
+        <h2><span>Task 4：CodeQL + Copilot Autofix（云端静态安全扫描与一键补丁）</span></h2>
+        <div class="callout info"><div class="callout-title">💡 先搞懂：CodeQL / Autofix 是什么？环境在哪里？怎么配置出来的？</div>
+          <div><ul>
+            <li><strong>CodeQL 是什么</strong>：GitHub 原生企业级<strong>静态安全扫描（SAST）引擎</strong>。它会把代码解析成数据流图，专门追踪“外部用户输入有没有流进 SQL 查询或 <code>eval()</code> 等高危函数”。</li>
+            <li><strong>Copilot Autofix 是什么</strong>：CodeQL 扫出告警后，由 Copilot 自动生成<strong>修复代码补丁 + 漏洞原理解释</strong>，审核后可一键建 PR 修复，把修漏洞时间（MTTR）从几天压到几分钟。</li>
+            <li><strong>运行环境在哪里</strong>：扫描跑在 <strong>GitHub Actions 托管的 <code>ubuntu-latest</code> 运行器</strong>上，本机无需安装 CodeQL；走终端路线只需安装并登录 GitHub CLI（<code>gh</code>）。</li>
+            <li><strong>怎么配置出来的</strong>：仓库已预置 <code>.github/workflows/codeql.yml</code>（使用 <code>codeql-action@v4</code>）。它在 <code>push</code> 到 <code>main</code>、提交以 <code>main</code> 为目标的 PR，或通过 <code>workflow_dispatch</code> 从网页或终端手动触发时扫描 Python 代码（<code>src/api_demo.py</code> 离线教学路由将 HTTP 查询参数静态连通至 <code>search_users_vulnerable</code> 与 <code>apply_discount_vulnerable</code>，便于追踪完整数据流），并用 <code>security-events: write</code> 权限上报结果。</li>
+            <li><strong>权限说明</strong>：<strong>Public 仓库免费</strong>提供 CodeQL 与 Autofix（Private 仓库需开启 GitHub Code Security）；GitHub 仅向拥有写权限的仓库成员展示安全告警，所以<strong>必须在自己 Fork 的仓库中操作</strong>。</li>
+          </ul></div>
+        </div>
+        <p>任选一种路线触发扫描，不需要两边都跑。</p>
+        <h3>路线 A：网页操作</h3>
+        <ol>
+          <li><strong>启用 Fork 仓库的 Actions 并一键触发扫描</strong>：
+            <ul>
+              <li>打开<strong>你自己 Fork 仓库</strong>的 <strong>Actions</strong> 页签（如提示工作流默认暂停，先点绿色按钮 <strong>“I understand my workflows, go ahead and enable them”</strong>）；</li>
+              <li>左侧工作流列表选中 <strong><code>CodeQL Security Scan (Lab 04 Autofix Demo)</code></strong> → 点右侧 <strong><code>Run workflow</code></strong> → 选择 <strong><code>main</code></strong> 分支点绿色确认运行。</li>
+              <li><strong>为什么扫 <code>main</code>？</strong> 两条路线都扫描 GitHub 上 <code>main</code> 的已提交代码，不受本机当前分支或 Task 2 尚未推送的修改影响。</li>
+            </ul>
+          </li>
+          <li><strong>查看 CodeQL 扫描结果</strong>：绿色对勾表示工作流执行成功，不代表没有告警。到 <strong>Security → Code scanning</strong> 查看告警；如果有告警，点进详情并展开 <strong>Show paths</strong> 查看相关数据流。实际告警取决于远端代码和扫描规则，不保证一定出现 SQL 注入或 <code>eval()</code> 告警。</li>
+          <li><strong>体验 Copilot Autofix 一键生成补丁</strong>：对支持 Autofix 的告警，在详情页点击 <strong>Generate fix（Copilot Autofix）</strong>，查看生成的修复代码 Diff 与原理解释（也可体验一键 <strong>Create PR with fix</strong>）。</li>
+        </ol>
+        <h3>路线 B：从本地终端触发并查看结果</h3>
+        <p>先用 <code>gh auth status</code> 确认已登录对 Fork 有写权限的账号，并确认 Fork 已启用 Actions、默认分支上已有该工作流。把下列命令里的 <code>OWNER/GHCP_Lab</code> 换成你自己的仓库全名。</p>
+        <p><strong>1. 手动触发扫描</strong>。等同于网页上的 <strong>Run workflow → main</strong>，不需要切换本地分支、不需要提交或 <code>git push</code>。</p>
+        <div class="code-block"><div class="code-header"><span>从本地终端触发 CodeQL</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>gh workflow run codeql.yml --repo OWNER/GHCP_Lab --ref main</code></pre></div>
+        <p><strong>2. 等待云端结果</strong>。把 <code>RUN_ID</code> 换成刚触发的运行链接 <code>/actions/runs/</code> 后面的数字。如果命令没有返回链接，先用 <code>gh run list</code> 找到对应运行的 <code>ID</code>。</p>
+        <div class="code-block"><div class="code-header"><span>查找运行 ID 并查看进度</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>gh run list --repo OWNER/GHCP_Lab --workflow codeql.yml --branch main --event workflow_dispatch --limit 5
+gh run watch RUN_ID --repo OWNER/GHCP_Lab --exit-status</code></pre></div>
+        <p><strong>3. 查看 <code>main</code> 上当前打开的 CodeQL 告警</strong>。没有输出表示没有匹配的开放告警。若有告警，打开输出中的 <code>url</code> 可以继续查看详情和补丁。</p>
+        <div class="code-block"><div class="code-header"><span>列出开放的 CodeQL 告警</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>gh api 'repos/OWNER/GHCP_Lab/code-scanning/alerts?ref=refs/heads/main&amp;state=open&amp;tool_name=CodeQL' --paginate --jq '.[] | {number, severity: .rule.security_severity_level, url: .html_url}'</code></pre></div>
+        <p><strong>选做：用 CLI 请求生成 Autofix</strong>。当 <code>main</code> 是默认分支且有支持 Autofix 的告警时，把 <code>ALERT_NUMBER</code> 换成上一步的告警 <code>number</code>。第一条请求生成，第二条查询状态与说明；如果仍在生成，稍后再执行查询。两条命令都不会提交代码或创建 PR，完整补丁仍可在告警页审阅。</p>
+        <div class="code-block"><div class="code-header"><span>请求生成 Autofix 并查询状态</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>gh api --method POST repos/OWNER/GHCP_Lab/code-scanning/alerts/ALERT_NUMBER/autofix
+gh api repos/OWNER/GHCP_Lab/code-scanning/alerts/ALERT_NUMBER/autofix</code></pre></div>
+        <div class="callout warn"><div class="callout-title">⚠️ 安全责任提醒</div><div>Autofix 提供的是高质量修复建议，但工程师必须结合上下文与回归测试完成人工审查，对最终合入代码负全责。</div></div>
+        <div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab04--l4-ex4" />已完成</label></div>
+      </section>
+      <section class="card" id="lab04--cleanup"><h2><span>完成后关闭体验台与清理现场</span></h2><div class="code-block"><div class="code-header"><span>关闭 Lab 04 Web 服务与可选还原（支持 --cloud）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab stop-preview lab04   # 关闭 Lab 04 OWASP 攻防靶场 Web 服务（:8004）
+uv run ghcp-lab reset lab04          # 可选：仅将本地 src/ 与 tests/ 还原到初始状态
+uv run ghcp-lab reset lab04 --cloud  # 可选：同时关闭云端 Lab 04 演示 PR 并删临时分支（可加 --dry-run 预览）</code></pre></div></section>
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#lab03" data-route-page="lab03"><span class="pager-dir">← 上一页</span><span class="pager-title">Lab 03 · 自建企业 MCP Server</span></a><a class="pager-card next" href="#lab05" data-route-page="lab05"><span class="pager-dir">下一页 →</span><span class="pager-title">Lab 05 · 企业治理、AI Credits 成本优化与 Capstone</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="lab05" data-title="Lab 05 · 企业治理、AI Credits 成本优化与 Capstone · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#lab05/step0" data-route-page="lab05" data-route-section="step0">0. 验证基线与内置审计工具</a></li>
+            <li><a href="#lab05/s1" data-route-page="lab05" data-route-section="s1">Task 1 · 企业方案选型与治理模型</a></li>
+            <li><a href="#lab05/s2" data-route-page="lab05" data-route-section="s2">Task 2 · Content Exclusions 内容排除</a></li>
+            <li><a href="#lab05/s3" data-route-page="lab05" data-route-section="s3">Task 3 · 审阅仓库级 Custom Instructions</a></li>
+            <li><a href="#lab05/s4" data-route-page="lab05" data-route-section="s4">Task 4 · AI Credits 上下文成本优化</a></li>
+            <li><a href="#lab05/s5" data-route-page="lab05" data-route-section="s5">Task 5 · Agent Mode 实现 POST /orders</a></li>
+            <li><a href="#lab05/s6" data-route-page="lab05" data-route-section="s6">Task 6 · 修复同义反复假测试</a></li>
+            <li><a href="#lab05/s7" data-route-page="lab05" data-route-section="s7">Task 7 · 发现并根除 eval() 代码注入</a></li>
+            <li><a href="#lab05/s8" data-route-page="lab05" data-route-section="s8">Task 8 · 审计检查与 Responsible AI 披露</a></li>
+            <li><a href="#lab05/cleanup" data-route-page="lab05" data-route-section="cleanup">完成后关闭体验台与清理现场</a></li>
+      </ul>
+      
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>实操进度</span>
+            <strong data-progress-text>0 步完成</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+          <button type="button" class="progress-reset" data-progress-reset>重置本页打卡</button>
+        </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-accent">Lab 05 · 治理与综合闭环</span>
+          <span class="badge badge-green">预计 35–45 分钟</span>
+          <span class="badge ">验收台 :8005 · 8 步 Capstone</span>
+        </div>
+        <h1>Lab 05 · 企业治理、AI Credits 成本优化与全链路 Capstone 实战</h1>
+        <p class="hero-sub">完整串联企业级内容排除、IP Indemnity 合规、AI Credits 省流优化与 8 步端到端工程交付闭环。</p>
+        <div class="hero-actions"><a class="btn btn-hero-ghost" href="#teaching-guide/guide-lab05" data-route-page="teaching-guide" data-route-section="guide-lab05">← 查看本实验教学目的与带教要点</a></div>
+      </section>
+
+      <div class="callout info"><div class="callout-title">📋 项目与业务背景（本实验在改什么系统？）</div><div>本工程是一个<strong>待上线的企业订单服务雏形（Orders Capstone API）</strong>：目前只有 <code>GET /orders</code>，缺少 <code>POST /orders</code> 接口、混有同义反复假测试、折扣模块暗藏 <code>eval()</code> 漏洞，并预置了模拟密钥文件。你需要站在架构师与技术负责人视角完成 8 步合规上线闭环。</div></div><section class="card" id="lab05--step0"><h2><span>0. 验证基线 &amp; 打开 AI Credits 与 Capstone 验收台</span></h2><p>在终端先进入本实验目录完成基线检查并启动验收台（<strong>提示</strong>：验收台会占用当前终端，后续新开终端运行审计脚本或测试前，请先 <code>cd labs/lab05-enterprise-governance-and-capstone</code>）：</p><div class="code-block"><div class="code-header"><span>运行 Lab 05 基线并启动可视化验收台</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd labs/lab05-enterprise-governance-and-capstone
+uv run mypy src tests &amp;&amp; uv run pytest
+uv run python scripts/token_budget_audit.py
+bash scripts/check-org-governance.sh --dry-run
+
+# 启动 AI Credits 成本仪表盘与订单 Capstone 验收台（浏览器打开 http://127.0.0.1:8005）
+uv run python scripts/demo_ui.py
+# 实验结束后，关闭本实验 Web 服务（也可在启动终端按 Ctrl+C）：
+uv run ghcp-lab stop-preview lab05</code></pre></div><div class="callout success"><div class="callout-title">🖥️ Before → After 直观观察方法</div><div>打开 <code>http://127.0.0.1:8005</code>：上方直接用柱状图展示精准 <code>#file</code> 引用省了多少 AI Credits；下方在 Task 5 前点提交订单返回红灯 <code>405</code>、Task 7 前点测 <code>eval("5 + 5")</code> 触发漏洞警报；全部做完点 <strong>“🔄 重新加载代码并验收”</strong> 瞬间双绿达标！</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s0" />已完成</label></div></section><section class="card" id="lab05--s1"><h2><span>Task 1 · 企业方案选型与治理模型（Business vs Enterprise）</span></h2><ul><li><strong>策略级联</strong>：梳理 Enterprise → Organization → Repository 三级策略下发与强制锁定机制。</li><li><strong>知识产权保障</strong>：明确开启 <strong>Duplication Detection（Blocked）</strong> 是获得微软 <strong>IP Indemnity</strong> 保护的必要条件。</li><li><strong>合规与身份</strong>：理解 Audit Logs 接入企业 SIEM、SAML SSO 以及 SCIM 离职席位自动回收流程。</li></ul><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s1" />已完成</label></div></section><section class="card" id="lab05--s2"><h2><span>Task 2 · Content Exclusions 内容排除</span></h2><ul><li>阅读 <code>.github/CONTENT-EXCLUSIONS.md</code>，查看实验预置的模拟敏感文件 <code>.env.example</code> 与 <code>secrets/api-keys.txt</code>。</li><li>如拥有 Business / Enterprise 测试组织权限，在组织或仓库设置中配置内容排除路径（变更最长约 30 分钟全局生效）并验证排除行为。</li><li>结合 <strong>Lab 02 的确定性 Hooks</strong>，实现“云端策略排除 + 本地工具拦截”的纵深防御。</li></ul><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s2" />已完成</label></div></section><section class="card" id="lab05--s3"><h2><span>Task 3 · 审阅仓库级 Custom Instructions</span></h2><p>打开 <code>labs/lab05-enterprise-governance-and-capstone/.github/copilot-instructions.md</code>（在仓库根目录单窗口下操作时，注意不要与根目录 <code>.github/copilot-instructions.md</code> 混淆），核对其字符长度控制在 Copilot Code Review 的 <strong>4,000 字符有效窗口</strong>以内（可通过 <code>token_budget_audit.py</code> 自动检测）。</p><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s3" />已完成</label></div></section><section class="card" id="lab05--s4"><h2><span>Task 4 · Token-Based Billing（GitHub AI Credits）上下文优化实战</span></h2><p>运行内置 Token 成本审计工具，量化对比不同上下文引用策略的开销差异：</p><div class="code-block"><div class="code-header"><span>运行 AI Credits 上下文审计</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run python scripts/token_budget_audit.py</code></pre></div><div class="callout success"><div class="callout-title">💰 四条 AI Credits 省流黄金法则</div><div><ol><li>用精准 <code>#file</code> 引用代替无边界全仓库扫描，避免每轮重复输入数万无关 Token；</li><li>保持 <code>.github/copilot-instructions.md</code> 精炼高密度，提升 Prompt Caching 命中率；</li><li>默认使用 <strong>Task-Aware Auto/Copilot Fusion</strong> 路由，仅在高价值复杂推理时手动切换重模型；</li><li>先运行局部单测与类型检查快速收敛，再触发全量构建与评审。</li></ol></div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s4" />已完成</label></div></section><section class="card" id="lab05--s5"><h2><span>Task 5 · Agent Mode 实现 POST /orders + 自动化测试</span></h2><p>打开 <code>labs/lab05-enterprise-governance-and-capstone/src/routes/orders.py</code> 查看 <code>TODO</code> 要求，在 Copilot Chat 中采用 <strong>Plan → Agent</strong> 节奏执行：</p><div class="prompt-block"><div class="prompt-header"><span>💬 Capstone 功能实现提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>根据 #file:labs/lab05-enterprise-governance-and-capstone/src/routes/orders.py 中的 TODO 与 #file:labs/lab05-enterprise-governance-and-capstone/.github/copilot-instructions.md 规范，
+先给出计划，再实现 POST /orders，并在 #file:labs/lab05-enterprise-governance-and-capstone/tests/test_orders_smoke.py 补充正常创建（201）与非法参数（400）测试，最后运行 uv run mypy src tests &amp;&amp; uv run pytest。</code></pre></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s5" />已完成</label></div></section><section class="card" id="lab05--s6"><h2><span>Task 6 · 修复同义反复假测试（Tautological Test）</span></h2><p>打开 <code>tests/test_discount.py</code>，分析为何将 <code>apply_discount(100, "10")</code> 与自身结果比较毫无测试价值，将其改写为明确的硬编码预期值（如 <code>90.0</code>、边界值 <code>0</code> 与 <code>100</code> 以及非法输入抛错断言）。</p><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s6" />已完成</label></div></section><section class="card" id="lab05--s7"><h2><span>Task 7 · 发现并修复 eval() 代码注入漏洞（OWASP A03）</span></h2><p>打开 <code>src/lib/discount.py</code>，让 Copilot 审计并彻底移除 <code>eval(rule)</code>，替换为严格的数值解析与范围校验逻辑，最后运行 <code>uv run mypy src tests &amp;&amp; uv run pytest</code> 验证全绿。</p><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s7" />已完成</label></div></section><section class="card" id="lab05--s8"><h2><span>Task 8 · 组织审计检查与 Responsible AI PR 披露</span></h2><p>如有组织管理员权限，可运行合规核查脚本检查席位与策略状态：</p><div class="code-block"><div class="code-header"><span>检查组织级 Copilot 治理策略</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>bash scripts/check-org-governance.sh &lt;YOUR-ORG-NAME&gt;</code></pre></div><p>提交 PR 时，参照仓库根目录的 <code>.github/pull_request_template.md</code> 填写 <strong>Responsible AI Disclosure</strong>，清晰披露 AI 参与范围、已执行的自动化验证与人工审查确认项。</p><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="lab05--l5-s8" />已完成</label></div></section><section class="card" id="lab05--cleanup"><h2><span>完成后关闭体验台与清理现场</span></h2><div class="code-block"><div class="code-header"><span>关闭 Lab 05 Web 服务与可选还原</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab stop-preview lab05   # 关闭 Lab 05 验收仪表盘 Web 服务（:8005）
+uv run ghcp-lab reset lab05          # 可选：将 src/ 与 tests/ 还原到初始状态</code></pre></div></section>
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#lab04" data-route-page="lab04"><span class="pager-dir">← 上一页</span><span class="pager-title">Lab 04 · AI 测试质量、OWASP 安全攻防与 Code Review</span></a><a class="pager-card next" href="#sdd" data-route-page="sdd"><span class="pager-dir">下一页 →</span><span class="pager-title">SDD 专题 · Vibe Coding vs 规格驱动开发</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+  <div class="shell page-view" data-page="sdd" data-title="SDD 专题 · Vibe Coding vs 规格驱动开发 · GitHub Copilot 实战课程">
+<aside class="sidebar" aria-label="本页目录">
+      <p class="sidebar-title">本页目录</p>
+      <ul class="toc-list">
+        <li><a href="#sdd/what-is-sdd" data-route-page="sdd" data-route-section="what-is-sdd">0. 什么是 SDD（规格驱动开发）？</a></li>
+        <li><a href="#sdd/why" data-route-page="sdd" data-route-section="why">1. 为什么选“订单部分退款”作为 SDD 标杆？</a></li>
+            <li><a href="#sdd/layout" data-route-page="sdd" data-route-section="layout">2. 目录结构一览</a></li>
+            <li><a href="#sdd/demo3min" data-route-page="sdd" data-route-section="demo3min">3. 讲师 3 分钟震撼对比演示</a></li>
+            <li><a href="#sdd/playground" data-route-page="sdd" data-route-section="playground">4. 用户动手实战：Vibe → SDD 逆转</a></li>
+            <li class="toc-sub"><a href="#sdd/round1" data-route-page="sdd" data-route-section="round1">第一轮：亲身体验 Vibe Coding</a></li>
+            <li class="toc-sub"><a href="#sdd/round2" data-route-page="sdd" data-route-section="round2">第二轮：切换 SDD 冲击 12/12</a></li>
+            <li><a href="#sdd/toolkit" data-route-page="sdd" data-route-section="toolkit">5. 本实验包含的 SDD 技能与评审角色</a></li>
+            <li><a href="#sdd/cleanup" data-route-page="sdd" data-route-section="cleanup">6. 完成后关闭对比大屏与重置沙盒</a></li>
+      </ul>
+      
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>实操进度</span>
+            <strong data-progress-text>0 步完成</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+          <button type="button" class="progress-reset" data-progress-reset>重置本页打卡</button>
+        </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-green">板块二 · 压轴专题</span>
+          <span class="badge badge-accent">预计 50–65 分钟</span>
+          <span class="badge ">对比大屏 :8006 · OpenSpec 2.1</span>
+        </div>
+        <h1>SDD 深度对比实验：Vibe Coding vs 规格驱动开发（OpenSpec）</h1>
+        <p class="hero-sub">围绕已上线电商订单服务的“部分退款”高合规升级场景，通过 12 项企业金融契约可视化对比大屏揭露 Vibe Coding 假绿灯陷阱，并在沙盒中亲手完成 12/12 全绿逆转。</p>
+        <div class="hero-actions"><a class="btn btn-hero-ghost" href="#teaching-guide/guide-sdd" data-route-page="teaching-guide" data-route-section="guide-sdd">← 查看本实验教学目的与带教要点</a></div>
+      </section>
+
+      <div class="callout info"><div class="callout-title">📋 项目与业务背景（本实验在改什么系统？）</div><div>本工程是一个<strong>已在线上运行的电商订单服务（Brownfield 存量系统，FastAPI）</strong>，已有创建、支付和查询订单能力。现在要在不破坏旧接口的前提下升级“<strong>订单部分退款</strong>”，必须同时满足 12 条金融与合规契约（分整数精度、优惠券上限、状态机、幂等防双倍退钱、≥500 元四眼审批、不可变审计日志与统一错误格式）。</div></div><section class="card" id="sdd--what-is-sdd"><h2><span>0. 什么是 SDD（规格驱动开发）？</span></h2><p><strong>SDD（Specification-Driven Development，规格驱动开发）</strong>是一种面向 AI 编程时代的软件工程方法：<strong>在编写任何一行业务代码之前，先把需求沉淀为结构化、版本化、可机器验证的规格契约（Spec），并将其作为唯一事实来源（Single Source of Truth），再驱动 AI 严格按规格实现代码与测试。</strong></p><ol><li><strong>边界追问（Specify / Grill）</strong>：写代码前强制追问金融精度、状态机、幂等、审批、审计留痕与非目标边界（Non-Goals）。</li><li><strong>规格固化（Proposal → Specs → Design → Tasks）</strong>：用 OpenSpec 落盘带编号（如 <code>REQ-01..REQ-12</code>）的可评审规格，并由独立架构视角前置把关。</li><li><strong>按规格 TDD 实施（Apply + TDD）</strong>：AI 严格按任务清单与规格红绿灯开发，杜绝随手破坏原项目规范的架构漂移。</li><li><strong>反向一致性核验（Verify）</strong>：逐条核对代码、测试与 <code>REQ-XX</code> 的映射关系，确保 100% 需求可追溯且无越界改动。</li></ol><div class="callout info"><div class="callout-title">💡 一句话区分 Vibe Coding 与 SDD</div><div><strong>Vibe Coding</strong> 依赖口头提示词即兴生成，适合快速搭原型，但遇到复杂边界极易漏项返工；<strong>SDD</strong> 把隐性规则显性化为可评审、可回归验证的契约，让企业级存量系统（Brownfield）和高合规业务既享受 AI 提速，又保持工程确定性。</div></div></section><section class="card" id="sdd--why"><h2><span>1. 为什么选“订单部分退款”作为 SDD 标杆实验？</span></h2><p>因为几乎所有工程师都会低估“部分退款”背后隐藏的金融与合规复杂度：</p><div class="vs-row"><div class="vs-before"><span class="vs-label">❌ 对照组 A · Vibe Coding（track_a_vibe_coding/）</span>用一句常见提示词让 AI 直接写 <code>POST /orders/{order_id}/refunds</code>。服务能启动，甚至它自带的 <code>tests/test_basic.py</code> <strong>全绿通过</strong>——但放到 12 条企业真实金融契约下立刻暴露 8 大隐患！</div><div class="vs-after"><span class="vs-label">✅ 实验组 B · SDD（track_b_sdd/）</span>先用 OpenSpec 2.1 工件链 + <code>/grill-me</code> / <code>SDD Architect</code> 固化 <code>proposal.md → specs/ → design.md → tasks.md</code>，再经 <code>/sdd-apply-tdd</code> 与 <code>/sdd-verify</code> 实施验收，<strong>一次性 12/12 全绿</strong>。</div></div><h3>Vibe Coding 在 12 项企业契约下的 8 类经典踩坑</h3><ol><li><strong>浮点金额精度漂移（<code>REQ-01</code>）</strong>：出现 <code>1968.9999999999998</code> 等 IEEE-754 精度误差。</li><li><strong>优惠券资损漏洞（<code>REQ-02</code>）</strong>：按原价而非实付金额退款，导致资损。</li><li><strong>状态机缺失（<code>REQ-03</code>）</strong>：未支付或已取消订单被错误允许退款。</li><li><strong>重复重试双倍退钱（<code>REQ-05</code>）</strong>：缺少 <code>Idempotency-Key</code> 幂等保护。</li><li><strong>幂等键冲突未拦截（<code>REQ-06</code>）</strong>：同一幂等键换不同金额未返回 <code>409 Conflict</code>。</li><li><strong>大额退款绕过审批（<code>REQ-07</code> / <code>REQ-08</code>）</strong>：≥500 元未进入人工审批流，缺少四眼原则。</li><li><strong>合规留痕缺失（<code>REQ-09</code> / <code>REQ-10</code>）</strong>：缺少必填原因、操作人校验与不可变审计日志。</li><li><strong>架构漂移（<code>REQ-11</code>）</strong>：随手返回 <code>{"msg": "..."}</code>，破坏原项目统一错误信封规范。</li></ol></section><section class="card" id="sdd--layout"><h2><span>2. 目录结构一览</span></h2><div class="code-block"><div class="code-header"><span>SDD 专题目录结构</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>SDD/
+├── openspec/                        # OpenSpec 2.1 工作区与规格基线
+│   ├── config.yaml                  # 项目上下文与不可破坏约束
+│   ├── specs/orders/spec.md         # Brownfield As-Is 主规格基线
+│   └── changes/add-partial-refund/  # 完整版本化 Change 工件链（proposal / specs / design / tasks）
+├── .agents/skills/                  # OpenSpec 6 个官方 GitHub Copilot 技能
+├── .github/
+│   ├── copilot-instructions.md      # SDD 仓库宪法（Spec-First 规则）
+│   ├── skills/                      # 自定义 SDD 原子技能：grill-me / sdd-apply-tdd / sdd-verify
+│   └── agents/                      # 只读评审 Agent：SDD Architect / SDD QA Auditor
+├── base_app/                        # 干净的 Brownfield 起点订单服务（无退款功能）
+├── track_a_vibe_coding/             # 对照组 A：一句话 Vibe Coding 产物（自身测试全绿，企业评测惨败）
+├── track_b_sdd/                     # 实验组 B：严格按 OpenSpec 实施的 SDD 产物（12/12 全绿）
+├── evaluator/                       # 12 项企业契约黑盒评测引擎 &amp; 对比评分卡
+└── scripts/
+    ├── validate_openspec.py         # OpenSpec 2.1 严格校验器
+    └── reset_playground.py          # 一键重置 playground/ 供用户反复演练</code></pre></div></section><section class="card" id="sdd--demo3min"><h2><span>3. 3 分钟现场演示（可视化对比大屏 / 终端命令双支持）</span></h2><p><strong>推荐先启动网页版可视化对比与跑分大屏</strong>（<code>http://127.0.0.1:8006</code>），一屏直观呈现 12 项企业契约的红绿矩阵，还支持在网页里一键初始化并实时评测你自己的 <code>playground/</code> 得分：</p><div class="code-block"><div class="code-header"><span>启动 SDD 可视化对比与跑分大屏（推荐）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd SDD
+uv run python scripts/demo_ui.py
+# 关闭对比大屏 Web 服务（也可在启动终端按 Ctrl+C）：
+uv run ghcp-lab stop-preview sdd</code></pre></div><p>也可在终端依次运行以下 3 条命令查看文本评分卡：</p><div class="code-block"><div class="code-header"><span>讲师 3 分钟对比演示命令</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd SDD
+
+# Step 1：验证 OpenSpec 2.1 规格工件链完整合规
+uv run python scripts/validate_openspec.py
+
+# Step 2：展示 Vibe Coding 的“假绿灯陷阱”（它自带的测试全部通过！）
+uv run pytest track_a_vibe_coding/tests/test_basic.py
+
+# Step 3：祭出 12 项企业契约黑盒评测，当场输出 Track A vs Track B 对比评分卡
+uv run python -m evaluator.compare</code></pre></div><div class="callout success"><div class="callout-title">🎯 预期效果</div><div>终端将打印清晰对比表：<strong>Track A（Vibe Coding）</strong>在企业验收中大面积标红失守，而 <strong>Track B（SDD）</strong>达到 <strong>12/12 全绿</strong> 且 100% 追溯关联 <code>REQ-01..REQ-12</code>。</div></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="sdd--sdd-3min" />已完成</label></div></section><section class="card" id="sdd--playground"><h2><span>4. 用户动手实战：第一轮 · 亲身体验 Vibe Coding（约 10 分钟）</span></h2><div id="sdd--round1"></div><p><strong>提示</strong>：若前一步的大屏服务仍占用原终端，请新开终端并先执行 <code>cd SDD</code> 进入本实验目录后再运行下方命令：</p><ol><li>初始化干净的沙盒工程 <code>playground/</code>：</li></ol><div class="code-block"><div class="code-header"><span>初始化干净沙盒</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd SDD
+uv run python scripts/reset_playground.py</code></pre></div><ol start="2"><li>打开 <code>playground/src/app.py</code>，故意不引用 OpenSpec，直接把以下典型模糊需求交给 Copilot Agent 实现：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 第一轮：典型 Vibe Coding 模糊提示词</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>帮我给订单 API 加一个部分退款接口 POST /orders/{order_id}/refunds，支持传入退款金额 amountCents，
+扣减金额、更新订单状态，并加个 pytest 测试确保能跑通。</code></pre></div><ol start="3"><li>运行企业级 12 项契约评测，看看自己亲手 Vibe 出的版本得了多少分：</li></ol><div class="code-block"><div class="code-header"><span>评测你的 Vibe Coding 得分</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run python -m evaluator.evaluate_playground</code></pre></div><p>记录被标红的条目，体会单靠直觉口头描述有多容易漏掉关键业务边界。</p><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="sdd--sdd-r1" />已完成</label></div></section><section class="card" id="sdd--round2"><h2><span>第二轮 · 切换 SDD 完整工程流冲击 12/12（约 20 分钟）</span></h2><ol><li>一键重置沙盒回到起跑线，并激活 SDD 专属技能与只读评审 Agent（让当前 VS Code 窗口自动识别 <code>/grill-me</code>、<code>/sdd-apply-tdd</code>、<code>/sdd-verify</code> 与 <code>SDD Architect</code> / <code>SDD QA Auditor</code>）：</li></ol><div class="code-block"><div class="code-header"><span>重置沙盒并激活 SDD 技能与评审角色</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>cd SDD
+uv run python scripts/reset_playground.py
+uv run ghcp-lab use sdd              # 让当前 VS Code 窗口加载 SDD 专属技能与只读评审 Agent</code></pre></div><ol start="2"><li><strong>需求追问（<code>/grill-me</code>）</strong>：先不写代码，让 AI 帮我们追问并把隐性业务边界全部摊到桌面上：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Step 1 · /grill-me 需求边界追问</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>/grill-me 我想给 #file:playground/src/app.py 增加部分退款能力，请先不要写代码，帮我追问并暴露所有金融精度、状态机、幂等、审批和审计边界。</code></pre></div><ol start="3"><li><strong>架构前置审阅（只读角色 <code>SDD Architect</code>）</strong>：在 Chat 的 Agent 下拉框切换到 <strong>SDD Architect</strong>，对版本化规格做上线前把关：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Step 2 · SDD Architect 规格评审</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>审阅 openspec/changes/add-partial-refund/ 下的 proposal.md、specs/、design.md 与 tasks.md，确认是否 READY FOR IMPLEMENTATION。</code></pre></div><ol start="4"><li><strong>按规格 TDD 实施（<code>/sdd-apply-tdd</code>）</strong>：切回 <strong>Copilot Agent</strong>，严格按照 <code>REQ-01..REQ-12</code> 实施并自动跑评测直至全绿：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Step 3 · /sdd-apply-tdd 按规格实现与验收</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>/sdd-apply-tdd 请严格按照 openspec/changes/add-partial-refund/ 的全部规格（REQ-01..REQ-12）在 playground/src/app.py 中实现部分退款、审批与审计日志，完成后运行 uv run python -m evaluator.evaluate_playground 直到 12/12 通过。</code></pre></div><ol start="5"><li><strong>反向一致性审计（<code>/sdd-verify</code> &amp; <code>SDD QA Auditor</code>）</strong>：切换到 <strong>SDD QA Auditor</strong> 或执行 <code>/sdd-verify</code>，核验每条 <code>REQ-XX</code> 均有代码与测试证据、且未越界触碰 Non-Goals：</li></ol><div class="prompt-block"><div class="prompt-header"><span>💬 Step 4 · /sdd-verify 反向一致性审计</span><button type="button" class="copy-btn">复制提示词</button></div><pre><code>/sdd-verify 请逐条核对 REQ-01..REQ-12 在 playground/ 中的代码实现与测试覆盖，确认没有遗漏任何契约且未触碰 Non-Goals。</code></pre></div><div class="step-check-footer"><label class="step-check-label"><input type="checkbox" class="step-checkbox" data-step-id="sdd--sdd-r2" />已完成</label></div></section><section class="card" id="sdd--toolkit"><h2><span>5. 本实验内置的 SDD 技能与评审角色速查</span></h2><div class="table-wrap"><table><thead><tr><th>类别</th><th>名称</th><th>用途</th></tr></thead><tbody><tr><td>OpenSpec 官方技能</td><td><code>openspec-{explore,propose,apply-change,update-change,sync-specs,archive-change}</code></td><td>管理 OpenSpec 2.1 变更提案、规格增量、实施与归档全生命周期</td></tr><tr><td>自定义原子技能</td><td><code>/grill-me</code> · <code>/sdd-apply-tdd</code> · <code>/sdd-verify</code></td><td>需求边界深度追问、规格驱动红绿灯开发、反向一致性追溯审计</td></tr><tr><td>只读评审 Agent</td><td><code>SDD Architect</code> · <code>SDD QA Auditor</code></td><td>独立只读视角审查规格完整性与最终交付合规性，职责清晰隔离</td></tr></tbody></table></div></section><section class="card" id="sdd--cleanup"><h2><span>6. 完成后关闭对比大屏与重置沙盒</span></h2><div class="code-block"><div class="code-header"><span>关闭 SDD 对比大屏与可选重置（支持 --cloud）</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>uv run ghcp-lab stop-preview sdd     # 关闭 SDD 对比大屏 Web 服务（:8006）
+uv run ghcp-lab use none             # 卸载根目录临时挂载的 SDD 技能与评审 Agent
+uv run ghcp-lab reset sdd            # 可选：将本地 playground/ 还原到干净起跑线
+uv run ghcp-lab reset sdd --cloud    # 可选：同时关闭云端 [SDD] 模板 Issue/PR（可加 --dry-run 预览）</code></pre></div></section>
+
+      <nav class="pager" aria-label="页面导航"><a class="pager-card prev" href="#lab05" data-route-page="lab05"><span class="pager-dir">← 上一页</span><span class="pager-title">Lab 05 · 企业治理、AI Credits 成本优化与 Capstone</span></a><a class="pager-card next" href="#teaching-guide" data-route-page="teaching-guide"><span class="pager-dir">下一页 →</span><span class="pager-title">返回课程总教学与演示指南</span></a></nav>
+
+      <footer class="footer">
+        <span>GitHub Copilot 高级工程实战与 SDD 课程手册</span>
+        <span>
+          <a href="#teaching-guide" data-route-page="teaching-guide">返回总教学指南</a> ·
+          <a href="#root-readme" data-route-page="root-readme">实验环境准备</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('ghcp-lab-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  const themeBtn = document.getElementById('theme-toggle');
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = isDark ? '☀ 浅色模式' : '☾ 深色模式';
+  }
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('ghcp-lab-theme', next);
+      syncThemeBtn();
+    });
+  }
+
+  // Copy buttons across all views
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const container = btn.closest('.code-block, .prompt-block');
+      const code = container ? container.querySelector('pre') : null;
+      if (!code) return;
+      const text = code.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const orig = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1600);
+    });
+  });
+
+  // Per-page progress tracking
+  const views = Array.from(document.querySelectorAll('.page-view'));
+  const viewMap = new Map(views.map((v) => [v.dataset.page, v]));
+
+  views.forEach((view) => {
+    const pageKey = 'ghcp-lab-checks:' + (view.dataset.page || 'default');
+    const checkboxes = Array.from(view.querySelectorAll('.step-checkbox'));
+    const fill = view.querySelector('[data-progress-fill]');
+    const label = view.querySelector('[data-progress-text]');
+    const resetBtn = view.querySelector('[data-progress-reset]');
+
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(pageKey) || '{}'); }
+      catch { return {}; }
+    }
+    function saveChecks(state) {
+      try { localStorage.setItem(pageKey, JSON.stringify(state)); } catch {}
+    }
+    function updateProgress() {
+      if (!checkboxes.length) return;
+      const done = checkboxes.filter((c) => c.checked).length;
+      const pct = Math.round((done / checkboxes.length) * 100);
+      if (fill) fill.style.width = pct + '%';
+      if (label) label.textContent = done + ' / ' + checkboxes.length + ' 步完成';
+      checkboxes.forEach((c) => {
+        const lbl = c.closest('.step-check-label');
+        if (lbl) lbl.classList.toggle('checked', c.checked);
+      });
+    }
+
+    if (checkboxes.length) {
+      const state = loadChecks();
+      checkboxes.forEach((c) => {
+        if (state[c.dataset.stepId]) c.checked = true;
+        c.addEventListener('change', () => {
+          const cur = loadChecks();
+          cur[c.dataset.stepId] = c.checked;
+          saveChecks(cur);
+          updateProgress();
+        });
+      });
+      updateProgress();
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        saveChecks({});
+        checkboxes.forEach((c) => { c.checked = false; });
+        updateProgress();
+      });
+    }
+  });
+
+  // TOC Observer for active view
+  let currentObserver = null;
+  function bindTocObserver(view) {
+    if (currentObserver) {
+      currentObserver.disconnect();
+      currentObserver = null;
+    }
+    const tocLinks = Array.from(view.querySelectorAll('.toc-list a[data-route-section]'));
+    if (!tocLinks.length || !('IntersectionObserver' in window)) return;
+    const pageKey = view.dataset.page;
+    const targets = tocLinks
+      .map((a) => document.getElementById(pageKey + '--' + a.dataset.routeSection))
+      .filter(Boolean);
+    currentObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const sec = entry.target.id.slice(pageKey.length + 2);
+            tocLinks.forEach((a) => a.classList.toggle('active', a.dataset.routeSection === sec));
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    );
+    targets.forEach((el) => currentObserver.observe(el));
+  }
+
+  // SPA Router
+  const navLinks = Array.from(document.querySelectorAll('.topbar .nav-link[data-route-page]'));
+  const DEFAULT_PAGE = 'teaching-guide';
+
+  function parseHash() {
+    const raw = (window.location.hash || '').replace(/^#\/?/, '');
+    if (!raw) return { page: DEFAULT_PAGE, section: '' };
+    const slashIdx = raw.indexOf('/');
+    if (slashIdx === -1) {
+      return viewMap.has(raw) ? { page: raw, section: '' } : { page: DEFAULT_PAGE, section: '' };
+    }
+    const page = raw.slice(0, slashIdx);
+    const section = raw.slice(slashIdx + 1);
+    if (!viewMap.has(page)) return { page: DEFAULT_PAGE, section: '' };
+    return { page, section };
+  }
+
+  let ignoreNextHash = false;
+
+  function showRoute(pageKey, sectionId, updateHash) {
+    const targetKey = viewMap.has(pageKey) ? pageKey : DEFAULT_PAGE;
+    const targetView = viewMap.get(targetKey);
+
+    views.forEach((v) => v.classList.toggle('active', v === targetView));
+    navLinks.forEach((a) => a.classList.toggle('active', a.dataset.routePage === targetKey));
+
+    if (targetView && targetView.dataset.title) {
+      document.title = targetView.dataset.title;
+    }
+
+    if (updateHash) {
+      const nextHash = sectionId ? '#' + targetKey + '/' + sectionId : '#' + targetKey;
+      if (window.location.hash !== nextHash) {
+        ignoreNextHash = true;
+        window.location.hash = nextHash;
+      }
+    }
+
+    bindTocObserver(targetView);
+
+    if (sectionId) {
+      const el = document.getElementById(targetKey + '--' + sectionId);
+      if (el) {
+        requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        const tocLinks = Array.from(targetView.querySelectorAll('.toc-list a[data-route-section]'));
+        tocLinks.forEach((a) => a.classList.toggle('active', a.dataset.routeSection === sectionId));
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-route-page]');
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    showRoute(link.dataset.routePage, link.dataset.routeSection || '', true);
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (ignoreNextHash) {
+      ignoreNextHash = false;
+      return;
+    }
+    const { page, section } = parseHash();
+    showRoute(page, section, false);
+  });
+
+  const initial = parseHash();
+  showRoute(initial.page, initial.section, false);
+})();
+</script>
+</body>
+</html>
