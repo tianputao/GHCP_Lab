@@ -158,25 +158,27 @@ uv run ghcp-lab stop-preview lab04
 
 ### 操作步骤（本地取消注释 + push 自动触发，网页直观体验 Autofix，约 3 分钟）
 1. **确认仓库 Actions 已启用**（首次 Fork 时需要）：打开你的 GitHub 仓库 → **Actions** 页签，如提示工作流默认暂停，点击绿色按钮 **“I understand my workflows, go ahead and enable them”**。
-2. **切出临时分支并打开 `src/api_demo.py` 中的 Task 4 演练开关**：
-   - 在终端新建临时分支（绝不直接污染 `main`）：
-     ```bash
-     git checkout -b lab04-codeql-autofix-demo
-     ```
-   - 打开 `labs/lab04-testing-security-and-review/src/api_demo.py`，**取消文件末尾 `legacy_search_users_endpoint` 与 `legacy_preview_discount_endpoint` 两条离线教学路由的注释**并保存（也可直接让 Copilot 帮你取消这两段注释）。
-3. **仅提交 `src/api_demo.py` 并 `git push` 自动触发 CodeQL**：
+2. **打开 `src/api_demo.py` 中的 Task 4 演练开关**：
+   - 打开 `labs/lab04-testing-security-and-review/src/api_demo.py`，**取消文件末尾 `legacy_search_users_endpoint` 与 `legacy_preview_discount_endpoint` 两条离线教学路由的注释**并保存。
+3. **切出临时分支、仅提交 `src/api_demo.py` 并 `git push` 自动触发 CodeQL**（直接整段复制执行）：
    ```bash
+   git checkout -b lab04-codeql-autofix-demo
    git add :/labs/lab04-testing-security-and-review/src/api_demo.py
    git commit -m "demo(lab04): trigger CodeQL and Copilot Autofix"
    git push -u origin lab04-codeql-autofix-demo
    ```
-   > **✨ 为什么一 `push` 就能触发，且只针对 Lab 04 Task 4？** 因为 `codeql.yml` 监听 `push` 到 `lab04-codeql-*` 分支且路径精准锁定在 `labs/lab04-testing-security-and-review/src/api_demo.py`。此时打开仓库 **Actions** 页签就能立刻看到 `CodeQL Security Scan` 已自动跑起来！
-4. **在 GitHub 网页新建 PR，直观查看 CodeQL 告警 + Copilot Autofix 一键补丁**：
+   > **✨ 为什么一 `push` 就能触发，且只针对 Lab 04 Task 4？** 因为 `codeql.yml` 监听 `push` 到 `lab04-codeql-*` 分支且路径精准锁定在 `labs/lab04-testing-security-and-review/src/api_demo.py`。
+   > **👀 在哪看本次 push 扫出的 2 条告警？（注意不要只在 Actions 日志里找）**
+   > - 打开仓库 **Actions** 页签看到 `CodeQL Security Scan` 变绿 ✅ 仅表示“扫描与报告上传成功”，具体告警不会打印在 Actions 日志里；
+   > - 点击顶部 **Security and quality**（或 **Security**）→ 左侧菜单点 **Code scanning**（不要停在默认的 Overview 页）；
+   > - 点击告警列表正上方的**搜索框**，把默认的 `is:open branch:main`（`main` 基线是干净的 0 条）改成 **`is:open branch:lab04-codeql-autofix-demo`** 后按回车，就能立刻看到 **SQL 注入（High）** 与 **`eval()` 代码注入（Critical）** 两条告警，点进任意一条再展开 **Show paths** 即可看到完整数据流。
+4. **在 GitHub 网页新建 PR，体验 Copilot Autofix 自动生成修复补丁**：
+   - GitHub 平台的 Copilot Autofix 仅对 **PR 新引入告警** 或 **默认分支 `main`** 生成修复补丁；建一个临时 PR 既能体验 Autofix，又不会污染干净的 `main`。
    - 打开仓库主页，点击顶部黄色提示条的 **Compare & pull request** → 标题填写 **`Lab 04 CodeQL Autofix demo`** → 点击 **Create pull request**；
-   - 等待约 1 分钟待 `CodeQL / Analyze Python` 扫描完成，直接留在 PR 页面即可看到：
-     - **Checks / Files changed** 中直接标出 Python **SQL 注入（High）** 与 **`eval()` 代码注入（Critical）** 两条高危告警；
-     - 点击告警展开 **Show paths**，直观看到 HTTP 查询参数一路流向 `conn.execute(sql)` 与 `eval(rule)` 的完整数据流路径；
-     - 告警下方已自动附带 **Copilot Autofix 生成的修复补丁与漏洞原理解释**（支持点击 **Commit suggestion** 体验一键修复，也可到 **Security → Code scanning** 按分支查看告警详情）。
+   - 等待约 1 分钟待 `CodeQL / Analyze Python` 扫描完成，直接留在 PR 的 **Conversation** 页签即可看到 `github-advanced-security [Bot]` 自动发出的告警与补丁卡片（在 **Checks → CodeQL** 页签可查看纯告警汇总与严重级别）：
+     - 标出 Python **SQL 注入（High）** 与 **`eval()` 代码注入（Critical）** 两条高危告警，点击 **Show paths** 可直观看到 HTTP 查询参数一路流向 `conn.execute(sql)` 与 `eval(rule)` 的完整数据流路径；
+     - 告警卡片内自动附带 **Copilot Autofix 生成的红删绿增补丁（`Suggested changeset`）**，卡片左下角带有 **`Copilot uses AI. Check for mistakes.`** 标识；
+     - 人工核对绿色修改无误后，直接点击绿色按钮 **`Commit suggestion`**（或用 **`Add suggestion to batch`** 合并提交），GitHub 会向临时分支提交修复并自动重跑 CodeQL 验证告警消除。
    - **安全责任红线**：Autofix 提供的是高质量修复建议，但工程师必须结合业务上下文与测试完成人工审查，对最终合入的代码负全责，切勿盲目点接受。
 5. **切回 `main` 并一键还原本地与云端现场**（无需合并该演示 PR）：
    ```bash

@@ -1914,26 +1914,27 @@ gh pr create --title &quot;Lab 04 security fix&quot; --body &quot;Demo PR for La
             <li><strong>CodeQL 是什么</strong>：GitHub 原生企业级<strong>静态安全扫描（SAST）引擎</strong>。它会把代码解析成数据流图，追踪“外部 HTTP 参数有没有一路流进 SQL 查询或 <code>eval()</code> 等高危函数”。</li>
             <li><strong>Copilot Autofix 是什么</strong>：CodeQL 扫出告警后，由 Copilot 自动在 PR / 告警页生成<strong>修复代码补丁 + 漏洞原理解释</strong>，审核后可一键采纳，把修漏洞时间（MTTR）从几天压到几分钟。</li>
             <li><strong>运行环境在哪里</strong>：完全跑在 <strong>GitHub Actions 托管的 <code>ubuntu-latest</code> 运行器</strong>上，<strong>本机无需安装任何 CodeQL 软件</strong>！</li>
-            <li><strong>专属隔离触发设计</strong>：<code>.github/workflows/codeql.yml</code>（使用 <code>codeql-action@v4</code>）配置了精准路径过滤 <code>paths: ['labs/lab04-testing-security-and-review/src/api_demo.py']</code>：平时修改其他实验、文档或 Lab 04 Task 1–3 均<strong>不会</strong>触发 CodeQL；只有取消 <code>src/api_demo.py</code> 末尾演练路由注释并 <code>push</code> 到 <code>lab04-codeql-*</code> 分支（或提 PR）时才触发，<code>main</code> 始终保持 0 告警的干净初始态。</li>
+            <li><strong>专属隔离触发设计</strong>：<code>.github/workflows/codeql.yml</code>（使用 <code>codeql-action@v4</code>）配置了精准路径过滤 <code>paths: ['labs/lab04-testing-security-and-review/src/api_demo.py']</code>：取消 <code>src/api_demo.py</code> 末尾演练路由注释并 <code>push</code> 到 <code>lab04-codeql-*</code> 分支（或提 PR）时才触发，<code>main</code> 始终保持 0 告警的干净初始态。</li>
             <li><strong>权限说明</strong>：<strong>Public 仓库免费</strong>提供 CodeQL 与 Autofix（Private 仓库需开启 GitHub Code Security）；GitHub 仅向拥有写权限的仓库成员展示安全告警，请在有写权限的仓库（如自己的 Fork）中操作。</li>
           </ul></div>
         </div>
         <h3>操作步骤（本地取消注释 + push 自动触发，网页直观体验 Autofix，约 3 分钟）</h3>
         <ol>
           <li><strong>确认 Actions 已启用</strong>：首次 Fork 后请打开仓库 <strong>Actions</strong> 页签，如提示暂停，点绿色按钮 <strong>“I understand my workflows, go ahead and enable them”</strong>。</li>
-          <li><strong>切出临时分支并打开 <code>src/api_demo.py</code> 中的 Task 4 演练开关</strong>：在终端新建分支 <code>lab04-codeql-autofix-demo</code>，打开 <code>labs/lab04-testing-security-and-review/src/api_demo.py</code>，<strong>取消文件末尾 <code>legacy_search_users_endpoint</code> 与 <code>legacy_preview_discount_endpoint</code> 两条离线教学路由的注释</strong>并保存。</li>
-          <li><strong>仅提交 <code>src/api_demo.py</code> 并 <code>git push</code> 自动触发 CodeQL</strong>：</li>
+          <li><strong>打开 <code>src/api_demo.py</code> 中的 Task 4 演练开关</strong>：打开 <code>labs/lab04-testing-security-and-review/src/api_demo.py</code>，<strong>取消文件末尾 <code>legacy_search_users_endpoint</code> 与 <code>legacy_preview_discount_endpoint</code> 两条离线教学路由的注释</strong>并保存。</li>
+          <li><strong>切出临时分支、仅提交 <code>src/api_demo.py</code> 并 <code>git push</code> 自动触发 CodeQL</strong>（直接整段复制执行）：</li>
         </ol>
-        <div class="code-block"><div class="code-header"><span>切出临时分支 → 取消 api_demo.py 末尾注释后提交并 push 自动触发 CodeQL</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>git checkout -b lab04-codeql-autofix-demo
-# （先取消 labs/lab04-testing-security-and-review/src/api_demo.py 末尾两条 /legacy/* 路由的注释并保存）
+        <div class="code-block"><div class="code-header"><span>切出临时分支并提交 push 自动触发 CodeQL</span><button type="button" class="copy-btn">复制命令</button></div><pre><code>git checkout -b lab04-codeql-autofix-demo
 git add :/labs/lab04-testing-security-and-review/src/api_demo.py
 git commit -m &quot;demo(lab04): trigger CodeQL and Copilot Autofix&quot;
 git push -u origin lab04-codeql-autofix-demo</code></pre></div>
+        <div class="callout info"><div class="callout-title">👀 在哪看 push 扫出的 2 条告警？（不要只在 Actions 日志里找）</div><div><ul><li><strong>Actions 变绿 ✅ 只表示扫描和上传成功</strong>，具体漏洞不会打印在 Actions 日志步骤里；</li><li>点击顶部 <strong>Security and quality</strong>（或 <strong>Security</strong>）→ 左侧点 <strong>Code scanning</strong>（不要停在默认的 Overview 页）；</li><li>点击列表正上方的<strong>搜索框</strong>，把默认的 <code>is:open branch:main</code>（<code>main</code> 基线为干净的 0 条）改成 <strong><code>is:open branch:lab04-codeql-autofix-demo</code></strong> 并按回车，即可看到 <strong>SQL 注入（High）</strong> 与 <strong><code>eval()</code> 代码注入（Critical）</strong> 两条告警，点进详情可展开 <strong>Show paths</strong> 查看完整数据流。</li></ul></div></div>
         <ol start="4">
-          <li><strong>在 GitHub 网页新建 PR，直观体验 CodeQL + Copilot Autofix</strong>：
+          <li><strong>在 GitHub 网页新建 PR，体验 Copilot Autofix 自动生成补丁</strong>：
             <ul>
+              <li>GitHub 的 Copilot Autofix 仅对 <strong>PR 新引入告警</strong>或<strong>默认分支 <code>main</code></strong> 自动生成补丁；建一个临时 PR 既能体验 Autofix，又不会污染干净的 <code>main</code>。</li>
               <li>打开仓库网页，点顶部黄色横幅 <strong>Compare &amp; pull request</strong> → 标题填 <strong><code>Lab 04 CodeQL Autofix demo</code></strong> → 点击 <strong>Create pull request</strong>；</li>
-              <li>等待约 1 分钟待 <code>CodeQL / Analyze Python</code> 跑完，在 PR 的 <strong>Checks / Files changed</strong> 中即可直接看到 <strong>SQL 注入（High）</strong> 与 <strong><code>eval()</code> 代码注入（Critical）</strong> 告警，展开 <strong>Show paths</strong> 查看完整数据流路径，并直接审阅 <strong>Copilot Autofix 自动生成的修复补丁（Commit suggestion）</strong>！</li>
+              <li>等待约 1 分钟待 <code>CodeQL / Analyze Python</code> 跑完，直接留在 PR 的 <strong>Conversation</strong> 页签即可看到 <code>github-advanced-security [Bot]</code> 自动贴出的告警与补丁卡片（在 <strong>Checks → CodeQL</strong> 页签可看纯告警汇总）：点击 <strong>Show paths</strong> 查看数据流路径，核对 <strong>Copilot Autofix</strong> 自动生成的红删绿增补丁（<code>Suggested changeset</code>，左下角带 <code>Copilot uses AI. Check for mistakes.</code> 标识）后，点绿色按钮 <strong><code>Commit suggestion</code></strong>（或 <code>Add suggestion to batch</code>）即可提交修复并自动重扫消警！</li>
             </ul>
           </li>
           <li><strong>切回 <code>main</code> 并一键还原本地与云端现场</strong>（无需合并该 PR，自动恢复 <code>src/api_demo.py</code> 初始注释态、关闭 PR 并删除远端分支）：</li>
