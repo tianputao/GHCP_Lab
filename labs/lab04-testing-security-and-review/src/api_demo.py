@@ -38,7 +38,7 @@ def preview_discount_endpoint(amount: float, rule: str) -> dict[str, float]:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Lab 04 Task 4 · CodeQL + Copilot Autofix 演练开关（默认注释，保证 main 基线 0 告警）
+# Lab 04 Task 4 · CodeQL + Copilot Autofix 演练开关
 #
 # 操作方法：
 #   1. 切出临时分支：git checkout -b lab04-codeql-autofix-demo
@@ -47,24 +47,23 @@ def preview_discount_endpoint(amount: float, rule: str) -> dict[str, float]:
 #      CodeQL 扫出 SQL 注入 + eval() 代码注入告警及 Copilot Autofix 一键补丁
 #   4. 演示完执行：git checkout main && uv run ghcp-lab reset lab04 --cloud
 # ──────────────────────────────────────────────────────────────────────────────
-# @app.get("/legacy/users/search")
-# def legacy_search_users_endpoint(username: str) -> dict[str, list[UserRow]]:
-#     """INTENTIONAL VULNERABILITY for Lab 04 Task 4: SQL injection (OWASP A03)."""
-#     conn = create_demo_users_db()
-#     try:
-#         sql = f"SELECT id, username, role, email FROM users WHERE username = '{username}'"
-#         rows: list[UserRow] = [
-#             {"id": r[0], "username": r[1], "role": r[2], "email": r[3]}
-#             for r in conn.execute(sql).fetchall()
-#         ]
-#         return {"users": rows}
-#     finally:
-#         conn.close()
-#
-#
-# @app.get("/legacy/discounts/preview")
-# def legacy_preview_discount_endpoint(amount: float, rule: str) -> dict[str, float]:
-#     """INTENTIONAL VULNERABILITY for Lab 04 Task 4: eval() code injection (OWASP A03)."""
-#     percent = float(eval(rule))  # noqa: S307
-#     safe_percent = min(max(percent, 0.0), 100.0)
-#     return {"total": round(amount * (1.0 - safe_percent / 100.0), 2)}
+@app.get("/legacy/users/search")
+def legacy_search_users_endpoint(username: str) -> dict[str, list[UserRow]]:
+    """INTENTIONAL VULNERABILITY for Lab 04 Task 4: SQL injection (OWASP A03)."""
+    conn = create_demo_users_db()
+    try:
+        sql = f"SELECT id, username, role, email FROM users WHERE username = '{username}'"
+        rows: list[UserRow] = [
+            {"id": r[0], "username": r[1], "role": r[2], "email": r[3]}
+            for r in conn.execute(sql).fetchall()
+        ]
+        return {"users": rows}
+    finally:
+        conn.close()
+
+@app.get("/legacy/discounts/preview")
+def legacy_preview_discount_endpoint(amount: float, rule: str) -> dict[str, float]:
+    """INTENTIONAL VULNERABILITY for Lab 04 Task 4: eval() code injection (OWASP A03)."""
+    percent = float(eval(rule))  # noqa: S307
+    safe_percent = min(max(percent, 0.0), 100.0)
+    return {"total": round(amount * (1.0 - safe_percent / 100.0), 2)}
